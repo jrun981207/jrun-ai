@@ -48,6 +48,7 @@ public class OSEExceptionHandler {
         R r = new R();
         r.put("code", ((OSEException) e).getCode());
         r.put("message", ((OSEException) e).getMsg());
+        logger.error(e.getMessage(),e);
         return r;
     }
 
@@ -56,6 +57,7 @@ public class OSEExceptionHandler {
         R r = new R();
         r.put("code", "500");
         r.put("message", e.getMessage());
+        logger.error(e.getMessage(),e);
         return r;
     }
 }

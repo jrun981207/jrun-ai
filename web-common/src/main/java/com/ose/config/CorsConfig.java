@@ -1,3 +1,6 @@
+/**
+ * 跨域设置中心
+ */
 package com.ose.config;
 
 import org.springframework.context.annotation.Bean;

@@ -1,3 +1,6 @@
+/**
+ * mybatis-plus 分布插件设置中心
+ */
 package com.ose.config;
 
 import com.baomidou.mybatisplus.annotation.DbType;

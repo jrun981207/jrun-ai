@@ -8,7 +8,7 @@ public class R extends HashMap<String, Object> {
     private static final long serialVersionUID = 1L;
 
     public R() {
-        this.put((String)"code", 0);
+        this.put((String)"code", 200);
         this.put((String)"message", "success");
     }
 
@@ -51,7 +51,7 @@ public class R extends HashMap<String, Object> {
 
     public static R ok(Object value) {
         R r = new R();
-        r.put("data", value);
+        r.put("result", value);
         return r;
     }
 
@@ -61,7 +61,7 @@ public class R extends HashMap<String, Object> {
     }
 
     public R put(Object value) {
-        super.put("data", value);
+        super.put("result", value);
         return this;
     }
 

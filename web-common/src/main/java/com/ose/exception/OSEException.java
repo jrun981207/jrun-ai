@@ -2,6 +2,9 @@ package com.ose.exception;
 
 import java.io.Serializable;
 
+/**
+ * 自定义异常类
+ */
 public class OSEException extends RuntimeException implements Serializable {
 
     private static final long serialVersionUID = 1L;

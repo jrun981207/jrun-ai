@@ -29,7 +29,7 @@ public class SystemUserController {
      * @return
      */
     @PostMapping("/register")
-    public R register(SystemUserBo systemUserBo) {
+    public R register(@RequestBody SystemUserBo systemUserBo) {
         return R.ok(systemUserService.register(systemUserBo));
     }
 
@@ -42,6 +42,18 @@ public class SystemUserController {
     @PostMapping("/login")
     public R login(@RequestBody LoginBO loginBO) {
         return R.ok(systemUserService.login(loginBO));
+    }
+
+ /**
+     * PC登录
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("/admin_info/{id}")
+    public R adminInfo(@PathVariable("id") String id) {
+        System.out.println(id);
+        return R.ok();
     }
 
 }
