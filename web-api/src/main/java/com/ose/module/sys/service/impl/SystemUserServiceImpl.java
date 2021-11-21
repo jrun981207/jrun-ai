@@ -1,16 +1,18 @@
 package com.ose.module.sys.service.impl;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.ose.module.sys.model.vo.LoginsVO;
 import org.n3r.idworker.Sid;
 import com.ose.exception.OSEException;
 import com.ose.module.sys.mapper.SystemUserMapper;
 import com.ose.module.sys.model.SystemUser;
 import com.ose.module.sys.model.bo.LoginBO;
 import com.ose.module.sys.model.bo.SystemUserBo;
-import com.ose.module.sys.model.vo.LoginVO;
+import com.ose.module.sys.model.vo.UserInfoVO;
 import com.ose.module.sys.model.vo.UsersVO;
 import com.ose.module.sys.service.SystemUserService;
 import com.ose.utils.JsonUtils;
@@ -21,8 +23,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
-
-import java.util.UUID;
 
 /**
  * <p>
@@ -89,7 +89,7 @@ public class SystemUserServiceImpl extends ServiceImpl<SystemUserMapper, SystemU
      * @return
      */
     @Override
-    public LoginVO login(LoginBO loginBO) {
+    public LoginsVO login(LoginBO loginBO) {
         String username = loginBO.getUsername();
         String password = loginBO.getPassword();
         if (StringUtils.isBlank(username)) {
@@ -110,16 +110,33 @@ public class SystemUserServiceImpl extends ServiceImpl<SystemUserMapper, SystemU
         if (user == null) {
             throw new OSEException("用户名或密码不正确");
         }
-        LoginVO loginVO = new LoginVO();
-        String userToken = UUID.randomUUID().toString();
-        //设置用户ID到redis中
-        redisOperator.set(REDIS_USER_TOKEN + ":" + userToken, user.getId());
-        loginVO.setId(user.getId());
-        loginVO.setUsername(user.getUserName());
-        loginVO.setToken(userToken);
-        return loginVO;
+        StpUtil.login(user.getId());
+        LoginsVO logins = new LoginsVO();
+        logins.setToken(StpUtil.getTokenInfo().getTokenValue());
+        return logins;
     }
 
+    @Override
+    public UserInfoVO getAdminInfo() {
+        //获取当前用户ID
+        String userId = StpUtil.getLoginIdAsString();
+        SystemUser user = this.getById(userId);
+        UserInfoVO userInfo = new UserInfoVO();
+        //当前用户ID
+        userInfo.setUserId(user.getId());
+        //当前用户名称
+        userInfo.setUsername(user.getUserName());
+        //当前用户密码
+        userInfo.setPassword(user.getPassword());
+        //当前登录Token
+        userInfo.setToken(StpUtil.getTokenValue());
+        //角色名称
+        userInfo.setRealName("admin");
+        userInfo.setAvatar("");
+        userInfo.setDesc("");
+        userInfo.setPermissionsList(null);
+        return userInfo;
+    }
 
 
     @Override

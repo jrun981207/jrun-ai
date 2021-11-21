@@ -1,6 +1,7 @@
 package com.ose.module.sys.controller;
 
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.ose.module.sys.model.bo.LoginBO;
 import com.ose.module.sys.model.bo.SystemUserBo;
 import com.ose.module.sys.service.SystemUserService;
@@ -44,16 +45,14 @@ public class SystemUserController {
         return R.ok(systemUserService.login(loginBO));
     }
 
- /**
-     * PC登录
+    /**
+     * 获取用户信息
      *
-     * @param id
      * @return
      */
-    @GetMapping("/admin_info/{id}")
-    public R adminInfo(@PathVariable("id") String id) {
-        System.out.println(id);
-        return R.ok();
+    @GetMapping("/admin_info")
+    public R adminInfo() {
+        return R.ok( systemUserService.getAdminInfo());
     }
 
 }

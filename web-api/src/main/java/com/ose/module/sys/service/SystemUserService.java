@@ -5,10 +5,9 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.ose.module.sys.model.SystemUser;
 import com.ose.module.sys.model.bo.LoginBO;
 import com.ose.module.sys.model.bo.SystemUserBo;
-import com.ose.module.sys.model.vo.LoginVO;
+import com.ose.module.sys.model.vo.UserInfoVO;
+import com.ose.module.sys.model.vo.LoginsVO;
 import com.ose.module.sys.model.vo.UsersVO;
-
-import java.util.List;
 
 /**
  * <p>
@@ -31,7 +30,14 @@ public interface SystemUserService extends IService<SystemUser> {
      * @param loginBO
      * @return
      */
-    LoginVO login(LoginBO loginBO);
+    LoginsVO login(LoginBO loginBO);
+
+    /**
+     * 获取当前用户信息
+     * @return
+     */
+    UserInfoVO getAdminInfo();
+
 
     Page<SystemUser> getList();
 }
