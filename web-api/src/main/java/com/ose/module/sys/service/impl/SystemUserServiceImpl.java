@@ -1,9 +1,12 @@
 package com.ose.module.sys.service.impl;
 
+import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.ose.module.sys.model.vo.AdminInfoVo;
+import com.ose.module.sys.model.vo.PermissionsVO;
 import org.n3r.idworker.Sid;
 import com.ose.exception.OSEException;
 import com.ose.module.sys.mapper.SystemUserMapper;
@@ -22,7 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
-import java.util.UUID;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * <p>
@@ -76,9 +80,9 @@ public class SystemUserServiceImpl extends ServiceImpl<SystemUserMapper, SystemU
         } catch (Exception e) {
             e.printStackTrace();
         }
-        System.out.println(String.format("插入前[%s]",JsonUtils.objectToJson(systemUser)));
+        System.out.println(String.format("插入前[%s]", JsonUtils.objectToJson(systemUser)));
         this.save(systemUser);
-        System.out.println(String.format("插入后[%s]",JsonUtils.objectToJson(systemUser)));
+        System.out.println(String.format("插入后[%s]", JsonUtils.objectToJson(systemUser)));
         return null;
     }
 
@@ -110,16 +114,46 @@ public class SystemUserServiceImpl extends ServiceImpl<SystemUserMapper, SystemU
         if (user == null) {
             throw new OSEException("用户名或密码不正确");
         }
+        StpUtil.login(user.getId());
         LoginVO loginVO = new LoginVO();
-        String userToken = UUID.randomUUID().toString();
-        //设置用户ID到redis中
-        redisOperator.set(REDIS_USER_TOKEN + ":" + userToken, user.getId());
-        loginVO.setId(user.getId());
-        loginVO.setUsername(user.getUserName());
-        loginVO.setToken(userToken);
+        loginVO.setToken(StpUtil.getTokenValue());
         return loginVO;
     }
 
+    @Override
+    public AdminInfoVo getAdminInfo() {
+        //获取用户ID
+        String loginId = (String) StpUtil.getLoginId();
+        //获取当前用户对象
+        SystemUser user = this.getById(loginId);
+        // 创建返回对象
+        AdminInfoVo adminInfoVo = new AdminInfoVo();
+        adminInfoVo.setUserId(user.getId());//用户ID
+        adminInfoVo.setUserName(user.getUserName());//用户名称
+        adminInfoVo.setAvatar("");//头像地址
+        adminInfoVo.setDesc("manager");
+        adminInfoVo.setPassword(user.getPassword());//密码
+        adminInfoVo.setToken(StpUtil.getTokenValue());//当前用户toke
+        List<PermissionsVO> permissionsList = new ArrayList<>();
+        PermissionsVO permissionsVo = new PermissionsVO();
+        permissionsVo.setLabel("主控台");
+        permissionsVo.setValue("dashboard_console");
+        permissionsList.add(permissionsVo);
+        PermissionsVO permissionsOne = new PermissionsVO();
+        permissionsOne.setLabel("监控页");
+        permissionsOne.setValue("dashboard_monitor");
+        permissionsList.add(permissionsOne);
+        PermissionsVO permissionsOwe = new PermissionsVO();
+        permissionsOwe.setLabel("工作台");
+        permissionsOwe.setValue("dashboard_workplace");
+        permissionsList.add(permissionsOwe);
+        PermissionsVO permissionsFle = new PermissionsVO();
+        permissionsFle.setLabel("基础列表");
+        permissionsFle.setValue("basic_list");
+        permissionsList.add(permissionsFle);
+        adminInfoVo.setPermissions(permissionsList);
+        return adminInfoVo;
+    }
 
 
     @Override

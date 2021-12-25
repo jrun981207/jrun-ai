@@ -22,6 +22,7 @@ public class SystemUserController {
     @Autowired
     private SystemUserService systemUserService;
 
+
     /**
      * PC端注册
      *
@@ -44,16 +45,14 @@ public class SystemUserController {
         return R.ok(systemUserService.login(loginBO));
     }
 
- /**
+    /**
      * PC登录
      *
-     * @param id
      * @return
      */
-    @GetMapping("/admin_info/{id}")
-    public R adminInfo(@PathVariable("id") String id) {
-        System.out.println(id);
-        return R.ok();
+    @GetMapping("/admin_info")
+    public R adminInfo() {
+        return R.ok(systemUserService.getAdminInfo());
     }
 
 }

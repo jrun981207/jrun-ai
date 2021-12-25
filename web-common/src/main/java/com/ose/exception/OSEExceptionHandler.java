@@ -1,5 +1,6 @@
 package com.ose.exception;
 
+import cn.dev33.satoken.exception.NotLoginException;
 import com.ose.utils.R;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,6 +49,21 @@ public class OSEExceptionHandler {
         R r = new R();
         r.put("code", ((OSEException) e).getCode());
         r.put("message", ((OSEException) e).getMsg());
+        logger.error(e.getMessage(),e);
+        return r;
+    }
+
+    /**
+     * 登录异常处理
+     *
+     * @param e
+     * @return
+     */
+    @ExceptionHandler(NotLoginException.class)
+    public Object handleNotLoginException(NotLoginException e) {
+        R r = new R();
+        r.put("code", "5001");
+        r.put("message", e.getMessage());
         logger.error(e.getMessage(),e);
         return r;
     }
