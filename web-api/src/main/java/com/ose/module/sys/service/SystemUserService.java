@@ -8,6 +8,9 @@ import com.ose.module.sys.model.bo.SystemUserBo;
 import com.ose.module.sys.model.vo.AdminInfoVo;
 import com.ose.module.sys.model.vo.LoginVO;
 import com.ose.module.sys.model.vo.UsersVO;
+import com.ose.utils.PageUtils;
+
+import java.util.HashMap;
 
 /**
  * <p>
@@ -19,21 +22,8 @@ import com.ose.module.sys.model.vo.UsersVO;
  */
 public interface SystemUserService extends IService<SystemUser> {
     /**
-     * 用户注册
-     * @param systemUserBo
+     * 获取用户
      * @return
      */
-    UsersVO register(SystemUserBo systemUserBo);
-
-    /**
-     * 用户登录
-     * @param loginBO
-     * @return
-     */
-    LoginVO login(LoginBO loginBO);
-
-    AdminInfoVo getAdminInfo();
-
-
-    Page<SystemUser> getList();
+    PageUtils getList(HashMap<String,Object> param);
 }

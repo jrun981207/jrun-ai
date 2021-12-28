@@ -1,12 +1,17 @@
 package com.ose.module.sys.controller;
 
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.ose.module.sys.model.SystemUser;
 import com.ose.module.sys.model.bo.LoginBO;
 import com.ose.module.sys.model.bo.SystemUserBo;
 import com.ose.module.sys.service.SystemUserService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * <p>
@@ -17,42 +22,22 @@ import org.springframework.web.bind.annotation.*;
  * @since 2021-10-04
  */
 @RestController
-@RequestMapping("/sys/system-user")
+@RequestMapping("/sys/user/")
 public class SystemUserController {
     @Autowired
-    private SystemUserService systemUserService;
-
-
-    /**
-     * PC端注册
-     *
-     * @param systemUserBo
-     * @return
-     */
-    @PostMapping("/register")
-    public R register(@RequestBody SystemUserBo systemUserBo) {
-        return R.ok(systemUserService.register(systemUserBo));
-    }
+    private SystemUserService userService;
 
     /**
-     * PC登录
-     *
-     * @param loginBO
+     * 获取用户列表
+     * @param params
      * @return
      */
-    @PostMapping("/login")
-    public R login(@RequestBody LoginBO loginBO) {
-        return R.ok(systemUserService.login(loginBO));
+    @GetMapping("list")
+    public R userList(@RequestParam HashMap<String, Object> params){
+        return R.ok(userService.getList(params));
     }
 
-    /**
-     * PC登录
-     *
-     * @return
-     */
-    @GetMapping("/admin_info")
-    public R adminInfo() {
-        return R.ok(systemUserService.getAdminInfo());
-    }
+
+
 
 }

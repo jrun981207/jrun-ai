@@ -3,6 +3,7 @@ package com.ose.module.sys.model;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -61,8 +62,8 @@ public class SystemUser extends Model {
     /**
      * 用户手机号
      */
-    @TableField("USER_TELEPHONE")
-    private Integer userTelephone;
+    @TableField("MOBILE")
+    private Integer mobile;
 
     /**
      * 性别
@@ -71,28 +72,47 @@ public class SystemUser extends Model {
     private Integer sex;
 
     /**
+     * 头像
+     */
+    @TableField("AVATAR")
+    private String avatar;
+
+    /**
+     * 邮箱
+     */
+    @TableField("EMAIL")
+    private String email;
+
+    /**
+     * 邮箱
+     */
+    @TableField("STATUS")
+    private Integer status;
+
+    /**
      * 创建人
      */
-    @TableField("CREATED_BY")
-    private String createdBy;
+    @TableField("CREATE_BY")
+    private String createBy;
 
     /**
      * 创建时间
      */
-    @TableField("CREATED_TIME")
-    private LocalDateTime createdTime;
+    @TableField("CREATE_DATE")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createDate;
 
     /**
      * 更新人
      */
-    @TableField("UPDATED_BY")
-    private String updatedBy;
+    @TableField("UPDATE_BY")
+    private String updateBy;
 
     /**
      * 更新时间
      */
-    @TableField("UPDATED_TIME")
-    private LocalDateTime updatedTime;
+    @TableField("UPDATE_DATE")
+    private LocalDateTime updateDate;
 
 
 }
