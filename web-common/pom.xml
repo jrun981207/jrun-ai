@@ -11,5 +11,13 @@
 
     <artifactId>web-common</artifactId>
 
+    <dependencies>
+        <!-- 工具类大全 - 在线文档：https://hutool.cn/docs/#/ -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>5.0.7</version>
+        </dependency>
+    </dependencies>
 
 </project>
