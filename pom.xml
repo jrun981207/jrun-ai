@@ -70,6 +70,16 @@
             <artifactId>mybatis-plus-generator</artifactId>
             <version>3.4.0</version>
         </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-mate-starter</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-mate-annotation</artifactId>
+            <version>1.2.0</version>
+        </dependency>
         <!--MyBatis-Plus逆向功能所需的模板引擎-->
         <dependency>
             <groupId>org.freemarker</groupId>
