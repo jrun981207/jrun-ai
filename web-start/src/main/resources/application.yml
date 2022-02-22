@@ -74,7 +74,7 @@ mybatis-plus:
       logic-delete-value: 0
 mybatis-mate:
   cert:
-    # 请添加微信wx153666购买授权，不白嫖从我做起！ 测试证书会失效，请勿正式环境使用
+    # mybatis-mate证书
     grant: 1685269193@qq.com
     license: lrGl69jiTrvhWLnZFAUz1iG1zNVbQX1y7otrc3ERbfTAiO+vR3jjkorF69VmAuJyuq9qPtQ+TzWy2TV5+FmkyuLvvNuykEBYYSv2u7iAsCs9hKshefaziwENSS86Rct68KIF3VuMBl6MerKqA8NqjSDKUgvkryoD8ZggD0MRpwE6adkNKL1N03FbhV7uL3IKDxHEMaRX4wXrdGIm/9RqXl56cvkPZTD3eXPNfBL7ONjhXsa8Q28WE70deNUgrMWg5FQXlhUXdu0iV0QkQboEJ7VcM+rNJJWTSxkuL1ESZan1T8cnai5ZgUaG3Xn3MW36C041l1ANmi82fYEj3T/CZQ==
 ############################################################

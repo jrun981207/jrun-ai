@@ -28,7 +28,7 @@ public class GeneratorCodeConfig {
     }
 
     public static void main(String[] args) {
-        // 代码生成器
+        /*// 代码生成器
         AutoGenerator mpg = new AutoGenerator();
 
         // 全局配置
@@ -85,7 +85,7 @@ public class GeneratorCodeConfig {
 //                        + "/" + tableInfo.getEntityName() + "Mapper" + StringPool.DOT_XML;
 //            }
 //        });
-        /*
+        *//*
         cfg.setFileCreate(new IFileCreate() {
             @Override
             public boolean isCreate(ConfigBuilder configBuilder, FileType fileType, String filePath) {
@@ -94,7 +94,7 @@ public class GeneratorCodeConfig {
                 return false;
             }
         });
-        */
+        *//*
 //        cfg.setFileOutConfigList(focList);
 //        mpg.setCfg(cfg);
 
@@ -128,6 +128,6 @@ public class GeneratorCodeConfig {
         strategy.setTablePrefix(pc.getModuleName() + "_");
         mpg.setStrategy(strategy);
         mpg.setTemplateEngine(new FreemarkerTemplateEngine());
-        mpg.execute();
+        mpg.execute();*/
     }
 }
