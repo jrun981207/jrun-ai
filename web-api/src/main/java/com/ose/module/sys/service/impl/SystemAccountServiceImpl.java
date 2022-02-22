@@ -113,6 +113,7 @@ public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, Syst
             throw new OSEException("用户名或密码不正确");
         }
         StpUtil.login(user.getId());
+        StpUtil.getSession().set("user",user);
         LoginVO loginVO = new LoginVO();
         loginVO.setToken(StpUtil.getTokenValue());
         return loginVO;

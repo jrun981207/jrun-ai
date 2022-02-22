@@ -11,6 +11,7 @@ import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.ose.config.CustomIdGenerator;
 import com.ose.exception.OSEException;
 import com.ose.module.sys.enums.SystemDictionaryType;
 import com.ose.module.sys.mapper.SystemDictionaryMapper;
@@ -72,7 +73,7 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
         saveVerify(dictionaryVO);
         SystemDictionary dictionary = new SystemDictionary();
         //设置ID
-        dictionary.setId(sid.nextShort());
+        dictionary.setId(new CustomIdGenerator().nextUUID(dictionary));
         dictionary.setTissue(1L);
         dictionary.setValue(dictionaryVO.getValue());
         dictionary.setLabel(dictionaryVO.getLabel());
@@ -80,9 +81,6 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
         dictionary.setStat(dictionaryVO.getStat());
         dictionary.setSort(dictionaryVO.getSort());
         dictionary.setFatherId(dictionaryVO.getFatherId());
-        dictionary.setCreateId(StpUtil.getLoginIdAsString());
-        dictionary.setCreateDate(new Date());
-        dictionary.setUpdateDate(new Date());
         this.save(dictionary);
         return dictionary;
     }
