@@ -1,8 +1,8 @@
 package com.ose.module.sys.controller;
 
 
-import com.ose.module.sys.model.bo.LoginBO;
-import com.ose.module.sys.model.bo.SystemUserBo;
+import com.ose.module.sys.bo.LoginBO;
+import com.ose.module.sys.bo.SystemUserBo;
 import com.ose.module.sys.service.SystemAccountService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;

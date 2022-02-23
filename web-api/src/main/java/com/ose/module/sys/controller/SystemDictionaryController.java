@@ -2,10 +2,9 @@ package com.ose.module.sys.controller;
 
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import com.ose.module.sys.model.SystemDictionary;
-import com.ose.module.sys.model.vo.DictionaryVO;
+import com.ose.module.sys.entity.SystemDictionary;
+import com.ose.module.sys.vo.DictionaryVO;
 import com.ose.module.sys.service.SystemDictionaryService;
-import com.ose.utils.PageUtils;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

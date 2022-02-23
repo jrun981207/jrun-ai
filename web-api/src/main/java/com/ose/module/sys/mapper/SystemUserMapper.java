@@ -1,7 +1,7 @@
 package com.ose.module.sys.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.ose.module.sys.model.SystemUser;
+import com.ose.module.sys.entity.SystemUser;
 
 /**
  * <p>

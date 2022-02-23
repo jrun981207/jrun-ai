@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.ose.module.sys.mapper.SystemUserMapper" >
-  <resultMap id="BaseResultMap" type="com.ose.module.sys.model.SystemUser" >
+  <resultMap id="BaseResultMap" type="com.ose.module.sys.entity.SystemUser" >
     <!--
       WARNING - @mbg.generated
     -->

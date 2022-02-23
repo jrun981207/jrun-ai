@@ -1,6 +1,6 @@
 package com.ose.module.config;
 import cn.dev33.satoken.stp.StpUtil;
-import com.ose.module.sys.model.SystemUser;
+import com.ose.module.sys.entity.SystemUser;
 import lombok.SneakyThrows;
 import mybatis.mate.datascope.AbstractDataScopeProvider;
 import mybatis.mate.datascope.DataScopeProperty;
@@ -19,6 +19,7 @@ import java.util.Date;
 @Configuration
 public class DataScopeConfig {
     public final static String SYS_DICTIONARY = "system_dictionary";
+    public final static String SYS_MENU = "sys_menu";
 
 
     @Bean

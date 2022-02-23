@@ -1,13 +1,12 @@
 package com.ose.module.sys.service;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.ose.module.sys.model.SystemUser;
-import com.ose.module.sys.model.bo.LoginBO;
-import com.ose.module.sys.model.bo.SystemUserBo;
-import com.ose.module.sys.model.vo.AdminInfoVo;
-import com.ose.module.sys.model.vo.LoginVO;
-import com.ose.module.sys.model.vo.UsersVO;
+import com.ose.module.sys.entity.SystemUser;
+import com.ose.module.sys.bo.LoginBO;
+import com.ose.module.sys.bo.SystemUserBo;
+import com.ose.module.sys.vo.AdminInfoVo;
+import com.ose.module.sys.vo.LoginVO;
+import com.ose.module.sys.vo.UsersVO;
 
 /**
  * <p>

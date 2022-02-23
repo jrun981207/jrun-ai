@@ -1,9 +1,9 @@
 package com.ose.module.sys.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.ose.module.sys.model.SystemDictionary;
-import com.ose.module.sys.model.vo.DictionaryVO;
-import com.ose.module.sys.model.vo.SystemDictionaryVo;
+import com.ose.module.sys.entity.SystemDictionary;
+import com.ose.module.sys.vo.DictionaryVO;
+import com.ose.module.sys.vo.SystemDictionaryVo;
 import com.ose.utils.PageUtils;
 
 import java.util.HashMap;
