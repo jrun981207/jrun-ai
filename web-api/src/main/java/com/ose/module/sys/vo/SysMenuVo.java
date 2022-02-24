@@ -38,6 +38,11 @@ public class SysMenuVo {
     private String path;
 
     /**
+     * 权限码
+     */
+    private String auto;
+
+    /**
      * 打开方式
      */
     private Integer opentype;

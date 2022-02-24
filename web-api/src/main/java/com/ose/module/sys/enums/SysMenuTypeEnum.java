@@ -1,6 +1,6 @@
 package com.ose.module.sys.enums;
 
-public enum SysMenuType {
+public enum SysMenuTypeEnum {
 
     LEVE_MENU(1, "顶级菜单"),
     CHILDREN_MENU(2, "子级菜单"),
@@ -9,7 +9,7 @@ public enum SysMenuType {
     private Integer code;
     private String value;
 
-    SysMenuType(Integer code, String value) {
+    SysMenuTypeEnum(Integer code, String value) {
         this.code = code;
         this.value = value;
     }

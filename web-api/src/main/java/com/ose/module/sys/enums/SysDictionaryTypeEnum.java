@@ -1,6 +1,6 @@
 package com.ose.module.sys.enums;
 
-public enum SystemDictionaryType {
+public enum SysDictionaryTypeEnum {
 
     DICTIONARY(1, "字典"),
     DICTIONARY_TYPE(2, "字典项目");
@@ -8,7 +8,7 @@ public enum SystemDictionaryType {
     private Integer code;
     private String value;
 
-    SystemDictionaryType(Integer code, String value) {
+    SysDictionaryTypeEnum(Integer code, String value) {
         this.code = code;
         this.value = value;
     }

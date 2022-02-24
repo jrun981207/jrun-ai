@@ -8,7 +8,6 @@ import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import org.springframework.stereotype.Controller;
 
 import java.util.HashMap;
 
@@ -48,5 +47,11 @@ public class SysMenuController {
     @PostMapping("save")
     public R menuSave(@RequestBody SysMenu menu) {
         return R.ok(sysMenuService.menuSave(menu));
+    }
+
+    @PostMapping("update")
+    public R menuUpdate(@RequestBody SysMenu menu){
+        sysMenuService.menuUpdate(menu);
+     return R.ok();
     }
 }

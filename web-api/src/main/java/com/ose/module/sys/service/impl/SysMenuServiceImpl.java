@@ -7,11 +7,10 @@ import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.ose.config.CustomIdGenerator;
 import com.ose.exception.OSEException;
 import com.ose.module.sys.entity.SysMenu;
-import com.ose.module.sys.enums.SysMenuType;
+import com.ose.module.sys.enums.SysMenuTypeEnum;
 import com.ose.module.sys.mapper.SysMenuMapper;
 import com.ose.module.sys.service.SysMenuService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.ose.module.sys.vo.DictionaryVO;
 import com.ose.module.sys.vo.SysMenuVo;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
@@ -49,10 +48,23 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
      */
     @Override
     public SysMenu menuSave(SysMenu menu) {
+        //保存数据验证
         saveVerify(menu);
-        menu.setId(new CustomIdGenerator().nextUUID(menu));
         this.save(menu);
         return menu;
+    }
+
+    /**
+     * 菜单修改
+     * @param menu
+     * @return
+     */
+    @Override
+    public SysMenu menuUpdate(SysMenu menu) {
+        // 修改数据验证
+        updateVerify(menu);
+        this.updateById(menu);
+        return null;
     }
 
 
@@ -66,7 +78,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
             queryWrapper.eq(SysMenu::getParentId,id);
         }
         //排除按钮数据
-        queryWrapper.ne(SysMenu::getType, SysMenuType.MENU_BUTTON.getCode());
+        queryWrapper.ne(SysMenu::getType, SysMenuTypeEnum.MENU_BUTTON.getCode());
         List<SysMenu> sysMenuList = this.list(queryWrapper);
         if(CollectionUtils.isNotEmpty(sysMenuList)){
             sysMenuVoList = new ArrayList<>();
@@ -78,6 +90,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
                 sysMenuVo.setType(sysMenu.getType());//类型
                 sysMenuVo.setSubtitle(sysMenu.getSubtitle());//副标题
                 sysMenuVo.setPath(sysMenu.getPath());//路径
+                sysMenuVo.setAuto(sysMenu.getAuto());//权限码
                 sysMenuVo.setOpentype(sysMenu.getOpentype());//打开方式
                 sysMenuVo.setAuth(sysMenu.getSubtitle());//ID
                 //查询下级菜单
@@ -89,7 +102,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
     }
 
     /**
-     * 标题保存验证
+     * 菜单保存验证
      * @param sysMenu
      * @return
      */
@@ -98,11 +111,44 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         if(StrUtil.isEmpty(sysMenu.getLabel())){
             throw new OSEException("请输入标题");
         }
-        if(StrUtil.isEmpty(sysMenu.getPath())){
+        //不为菜单按钮时,需控制路径不能为空
+        if(!sysMenu.getType().equals(SysMenuTypeEnum.MENU_BUTTON.getCode()) && StrUtil.isEmpty(sysMenu.getPath())){
+            throw new OSEException("请输入路径");
+        }
+        //为菜单按钮时,需控制
+        if(!sysMenu.getType().equals(SysMenuTypeEnum.MENU_BUTTON.getCode()) && StrUtil.isEmpty(sysMenu.getPath())){
             throw new OSEException("请输入路径");
         }
         LambdaQueryWrapper<SysMenu> queryWrapper = new QueryWrapper<SysMenu>().lambda();
         queryWrapper.eq(SysMenu::getLabel,sysMenu.getLabel());
+        List<SysMenu> menuList = this.list(queryWrapper);
+        if(CollectionUtils.isNotEmpty(menuList)){
+            throw new OSEException(String.format("标题[%s],已经存在，请重复输入",sysMenu.getLabel()));
+        }
+        return true;
+    }
+
+    /**
+     * 菜单更新验证
+     * @param sysMenu
+     * @return
+     */
+    private boolean updateVerify(SysMenu sysMenu) {
+
+        if(StrUtil.isEmpty(sysMenu.getLabel())){
+            throw new OSEException("请输入标题");
+        }
+        //不为菜单按钮时,需控制路径不能为空
+        if(!sysMenu.getType().equals(SysMenuTypeEnum.MENU_BUTTON.getCode()) && StrUtil.isEmpty(sysMenu.getPath())){
+            throw new OSEException("请输入路径");
+        }
+        //为菜单按钮时,需控制
+        if(!sysMenu.getType().equals(SysMenuTypeEnum.MENU_BUTTON.getCode()) && StrUtil.isEmpty(sysMenu.getPath())){
+            throw new OSEException("请输入路径");
+        }
+        LambdaQueryWrapper<SysMenu> queryWrapper = new QueryWrapper<SysMenu>().lambda();
+        queryWrapper.eq(SysMenu::getLabel,sysMenu.getLabel());
+        queryWrapper.ne(SysMenu::getId,sysMenu.getId());
         List<SysMenu> menuList = this.list(queryWrapper);
         if(CollectionUtils.isNotEmpty(menuList)){
             throw new OSEException(String.format("标题[%s],已经存在，请重复输入",sysMenu.getLabel()));

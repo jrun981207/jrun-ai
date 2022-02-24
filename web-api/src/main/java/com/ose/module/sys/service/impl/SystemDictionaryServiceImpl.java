@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.ose.config.CustomIdGenerator;
 import com.ose.exception.OSEException;
-import com.ose.module.sys.enums.SystemDictionaryType;
+import com.ose.module.sys.enums.SysDictionaryTypeEnum;
 import com.ose.module.sys.mapper.SystemDictionaryMapper;
 import com.ose.module.sys.entity.SystemDictionary;
 
@@ -59,7 +59,6 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
         saveVerify(dictionaryVO);
         SystemDictionary dictionary = new SystemDictionary();
         //设置ID
-        dictionary.setId(new CustomIdGenerator().nextUUID(dictionary));
         dictionary.setTissue(1L);
         dictionary.setValue(dictionaryVO.getValue());
         dictionary.setLabel(dictionaryVO.getLabel());
@@ -116,7 +115,7 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
     @Override
     public PageUtils getDictionaryItemList(HashMap<String, Object> param) {
         LambdaQueryWrapper<SystemDictionary> queryWrapper = new QueryWrapper<SystemDictionary>().lambda();
-        queryWrapper.eq(SystemDictionary::getType, SystemDictionaryType.DICTIONARY_TYPE.getCode());
+        queryWrapper.eq(SystemDictionary::getType, SysDictionaryTypeEnum.DICTIONARY_TYPE.getCode());
         queryWrapper.eq(SystemDictionary::getFatherId, param.get("id"));
         queryWrapper.like(!StrUtil.isEmptyIfStr(param.get("value")), SystemDictionary::getValue, param.get("value").toString().trim());
         IPage<SystemDictionary> page = this.page(new OPage<SystemDictionary>().getPage(param), queryWrapper);
@@ -140,7 +139,7 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
         } else {
             dwq.isNull(SystemDictionary::getFatherId);
         }
-        dwq.eq(SystemDictionary::getType, SystemDictionaryType.DICTIONARY.getCode());
+        dwq.eq(SystemDictionary::getType, SysDictionaryTypeEnum.DICTIONARY.getCode());
         List<SystemDictionary> dictionaryList = this.list(dwq);
         if (CollectionUtils.isNotEmpty(dictionaryList)) {
             dictionaryVoList = new ArrayList<>();
@@ -188,21 +187,21 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
             throw new OSEException("字典类型不能为空");
         }
 
-        if (dictionaryVO.getType() == SystemDictionaryType.DICTIONARY.getCode()) {
+        if (dictionaryVO.getType() == SysDictionaryTypeEnum.DICTIONARY.getCode()) {
             //字典类型：字典, 字典值不能重复
             LambdaQueryWrapper<SystemDictionary> queryWrapper = new QueryWrapper<SystemDictionary>().lambda();
             queryWrapper.eq(SystemDictionary::getValue, dictionaryVO.getValue());
-            queryWrapper.eq(SystemDictionary::getType, SystemDictionaryType.DICTIONARY.getCode());
+            queryWrapper.eq(SystemDictionary::getType, SysDictionaryTypeEnum.DICTIONARY.getCode());
             List<SystemDictionary> dictionaryList = this.list(queryWrapper);
             if (CollectionUtils.isNotEmpty(dictionaryList)) {
                 throw new OSEException(String.format("字典值[%s]已经存在,请重新输入字典值", dictionaryVO.getValue()));
             }
-        } else if (dictionaryVO.getType() == SystemDictionaryType.DICTIONARY_TYPE.getCode()) {
+        } else if (dictionaryVO.getType() == SysDictionaryTypeEnum.DICTIONARY_TYPE.getCode()) {
             //字典类型：字典项，上级ID加字典值不能重复
             LambdaQueryWrapper<SystemDictionary> queryWrapper = new QueryWrapper<SystemDictionary>().lambda();
             queryWrapper.eq(SystemDictionary::getValue, dictionaryVO.getValue());
             queryWrapper.eq(SystemDictionary::getFatherId, dictionaryVO.getFatherId());
-            queryWrapper.eq(SystemDictionary::getType, SystemDictionaryType.DICTIONARY_TYPE.getCode());
+            queryWrapper.eq(SystemDictionary::getType, SysDictionaryTypeEnum.DICTIONARY_TYPE.getCode());
             List<SystemDictionary> dictionaryList = this.list(queryWrapper);
             if (CollectionUtils.isNotEmpty(dictionaryList)) {
                 throw new OSEException(String.format("字典值[%s]已经存在,请重新输入字典值", dictionaryVO.getValue()));
@@ -244,7 +243,7 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
             throw new OSEException("字典类型不能为空");
         }
 
-        if (dictionaryVO.getType() == SystemDictionaryType.DICTIONARY.getCode()) {
+        if (dictionaryVO.getType() == SysDictionaryTypeEnum.DICTIONARY.getCode()) {
             //字典类型：字典, 字典值不能重复
             LambdaQueryWrapper<SystemDictionary> queryWrapper = new QueryWrapper<SystemDictionary>().lambda();
             queryWrapper.eq(SystemDictionary::getValue, dictionaryVO.getValue());
@@ -253,7 +252,7 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
             if (CollectionUtils.isNotEmpty(dictionaryList)) {
                 throw new OSEException(String.format("字典值[%s]已经存在,请重新输入字典值", dictionaryVO.getValue()));
             }
-        } else if (dictionaryVO.getType() == SystemDictionaryType.DICTIONARY_TYPE.getCode()) {
+        } else if (dictionaryVO.getType() == SysDictionaryTypeEnum.DICTIONARY_TYPE.getCode()) {
             //字典类型：字典项，上级ID加字典值不能重复
             LambdaQueryWrapper<SystemDictionary> queryWrapper = new QueryWrapper<SystemDictionary>().lambda();
             queryWrapper.eq(SystemDictionary::getValue, dictionaryVO.getValue());
@@ -278,7 +277,7 @@ public class SystemDictionaryServiceImpl extends ServiceImpl<SystemDictionaryMap
         if (null == dictionary) {
             throw new OSEException(String.format("当前字典已经不存在"));
         }
-        if (dictionary.getType() == SystemDictionaryType.DICTIONARY.getCode()) {
+        if (dictionary.getType() == SysDictionaryTypeEnum.DICTIONARY.getCode()) {
             //如果为字典需判断，是否存在下级字典项
             LambdaQueryWrapper<SystemDictionary> queryWrapper = new QueryWrapper<SystemDictionary>().lambda();
             queryWrapper.eq(SystemDictionary::getFatherId, dictionary.getId());

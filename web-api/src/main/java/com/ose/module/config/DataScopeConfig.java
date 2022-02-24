@@ -1,11 +1,14 @@
 package com.ose.module.config;
 import cn.dev33.satoken.stp.StpUtil;
+import com.alibaba.fastjson.JSONObject;
+import com.ose.config.CustomIdGenerator;
 import com.ose.module.sys.entity.SystemUser;
 import lombok.SneakyThrows;
 import mybatis.mate.datascope.AbstractDataScopeProvider;
 import mybatis.mate.datascope.DataScopeProperty;
 import mybatis.mate.datascope.IDataScopeProvider;
 import net.sf.jsqlparser.statement.select.PlainSelect;
+import org.apache.ibatis.binding.MapperMethod;
 import org.apache.ibatis.mapping.MappedStatement;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -43,6 +46,10 @@ public class DataScopeConfig {
                     Date date = new Date();
                     //从缓存中获取用户信息
                     SystemUser user = (SystemUser) StpUtil.getSession().get("user");
+                    //主键ID
+                    Field id=clazz.getDeclaredField("id");
+                    id.setAccessible(true);
+                    id.set(arg,new CustomIdGenerator().nextUUID(null));
                     //创建人信息
                     Field createId=clazz.getDeclaredField("createId");
                     createId.setAccessible(true);
@@ -72,8 +79,27 @@ public class DataScopeConfig {
                 System.err.println("------------------  执行【删除】 你可以干点什么");
             }
 
+            @SneakyThrows
             @Override
             public void processUpdate(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
+                Object argOne = args[1];
+                Object arg = ((MapperMethod.ParamMap) argOne).get("et");
+                if (arg != null) {
+                    Class clazz=arg.getClass();
+                    Date date = new Date();
+                    //从缓存中获取用户信息
+                    SystemUser user = (SystemUser) StpUtil.getSession().get("user");
+                    //修改人信息
+                    Field updateId=clazz.getDeclaredField("updateId");
+                    updateId.setAccessible(true);
+                    updateId.set(arg,user.getId());
+                    Field updateBy=clazz.getDeclaredField("updateBy");
+                    updateBy.setAccessible(true);
+                    updateBy.set(arg,user.getUserName());
+                    Field updateDate=clazz.getDeclaredField("updateDate");
+                    updateDate.setAccessible(true);
+                    updateDate.set(arg,date);
+                }
                 System.err.println("------------------  执行【更新】 你可以干点什么");
             }
         };

@@ -30,4 +30,11 @@ public interface SysMenuService extends IService<SysMenu> {
      * @return
      */
     SysMenu menuSave(SysMenu menu);
+
+    /**
+     * 菜单修改
+     * @param menu
+     * @return
+     */
+    SysMenu menuUpdate(SysMenu menu);
 }
