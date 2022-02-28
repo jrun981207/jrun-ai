@@ -25,6 +25,10 @@ public class MybatisPlusConfig {
         return interceptor;
     }
 
+    /**
+     * 主键ID生成
+     * @return
+     */
     @Bean
     public IdentifierGenerator idGenerator() {
         return new CustomIdGenerator();

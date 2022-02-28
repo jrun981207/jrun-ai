@@ -1,8 +1,9 @@
 package com.ose.module.sys.service;
 
+import com.ose.module.sys.bo.SysMenuBo;
 import com.ose.module.sys.entity.SysMenu;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.ose.module.sys.vo.SysMenuVo;
+import com.ose.module.sys.vo.SysMenuTreeVo;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,28 +14,28 @@ import java.util.List;
  * </p>
  *
  * @author Jrun
- * @since 2022-02-23
+ * @since 2022-02-28
  */
 public interface SysMenuService extends IService<SysMenu> {
-
     /**
-     * 获取tree菜单列表
+     * 获取菜单tree列表
      * @param param
      * @return
      */
-    List<SysMenuVo> menuList(HashMap<String,Object> param);
+    List<SysMenuTreeVo> menuTreeList(HashMap<String,Object> param);
+
 
     /**
      * 菜单保存
-     * @param menu
+     * @param sysMenuBo
      * @return
      */
-    SysMenu menuSave(SysMenu menu);
+    SysMenu saveMenu(SysMenuBo sysMenuBo);
 
     /**
-     * 菜单修改
-     * @param menu
+     * 菜单保存
+     * @param sysMenuBo
      * @return
      */
-    SysMenu menuUpdate(SysMenu menu);
+    SysMenu updateMenu(SysMenuBo sysMenuBo);
 }

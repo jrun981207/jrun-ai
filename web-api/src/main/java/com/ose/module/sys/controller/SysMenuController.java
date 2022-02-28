@@ -1,13 +1,13 @@
 package com.ose.module.sys.controller;
 
 
-import cn.dev33.satoken.annotation.SaCheckLogin;
-import com.ose.module.sys.entity.SysMenu;
+import com.ose.module.sys.bo.SysMenuBo;
 import com.ose.module.sys.service.SysMenuService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.stereotype.Controller;
 
 import java.util.HashMap;
 
@@ -17,7 +17,7 @@ import java.util.HashMap;
  * </p>
  *
  * @author Jrun
- * @since 2022-02-23
+ * @since 2022-02-28
  */
 @RestController
 @RequestMapping("/sys/menu/")
@@ -26,32 +26,24 @@ public class SysMenuController {
     private SysMenuService sysMenuService;
 
     /**
-     * 获取tree菜单列表
-     *
-     * @param param
+     * 获取菜单tree列表
+     * @param params
      * @return
      */
-    @SaCheckLogin
-    @GetMapping("list")
-    public R menuList(@RequestParam HashMap<String, Object> param) {
-        return R.ok(sysMenuService.menuList(param));
+    @GetMapping("tree-list")
+    private R menuTreeList(@RequestParam HashMap<String,Object> params){
+        return R.ok(sysMenuService.menuTreeList(params));
     }
 
-    /**
-     * 菜单保存
-     *
-     * @param menu
-     * @return
-     */
-    @SaCheckLogin
     @PostMapping("save")
-    public R menuSave(@RequestBody SysMenu menu) {
-        return R.ok(sysMenuService.menuSave(menu));
+    private R menuSave(@RequestBody SysMenuBo menuBo){
+        sysMenuService.saveMenu(menuBo);
+       return R.ok();
+    }
+    @PostMapping("update")
+    private R menuUpdate(@RequestBody SysMenuBo menuBo){
+        sysMenuService.updateMenu(menuBo);
+        return R.ok();
     }
 
-    @PostMapping("update")
-    public R menuUpdate(@RequestBody SysMenu menu){
-        sysMenuService.menuUpdate(menu);
-     return R.ok();
-    }
 }

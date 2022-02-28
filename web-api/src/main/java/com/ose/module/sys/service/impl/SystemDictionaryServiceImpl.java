@@ -18,8 +18,10 @@ import com.ose.module.sys.vo.SystemDictionaryVo;
 import com.ose.module.sys.service.SystemDictionaryService;
 import com.ose.utils.OPage;
 import com.ose.utils.PageUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
+import org.springframework.util.Base64Utils;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -2,6 +2,7 @@ package com.ose.module.sys.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.ose.utils.OPage;
 import com.ose.module.sys.mapper.SystemUserMapper;
@@ -30,8 +31,6 @@ import java.util.HashMap;
 @Primary
 public class SystemUserServiceImpl extends ServiceImpl<SystemUserMapper, SystemUser> implements SystemUserService {
     private final Logger logger = LoggerFactory.getLogger(SystemUserServiceImpl.class);
-    @Autowired
-    private SystemUserMapper systemUserMapper;
 
     /**
      * 查询用户信息
