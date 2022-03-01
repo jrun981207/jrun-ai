@@ -3,6 +3,7 @@ package com.ose.module.sys.service;
 import com.ose.module.sys.bo.SysMenuBo;
 import com.ose.module.sys.entity.SysMenu;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.ose.module.sys.vo.SysMenuListVo;
 import com.ose.module.sys.vo.SysMenuTreeVo;
 
 import java.util.HashMap;
@@ -23,6 +24,13 @@ public interface SysMenuService extends IService<SysMenu> {
      * @return
      */
     List<SysMenuTreeVo> menuTreeList(HashMap<String,Object> param);
+
+    /**
+     * 获取菜单tree列表
+     * @param param
+     * @return
+     */
+    List<SysMenuListVo> menu(HashMap<String,Object> param);
 
 
     /**
