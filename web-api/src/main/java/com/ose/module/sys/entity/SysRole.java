@@ -2,7 +2,8 @@ package com.ose.module.sys.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.util.Date;
+
 import lombok.Data;
 
 /**
@@ -11,7 +12,7 @@ import lombok.Data;
  * </p>
  *
  * @author Jrun
- * @since 2022-02-23
+ * @since 2022-03-02
  */
 @TableName("sys_role")
 @Data
@@ -25,9 +26,9 @@ public class SysRole implements Serializable {
     private String id;
 
     /**
-     * 组织ID
+     * 租户ID
      */
-    private Long tenantId;
+    private String tenantId;
 
     /**
      * 角色编码
@@ -40,14 +41,14 @@ public class SysRole implements Serializable {
     private String roleName;
 
     /**
-     * 是否有效
+     * 角色类型
      */
-    private Long isValid;
+    private Long roleType;
 
     /**
      * 创建人ID
      */
-    private Long createId;
+    private String createId;
 
     /**
      * 创建人姓名
@@ -57,12 +58,12 @@ public class SysRole implements Serializable {
     /**
      * 创建时间
      */
-    private LocalDateTime createDate;
+    private Date createDate;
 
     /**
      * 修改人ID
      */
-    private Long updateId;
+    private String updateId;
 
     /**
      * 修改人
@@ -72,6 +73,6 @@ public class SysRole implements Serializable {
     /**
      * 修改时间
      */
-    private LocalDateTime updateDate;
+    private Date updateDate;
 
 }

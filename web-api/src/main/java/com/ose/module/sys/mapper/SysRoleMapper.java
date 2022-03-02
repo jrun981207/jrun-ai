@@ -1,10 +1,10 @@
 package com.ose.module.sys.mapper;
 
-import cn.hutool.core.util.PageUtil;
+import com.ose.module.config.DataScopeConfig;
 import com.ose.module.sys.entity.SysRole;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-
-import java.util.HashMap;
+import mybatis.mate.annotation.DataScope;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -12,8 +12,10 @@ import java.util.HashMap;
  * </p>
  *
  * @author Jrun
- * @since 2022-02-23
+ * @since 2022-03-02
  */
+@DataScope(type = DataScopeConfig.SYS_DICTIONARY)
+@Mapper
 public interface SysRoleMapper extends BaseMapper<SysRole> {
-    PageUtil roleList(HashMap<String,Object> page);
+
 }

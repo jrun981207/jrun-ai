@@ -1,16 +1,12 @@
 package com.ose.module.sys.controller;
 
 
-import cn.dev33.satoken.annotation.SaCheckLogin;
+import cn.hutool.core.util.PageUtil;
+import com.ose.module.sys.bo.SysRoleBo;
 import com.ose.module.sys.service.SysRoleService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 
@@ -20,7 +16,7 @@ import java.util.HashMap;
  * </p>
  *
  * @author Jrun
- * @since 2022-02-23
+ * @since 2022-03-02
  */
 @RestController
 @RequestMapping("/sys/role/")
@@ -29,14 +25,43 @@ public class SysRoleController {
     private SysRoleService sysRoleService;
 
     /**
-     * 获取菜单树
+     * 获取角色列表
      * @param params
      * @return
      */
-    @SaCheckLogin
     @GetMapping("list")
     public R roleList(@RequestParam HashMap<String, Object> params){
-        return R.ok().put(sysRoleService.roleList(params));
+     return  R.ok(sysRoleService.getList(params));
+    }
+
+    /**
+     * 角色添加
+     * @param sysRoleBo
+     * @return
+     */
+    @PostMapping("save")
+    public R saveRole(@RequestBody SysRoleBo sysRoleBo){
+        return R.ok(sysRoleService.roleSave(sysRoleBo));
+    }
+
+    /**
+     * 角色修改
+     * @param sysRoleBo
+     * @return
+     */
+    @PostMapping("update")
+    public R updateRole(@RequestBody SysRoleBo sysRoleBo){
+        return R.ok(sysRoleService.roleUpdate(sysRoleBo));
+    }
+
+    /**
+     * 删除数据
+     * @param id
+     * @return
+     */
+    @GetMapping("del/{id}")
+    public R deleteRole(@PathVariable("id") String id){
+        return R.ok(sysRoleService.roleDelete(id));
     }
 
 }

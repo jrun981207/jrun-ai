@@ -125,9 +125,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
                 //复制数据
                 BeanUtil.copyProperties(sysMenu, sysMenuVo);
                 SysMenuMetaVo sysMenuMetaVo = new SysMenuMetaVo();
-                sysMenuMetaVo.setIcon(sysMenu.getIcon());
-                sysMenuMetaVo.setTitle(sysMenu.getTitle());
-                sysMenuMetaVo.setSort(sysMenu.getSort());
+                BeanUtil.copyProperties(sysMenu, sysMenuMetaVo);
                 sysMenuVo.setMeta(sysMenuMetaVo);
                 //查询下级菜单
                 sysMenuVo.setChildren(getMenuList(sysMenu.getId()));

@@ -3,10 +3,10 @@
 <mapper namespace="com.ose.module.sys.mapper.SysRoleMapper">
     <resultMap id="BaseResultMap" type="com.ose.module.sys.entity.SysRole" >
         <id column="ID" property="id" jdbcType="VARCHAR" />
-        <result column="TENANT_ID" property="tenantId" jdbcType="INTEGER" />
+        <result column="TENANT_ID" property="tenantId" jdbcType="VARCHAR" />
         <result column="ROLE_CODE" property="roleCode" jdbcType="VARCHAR" />
         <result column="ROLE_NAME" property="roleName" jdbcType="VARCHAR" />
-        <result column="IS_VALID" property="isValid" jdbcType="INTEGER" />
+        <result column="ROLE_TYPE" property="roleType" jdbcType="VARCHAR" />
         <result column="CREATE_ID" property="createId" jdbcType="VARCHAR" />
         <result column="CREATED_BY" property="createBy" jdbcType="VARCHAR" />
         <result column="UPDATED_DATE" property="createDate" jdbcType="TIMESTAMP" />
