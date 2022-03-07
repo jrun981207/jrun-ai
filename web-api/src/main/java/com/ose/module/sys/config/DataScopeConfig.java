@@ -1,8 +1,7 @@
-package com.ose.module.config;
+package com.ose.module.sys.config;
 import cn.dev33.satoken.stp.StpUtil;
-import com.alibaba.fastjson.JSONObject;
 import com.ose.config.CustomIdGenerator;
-import com.ose.module.sys.entity.SystemUser;
+import com.ose.module.sys.entity.SysUser;
 import lombok.SneakyThrows;
 import mybatis.mate.datascope.AbstractDataScopeProvider;
 import mybatis.mate.datascope.DataScopeProperty;
@@ -34,7 +33,7 @@ public class DataScopeConfig {
              */
             @Override
             public void setWhere(PlainSelect plainSelect, Object[] args, DataScopeProperty dataScopeProperty) {
-                System.err.println("------------------  执行【查询】 你可以干点什么");
+                //System.err.println("------------------  执行【查询】 你可以干点什么");
             }
 
             @SneakyThrows
@@ -45,7 +44,7 @@ public class DataScopeConfig {
                     Class clazz=arg.getClass();
                     Date date = new Date();
                     //从缓存中获取用户信息
-                    SystemUser user = (SystemUser) StpUtil.getSession().get("user");
+                    SysUser user = (SysUser) StpUtil.getSession().get("user");
                     //主键ID
                     Field id=clazz.getDeclaredField("id");
                     id.setAccessible(true);
@@ -71,12 +70,12 @@ public class DataScopeConfig {
                     updateDate.setAccessible(true);
                     updateDate.set(arg,date);
                 }
-                System.err.println("------------------  执行【插入】你可以干点什么");
+                //System.err.println("------------------  执行【插入】你可以干点什么");
             }
 
             @Override
             public void processDelete(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
-                System.err.println("------------------  执行【删除】 你可以干点什么");
+                //System.err.println("------------------  执行【删除】 你可以干点什么");
             }
 
             @SneakyThrows
@@ -88,7 +87,7 @@ public class DataScopeConfig {
                     Class clazz=arg.getClass();
                     Date date = new Date();
                     //从缓存中获取用户信息
-                    SystemUser user = (SystemUser) StpUtil.getSession().get("user");
+                    SysUser user = (SysUser) StpUtil.getSession().get("user");
                     //修改人信息
                     Field updateId=clazz.getDeclaredField("updateId");
                     updateId.setAccessible(true);
@@ -100,7 +99,7 @@ public class DataScopeConfig {
                     updateDate.setAccessible(true);
                     updateDate.set(arg,date);
                 }
-                System.err.println("------------------  执行【更新】 你可以干点什么");
+                //System.err.println("------------------  执行【更新】 你可以干点什么");
             }
         };
     }

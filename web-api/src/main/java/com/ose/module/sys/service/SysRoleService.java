@@ -4,10 +4,12 @@ import cn.hutool.core.util.PageUtil;
 import com.ose.module.sys.bo.SysRoleBo;
 import com.ose.module.sys.entity.SysRole;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.ose.module.sys.vo.SysRoleListVo;
 import com.ose.module.sys.vo.SysRoleVo;
 import com.ose.utils.PageUtils;
 
 import java.util.HashMap;
+import java.util.List;
 
 /**
  * <p>
@@ -26,6 +28,8 @@ public interface SysRoleService extends IService<SysRole> {
      * @return
      */
     PageUtils getList(HashMap<String, Object> param);
+
+    List<SysRoleListVo> getAllList(HashMap<String, Object> param);
 
     SysRoleVo roleSave(SysRoleBo sysRoleBo);
 

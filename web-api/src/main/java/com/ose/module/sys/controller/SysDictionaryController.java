@@ -2,9 +2,9 @@ package com.ose.module.sys.controller;
 
 
 import cn.dev33.satoken.annotation.SaCheckLogin;
-import com.ose.module.sys.entity.SystemDictionary;
+import com.ose.module.sys.entity.SysDictionary;
 import com.ose.module.sys.vo.DictionaryVO;
-import com.ose.module.sys.service.SystemDictionaryService;
+import com.ose.module.sys.service.SysDictionaryService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -21,9 +21,9 @@ import java.util.HashMap;
  */
 @RestController
 @RequestMapping("/sys/dictionary/")
-public class SystemDictionaryController {
+public class SysDictionaryController {
     @Autowired
-    private SystemDictionaryService dictionaryService;
+    private SysDictionaryService dictionaryService;
 
     /**
      * 获取字典树列表
@@ -43,7 +43,7 @@ public class SystemDictionaryController {
     @SaCheckLogin
     @PostMapping("save")
     public R dictionarySave(@RequestBody DictionaryVO dictionaryVO){
-        SystemDictionary systemDictionary = dictionaryService.saveInfo(dictionaryVO);
+        SysDictionary systemDictionary = dictionaryService.saveInfo(dictionaryVO);
         return R.ok(systemDictionary);
     }
 

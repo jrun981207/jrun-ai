@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
+import java.util.Date;
+import java.util.List;
 
 /**
  * <p>
@@ -19,100 +21,98 @@ import java.time.LocalDateTime;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class SystemUser extends Model {
+public class SysUser extends Model {
 
     private static final long serialVersionUID = 1L;
 
     /**
      * 乐观锁
      */
-    @TableField("REVISION")
     private Integer revision;
 
     /**
      * 主键ID
      */
-    @TableId("ID")
     private String id;
 
     /**
      * 组织ID
      */
-    @TableField("TISSUE")
-    private Integer tissue;
+    private Integer tenantId;
 
     /**
      * 用户编码
      */
-    @TableField("USER_CODE")
     private String userCode;
 
     /**
      * 用户名称
      */
-    @TableField("USER_NAME")
     private String userName;
 
     /**
      * 密码
      */
-    @TableField("PASSWORD")
     private String password;
 
     /**
      * 用户手机号
      */
-    @TableField("MOBILE")
-    private Integer mobile;
+    private String mobile;
 
     /**
      * 性别
      */
-    @TableField("SEX")
     private Integer sex;
 
     /**
      * 头像
      */
-    @TableField("AVATAR")
     private String avatar;
 
     /**
      * 邮箱
      */
-    @TableField("EMAIL")
     private String email;
 
     /**
      * 邮箱
      */
-    @TableField("STATUS")
     private Integer status;
+    /**
+     * 用户角色
+     */
+    @TableField(exist = false)
+    private List<String> roleList;
+
+    /**
+     * 创建人ID
+     */
+    private String createId;
 
     /**
      * 创建人
      */
-    @TableField("CREATE_BY")
     private String createBy;
 
     /**
      * 创建时间
      */
-    @TableField("CREATE_DATE")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime createDate;
+    private Date createDate;
 
+    /**
+     * 更新人ID
+     */
+    private String updateId;
     /**
      * 更新人
      */
-    @TableField("UPDATE_BY")
     private String updateBy;
 
     /**
      * 更新时间
      */
-    @TableField("UPDATE_DATE")
-    private LocalDateTime updateDate;
+    private Date updateDate;
 
 
 }

@@ -1,6 +1,7 @@
 package com.ose.config;
 
 import cn.dev33.satoken.router.SaHttpMethod;
+import cn.dev33.satoken.stp.StpUtil;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -35,10 +36,10 @@ public class SaTokenConfigure implements WebMvcConfigurer {
     public SaServletFilter getSaServletFilter() {
         return new SaServletFilter()
         		// 拦截与排除 path 
-        		.addInclude("/**").addExclude("/favicon.ico")
+        		.addInclude("/**").addExclude("/sys/account/login")
         		// 全局认证函数 
         		.setAuth(obj -> {
-        			// ... 
+        			SaRouter.notMatch("/sys/account/login").check(r -> StpUtil.checkLogin());
         		})
         		// 前置函数：在每次认证函数之前执行
         		.setBeforeAuth(obj -> {

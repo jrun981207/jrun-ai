@@ -1,7 +1,7 @@
 package com.ose.module.sys.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.ose.module.sys.entity.SystemUser;
+import com.ose.module.sys.entity.SysUser;
 import com.ose.module.sys.bo.LoginBO;
 import com.ose.module.sys.bo.SystemUserBo;
 import com.ose.module.sys.vo.AdminInfoVo;
@@ -16,7 +16,7 @@ import com.ose.module.sys.vo.UsersVO;
  * @author astupidcoder
  * @since 2021-10-04
  */
-public interface SystemAccountService extends IService<SystemUser> {
+public interface SysAccountService extends IService<SysUser> {
     /**
      * 用户注册
      * @param systemUserBo

@@ -1,6 +1,6 @@
 package com.ose.module.sys.mapper;
 
-import com.ose.module.config.DataScopeConfig;
+import com.ose.module.sys.config.DataScopeConfig;
 import com.ose.module.sys.entity.SysRoleMenu;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import mybatis.mate.annotation.DataScope;

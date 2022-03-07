@@ -5,15 +5,15 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.ose.exception.OSEException;
-import com.ose.module.sys.mapper.SystemUserMapper;
-import com.ose.module.sys.entity.SystemUser;
+import com.ose.module.sys.mapper.SysUserMapper;
+import com.ose.module.sys.entity.SysUser;
 import com.ose.module.sys.bo.LoginBO;
 import com.ose.module.sys.bo.SystemUserBo;
 import com.ose.module.sys.vo.AdminInfoVo;
 import com.ose.module.sys.vo.LoginVO;
 import com.ose.module.sys.vo.PermissionsVO;
 import com.ose.module.sys.vo.UsersVO;
-import com.ose.module.sys.service.SystemAccountService;
+import com.ose.module.sys.service.SysAccountService;
 import com.ose.utils.JsonUtils;
 import com.ose.utils.MD5Utils;
 import org.n3r.idworker.Sid;
@@ -36,8 +36,8 @@ import java.util.List;
  */
 @Service
 @Primary
-public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, SystemUser> implements SystemAccountService {
-    private final Logger logger = LoggerFactory.getLogger(SystemAccountServiceImpl.class);
+public class SysAccountServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements SysAccountService {
+    private final Logger logger = LoggerFactory.getLogger(SysAccountServiceImpl.class);
     public static final String REDIS_USER_TOKEN = "redis_user_token";
 
     @Autowired
@@ -53,9 +53,9 @@ public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, Syst
             throw new OSEException("用户名或密码不能为空");
         }
         //查询用户名是否存在
-        QueryWrapper<SystemUser> userQuery = new QueryWrapper<>();
+        QueryWrapper<SysUser> userQuery = new QueryWrapper<>();
         userQuery.eq("user_name", username);
-        SystemUser userOne = this.getOne(userQuery);
+        SysUser userOne = this.getOne(userQuery);
         if (userOne != null) {
             throw new OSEException("用户名已经存在");
         }
@@ -67,7 +67,7 @@ public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, Syst
         if (!password.equals(confirmPassword)) {
             throw new OSEException("两次密码不一致");
         }
-        SystemUser systemUser = new SystemUser();
+        SysUser systemUser = new SysUser();
         systemUser.setId(sid.nextShort());
         systemUser.setUserName(username);
         try {
@@ -97,7 +97,7 @@ public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, Syst
         if (StringUtils.isBlank(password)) {
             throw new OSEException("密码不能为空");
         }
-        QueryWrapper<SystemUser> userQuery = new QueryWrapper<>();
+        QueryWrapper<SysUser> userQuery = new QueryWrapper<>();
         userQuery.eq("user_name", username);
         try {
             userQuery.eq("password", MD5Utils.getMD5Str(password));
@@ -105,7 +105,7 @@ public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, Syst
             e.printStackTrace();
             logger.error(e.getMessage(), e);
         }
-        SystemUser user = this.getOne(userQuery);
+        SysUser user = this.getOne(userQuery);
         if (user == null) {
             throw new OSEException("用户名或密码不正确");
         }
@@ -121,7 +121,7 @@ public class SystemAccountServiceImpl extends ServiceImpl<SystemUserMapper, Syst
         //获取用户ID
         String loginId = (String) StpUtil.getLoginId();
         //获取当前用户对象
-        SystemUser user = this.getById(loginId);
+        SysUser user = this.getById(loginId);
         // 创建返回对象
         AdminInfoVo adminInfoVo = new AdminInfoVo();
         adminInfoVo.setUserId(user.getId());//用户ID

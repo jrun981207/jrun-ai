@@ -31,7 +31,7 @@ public class MyBatisPlusGenerator {
                 })
                 //策略配置
                 .strategyConfig(builder -> {
-                    builder.addInclude("sys_role_menu") // 设置需要生成的表名
+                    builder.addInclude("sys_user_role") // 设置需要生成的表名
                             .addTablePrefix("t_", "c_"); // 设置过滤表前缀
                 })
                 // 模块引擎配置

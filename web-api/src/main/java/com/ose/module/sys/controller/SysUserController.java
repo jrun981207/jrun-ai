@@ -1,7 +1,8 @@
 package com.ose.module.sys.controller;
 
 
-import com.ose.module.sys.service.SystemUserService;
+import com.ose.module.sys.bo.SysUserBo;
+import com.ose.module.sys.service.SysUserService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -18,9 +19,9 @@ import java.util.HashMap;
  */
 @RestController
 @RequestMapping("/sys/user/")
-public class SystemUserController {
+public class SysUserController {
     @Autowired
-    private SystemUserService userService;
+    private SysUserService userService;
 
     /**
      * 获取用户列表
@@ -32,7 +33,15 @@ public class SystemUserController {
         return R.ok(userService.getList(params));
     }
 
+    /**
+     * 用户保存
+     * @param sysUserBo
+     * @return
+     */
+    @PostMapping("save")
+    public R userSave(@RequestBody SysUserBo sysUserBo){
+        return R.ok(userService.saveUser(sysUserBo));
 
-
+    }
 
 }

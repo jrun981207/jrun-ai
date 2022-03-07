@@ -19,7 +19,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class SystemDictionary extends Model {
+public class SysDictionary extends Model {
 
     private static final long serialVersionUID = 1L;
 

@@ -3,7 +3,7 @@ package com.ose.module.sys.controller;
 
 import com.ose.module.sys.bo.LoginBO;
 import com.ose.module.sys.bo.SystemUserBo;
-import com.ose.module.sys.service.SystemAccountService;
+import com.ose.module.sys.service.SysAccountService;
 import com.ose.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -18,9 +18,9 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/sys/account")
-public class SystemAccountController {
+public class SysAccountController {
     @Autowired
-    private SystemAccountService accountService;
+    private SysAccountService accountService;
 
 
     /**

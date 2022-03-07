@@ -2,7 +2,8 @@ package com.ose.module.sys.bo;
 
 import lombok.Data;
 
-import java.time.LocalDateTime;
+import java.util.Date;
+import java.util.List;
 
 @Data
 public class SysRoleBo {
@@ -32,7 +33,12 @@ public class SysRoleBo {
     /**
      * 角色类型
      */
-    private Long roleType;
+    private Integer roleType;
+
+    /**
+     * 菜单权限
+     */
+    private List<String> menuList;
 
     /**
      * 创建人ID
@@ -47,7 +53,7 @@ public class SysRoleBo {
     /**
      * 创建时间
      */
-    private LocalDateTime createDate;
+    private Date createDate;
 
     /**
      * 修改人ID
@@ -62,5 +68,5 @@ public class SysRoleBo {
     /**
      * 修改时间
      */
-    private LocalDateTime updateDate;
+    private Date updateDate;
 }

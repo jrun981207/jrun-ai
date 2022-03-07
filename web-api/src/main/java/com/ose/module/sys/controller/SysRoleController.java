@@ -1,7 +1,5 @@
 package com.ose.module.sys.controller;
 
-
-import cn.hutool.core.util.PageUtil;
 import com.ose.module.sys.bo.SysRoleBo;
 import com.ose.module.sys.service.SysRoleService;
 import com.ose.utils.R;
@@ -32,6 +30,16 @@ public class SysRoleController {
     @GetMapping("list")
     public R roleList(@RequestParam HashMap<String, Object> params){
      return  R.ok(sysRoleService.getList(params));
+    }
+
+    /**
+     * 获取所有角色
+     * @param params
+     * @return
+     */
+    @GetMapping("all-list")
+    public R roleAllList(@RequestParam HashMap<String, Object> params){
+     return  R.ok(sysRoleService.getAllList(params));
     }
 
     /**

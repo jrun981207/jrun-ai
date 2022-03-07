@@ -1,7 +1,7 @@
 package com.ose.module.sys.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.ose.module.sys.entity.SystemDictionary;
+import com.ose.module.sys.entity.SysDictionary;
 import com.ose.module.sys.vo.DictionaryVO;
 import com.ose.module.sys.vo.SystemDictionaryVo;
 import com.ose.utils.PageUtils;
@@ -18,7 +18,7 @@ import java.util.List;
  * @author astupidcoder
  * @since 2022-02-13
  */
-public interface SystemDictionaryService extends IService<SystemDictionary> {
+public interface SysDictionaryService extends IService<SysDictionary> {
 
     /**
      * 字典树查询
@@ -31,14 +31,14 @@ public interface SystemDictionaryService extends IService<SystemDictionary> {
      * @param dictionaryVO
      * @return
      */
-    SystemDictionary saveInfo(DictionaryVO dictionaryVO);
+    SysDictionary saveInfo(DictionaryVO dictionaryVO);
 
     /**
      * 字典、字典项修改
      * @param dictionaryVO
      * @return
      */
-    SystemDictionary updateInfo(DictionaryVO dictionaryVO);
+    SysDictionary updateInfo(DictionaryVO dictionaryVO);
 
     /**
      * 字典、字典项删除

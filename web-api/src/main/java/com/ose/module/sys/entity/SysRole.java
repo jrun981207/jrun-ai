@@ -1,10 +1,14 @@
 package com.ose.module.sys.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 import lombok.Data;
+import mybatis.mate.annotation.Algorithm;
+import mybatis.mate.annotation.FieldEncrypt;
 
 /**
  * <p>
@@ -33,6 +37,7 @@ public class SysRole implements Serializable {
     /**
      * 角色编码
      */
+    @FieldEncrypt(algorithm = Algorithm.MD5_32)
     private String roleCode;
 
     /**
@@ -44,6 +49,12 @@ public class SysRole implements Serializable {
      * 角色类型
      */
     private Long roleType;
+
+    /**
+     * 角色权限
+     */
+    @TableField(exist = false)
+    private List<String> menuList;
 
     /**
      * 创建人ID
