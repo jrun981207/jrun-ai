@@ -4,14 +4,15 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.ose</groupId>
-    <artifactId>naive-api</artifactId>
+    <groupId>com.runyun</groupId>
+    <artifactId>runyun-api</artifactId>
     <packaging>pom</packaging>
     <version>1.0-SNAPSHOT</version>
     <modules>
-        <module>web-api</module>
+        <module>web-server</module>
         <module>web-start</module>
         <module>web-common</module>
+        <module>web-server</module>
     </modules>
 
     <parent>
@@ -80,6 +81,17 @@
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-mate-annotation</artifactId>
             <version>1.2.0</version>
+        </dependency>
+        <!--加密配置文件引入-->
+        <dependency>
+            <groupId>org.jasypt</groupId>
+            <artifactId>jasypt</artifactId>
+            <version>1.9.3</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jasypt</groupId>
+            <artifactId>jasypt-spring31</artifactId>
+            <version>1.9.3</version>
         </dependency>
         <!--MyBatis-Plus逆向功能所需的模板引擎-->
         <dependency>

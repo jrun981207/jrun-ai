@@ -1,0 +1,58 @@
+package com.run.module.sys.entity;
+import com.baomidou.mybatisplus.annotation.TableName;
+
+import com.run.bean.BeanEntity;
+import lombok.Data;
+import mybatis.mate.annotation.Algorithm;
+import mybatis.mate.annotation.FieldEncrypt;
+
+/**
+ * <p>
+ * 用户表 
+ * </p>
+ *
+ * @author Jrun
+ * @since 2022-03-10
+ */
+@Data
+@TableName("sys_user")
+public class SysUser extends BeanEntity {
+
+    /**
+     * 用户编码
+     */
+    private String userCode;
+
+    /**
+     * 用户名称
+     */
+    private String userName;
+
+    /**
+     * 密码
+     */
+    @FieldEncrypt(algorithm = Algorithm.MD5_32)
+    private String password;
+
+    /**
+     * 用户手机号
+     */
+    private String mobile;
+
+    /**
+     * 性别
+     */
+    private Integer sex;
+
+    /**
+     * 头像
+     */
+    private String avatar;
+
+    /**
+     * 邮箱
+     */
+    private String email;
+
+
+}

@@ -8,16 +8,20 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="web-start" />
-        <module name="web-api" />
+        <module name="web-server" />
         <module name="web-common" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="web-api" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="naive-api" options="-parameters" />
       <module name="web-api" options="-parameters" />
       <module name="web-common" options="-parameters" />
+      <module name="web-server" options="-parameters" />
       <module name="web-start" options="-parameters" />
     </option>
   </component>
