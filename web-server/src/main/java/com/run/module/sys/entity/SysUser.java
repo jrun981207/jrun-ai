@@ -3,6 +3,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import com.run.bean.BeanEntity;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 import mybatis.mate.annotation.Algorithm;
 import mybatis.mate.annotation.FieldEncrypt;
 
@@ -14,8 +17,9 @@ import mybatis.mate.annotation.FieldEncrypt;
  * @author Jrun
  * @since 2022-03-10
  */
-@Data
-@TableName("sys_user")
+@Getter
+@Setter
+@ToString
 public class SysUser extends BeanEntity {
 
     /**
@@ -53,6 +57,12 @@ public class SysUser extends BeanEntity {
      * 邮箱
      */
     private String email;
+
+    /**
+     * 失效:0-否-NO;1-是-YES;
+     */
+    private Long invalid;
+
 
 
 }

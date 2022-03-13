@@ -1,14 +1,13 @@
 package com.run.module.sys.controller;
 
 
+import com.run.module.sys.entity.BO.UserBO;
 import com.run.module.sys.service.ISysUserService;
 import com.run.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import java.util.Map;
 
 /**
  * <p>
@@ -25,13 +24,59 @@ public class SysUserController {
     private ISysUserService sysUserService;
 
     /**
+     * 查询用户分页信息
+     *
+     * @param map
+     * @return
+     */
+    @GetMapping("page")
+    public R getPage(@RequestParam Map<String, Object> map) {
+        return R.ok(sysUserService.page(map));
+    }
+
+    /**
+     * 添加用户
+     *
+     * @param userBo
+     * @return
+     */
+    @PostMapping("create")
+    public R create(@RequestBody UserBO userBo) {
+        return R.ok(sysUserService.create(userBo));
+    }
+
+
+    /**
      * 查询用户信息
+     *
      * @param id
      * @return
      */
     @GetMapping("get")
-    public R get(@RequestParam Long id){
+    public R get(@RequestParam Long id) {
         return R.ok(sysUserService.get(id));
     }
+
+    /**
+     * 修改用户
+     *
+     * @param userBO
+     * @return
+     */
+    @PostMapping("update")
+    public R update(@RequestBody UserBO userBO) {
+        return R.ok(sysUserService.modify(userBO));
+    }
+
+    /**
+     * 删除用户
+     * @param id
+     * @return
+     */
+    @PostMapping("delete/{id}")
+    public R delete(@PathVariable("id") Long id) {
+        return R.ok(sysUserService.delete(id));
+    }
+
 
 }

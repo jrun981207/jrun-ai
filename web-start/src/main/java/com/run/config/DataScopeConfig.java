@@ -39,7 +39,10 @@ public class DataScopeConfig {
             public void processInsert(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty)  {
                 Object arg = args[1];
                 if (arg != null) {
+                    //获取当前类属性
                     Class clazz=arg.getClass();
+                    //获取父类属性
+                    clazz = clazz.getSuperclass();
                     Date date = new Date();
                     //从缓存中获取用户信息
                     SysUser user = (SysUser) StpUtil.getSession().get("user");

@@ -1,11 +1,21 @@
 package com.run.module.sys.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.run.exception.RunException;
+import com.run.module.sys.entity.BO.UserBO;
 import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.mapper.SysUserMapper;
 import com.run.module.sys.service.ISysUserService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.run.utils.OPage;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Map;
 
 /**
  * <p>
@@ -20,6 +30,31 @@ import org.springframework.stereotype.Service;
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
 
     /**
+     * 用户分布列表
+     * @param map
+     * @return
+     */
+    @Override
+    public IPage page(Map<String, Object> map) {
+        LambdaQueryWrapper<SysUser> lambda = new QueryWrapper<SysUser>().lambda();
+        return this.page(new OPage<SysUser>().getPage(map), lambda);
+    }
+
+    /**
+     * 添加用户
+     * @param userBO
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public SysUser create(UserBO userBO) {
+        SysUser sysUser = new SysUser();
+        BeanUtil.copyProperties(userBO,sysUser);
+        this.save(sysUser);
+        return sysUser;
+    }
+
+    /**
      * 查询用户信息
      * @param id
      * @return
@@ -27,5 +62,31 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     public SysUser get(Long id) {
         return this.getById(id);
+    }
+
+    /**
+     * 修改用户
+     * @param userBO
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public SysUser modify(UserBO userBO) {
+        SysUser sysUser = new SysUser();
+        BeanUtil.copyProperties(userBO,sysUser);
+        this.updateById(sysUser);
+        return sysUser;
+    }
+
+    /**
+     * 删除用户
+     * @param id
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public boolean delete(Long id) {
+        this.removeById(id);
+        return true;
     }
 }

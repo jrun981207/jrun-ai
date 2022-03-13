@@ -26,7 +26,6 @@ public class SysMenu extends BeanEntity {
     private static final long serialVersionUID = 1L;
 
 
-
     /**
      * 路径
      */
@@ -86,6 +85,12 @@ public class SysMenu extends BeanEntity {
      * 权限
      */
     private String auth;
+
+    /**
+     * 失效:0-否-NO;1-是-YES;
+     */
+    private Long invalid;
+
 
     /**
      * 上级ID
