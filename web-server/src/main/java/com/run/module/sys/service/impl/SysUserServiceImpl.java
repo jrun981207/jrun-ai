@@ -19,4 +19,13 @@ import org.springframework.stereotype.Service;
 @Primary
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
 
+    /**
+     * 查询用户信息
+     * @param id
+     * @return
+     */
+    @Override
+    public SysUser get(Long id) {
+        return this.getById(id);
+    }
 }

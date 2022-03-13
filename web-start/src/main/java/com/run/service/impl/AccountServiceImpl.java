@@ -1,13 +1,21 @@
 package com.run.service.impl;
 
 import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.run.Bo.LonginBo;
 import com.run.Vo.LonginVo;
+import com.run.Vo.MenuListVo;
+import com.run.Vo.MenuMetaVo;
 import com.run.exception.RunException;
+import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.entity.SysUser;
+import com.run.module.sys.enums.sys.MenuTypeEnum;
+import com.run.module.sys.service.ISysMenuService;
 import com.run.module.sys.service.ISysUserService;
 import com.run.service.IAccountService;
 import lombok.SneakyThrows;
@@ -19,16 +27,20 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Primary
 public class AccountServiceImpl implements IAccountService {
-    @Autowired
-    private ISysUserService sysUserService;
     @Resource
     private IEncryptor encryptor;
     @Resource
     private EncryptorProperties encryptorProperties;
+    @Autowired
+    private ISysUserService sysUserService;
+    @Autowired
+    private ISysMenuService sysMenuService;
 
     @SneakyThrows
     @Override
@@ -62,5 +74,50 @@ public class AccountServiceImpl implements IAccountService {
         LonginVo rLogin = new LonginVo();
         rLogin.setToken(StpUtil.getTokenValue());
         return rLogin;
+    }
+
+    @Override
+    public SysUser info() {
+        long longinId = Long.parseLong(StpUtil.getLoginId().toString());
+        return sysUserService.getById(longinId);
+    }
+
+    @Override
+    public List<MenuListVo> menus() {
+        return this.getMenuList(null);
+    }
+
+    /**
+     * 获取当前用户菜单数据
+     * @param id
+     * @return
+     */
+    private List<MenuListVo> getMenuList(Long id) {
+        List<MenuListVo> sysMenuListVoList = null;
+        LambdaQueryWrapper<SysMenu> queryWrapper = new QueryWrapper<SysMenu>().lambda();
+        if (StrUtil.isEmptyIfStr(id)) {
+            queryWrapper.isNull(SysMenu::getParentId);
+        } else {
+            queryWrapper.eq(SysMenu::getParentId, id);
+        }
+        queryWrapper.ne(SysMenu::getType, MenuTypeEnum.BUTTON.getCode());
+
+        queryWrapper.orderByAsc(SysMenu::getSort);
+        List<SysMenu> sysMenuList = sysMenuService.list(queryWrapper);
+        if (CollectionUtils.isNotEmpty(sysMenuList)) {
+            sysMenuListVoList = new ArrayList<>();
+            for (SysMenu sysMenu : sysMenuList) {
+                MenuListVo sysMenuVo = new MenuListVo();
+                //复制数据
+                BeanUtil.copyProperties(sysMenu, sysMenuVo);
+                MenuMetaVo sysMenuMetaVo = new MenuMetaVo();
+                BeanUtil.copyProperties(sysMenu, sysMenuMetaVo);
+                sysMenuVo.setMeta(sysMenuMetaVo);
+                //查询下级菜单
+                sysMenuVo.setChildren(getMenuList(sysMenu.getId()));
+                sysMenuListVoList.add(sysMenuVo);
+            }
+        }
+        return sysMenuListVoList;
     }
 }

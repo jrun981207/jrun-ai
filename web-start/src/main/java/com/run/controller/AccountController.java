@@ -4,10 +4,7 @@ import com.run.Bo.LonginBo;
 import com.run.service.IAccountService;
 import com.run.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 登录 前端控制器
@@ -28,5 +25,23 @@ public class AccountController {
     @PostMapping("login")
     public R login(@RequestBody LonginBo longinBo){
         return R.ok(accountService.login(longinBo));
+    }
+
+    /**
+     * pc端 登录获取用户信息
+     * @return
+     */
+    @GetMapping("info")
+    public R info(){
+        return R.ok(accountService.info());
+    }
+
+    /**
+     * pc端 登录获取用户菜单数据
+     * @return
+     */
+    @GetMapping("menus")
+    public R menus(){
+        return R.ok(accountService.menus());
     }
 }

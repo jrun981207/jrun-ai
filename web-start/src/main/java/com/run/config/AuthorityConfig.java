@@ -26,7 +26,7 @@ public class AuthorityConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new SaAnnotationInterceptor())
                 .addPathPatterns("/**")
-                .excludePathPatterns("/sys/account/login");
+                .excludePathPatterns("/account/login");
     }
 
     /**

@@ -12,5 +12,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @since 2022-03-10
  */
 public interface ISysUserService extends IService<SysUser> {
+    SysUser get(Long id);
 
 }
