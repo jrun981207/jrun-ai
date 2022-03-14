@@ -31,72 +31,24 @@ public class DataScopeConfig {
              */
             @Override
             public void setWhere(PlainSelect plainSelect, Object[] args, DataScopeProperty dataScopeProperty) {
-                //System.err.println("------------------  执行【查询】 你可以干点什么");
+
             }
 
             @SneakyThrows
             @Override
             public void processInsert(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty)  {
-                Object arg = args[1];
-                if (arg != null) {
-                    //获取当前类属性
-                    Class clazz=arg.getClass();
-                    //获取父类属性
-                    clazz = clazz.getSuperclass();
-                    Date date = new Date();
-                    //从缓存中获取用户信息
-                    SysUser user = (SysUser) StpUtil.getSession().get("user");
-                    //创建人信息
-                    Field createId=clazz.getDeclaredField("createId");
-                    createId.setAccessible(true);
-                    createId.set(arg,user.getId());
-                    Field createBy=clazz.getDeclaredField("createBy");
-                    createBy.setAccessible(true);
-                    createBy.set(arg,user.getUserName());
-                    Field createDate=clazz.getDeclaredField("createDate");
-                    createDate.setAccessible(true);
-                    createDate.set(arg,date);
-                    //修改人信息
-                    Field updateId=clazz.getDeclaredField("updateId");
-                    updateId.setAccessible(true);
-                    updateId.set(arg,user.getId());
-                    Field updateBy=clazz.getDeclaredField("updateBy");
-                    updateBy.setAccessible(true);
-                    updateBy.set(arg,user.getUserName());
-                    Field updateDate=clazz.getDeclaredField("updateDate");
-                    updateDate.setAccessible(true);
-                    updateDate.set(arg,date);
-                }
-                //System.err.println("------------------  执行【插入】你可以干点什么");
+
             }
 
             @Override
             public void processDelete(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
-                //System.err.println("------------------  执行【删除】 你可以干点什么");
+
             }
 
             @SneakyThrows
             @Override
             public void processUpdate(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
-                Object argOne = args[1];
-                Object arg = ((MapperMethod.ParamMap) argOne).get("et");
-                /*if (arg != null) {
-                    Class clazz=arg.getClass();
-                    Date date = new Date();
-                    //从缓存中获取用户信息
-                    SysUser user = (SysUser) StpUtil.getSession().get("user");
-                    //修改人信息
-                    Field updateId=clazz.getDeclaredField("updateId");
-                    updateId.setAccessible(true);
-                    updateId.set(arg,user.getId());
-                    Field updateBy=clazz.getDeclaredField("updateBy");
-                    updateBy.setAccessible(true);
-                    updateBy.set(arg,user.getUserName());
-                    Field updateDate=clazz.getDeclaredField("updateDate");
-                    updateDate.setAccessible(true);
-                    updateDate.set(arg,date);
-                }*/
-                //System.err.println("------------------  执行【更新】 你可以干点什么");
+
             }
         };
     }

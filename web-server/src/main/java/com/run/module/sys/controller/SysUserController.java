@@ -73,7 +73,7 @@ public class SysUserController {
      * @param id
      * @return
      */
-    @PostMapping("delete/{id}")
+    @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id) {
         return R.ok(sysUserService.delete(id));
     }
