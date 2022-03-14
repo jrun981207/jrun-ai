@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.run.config.AppConfig;
 import com.run.exception.RunException;
 import com.run.module.sys.entity.BO.UserBO;
 import com.run.module.sys.entity.SysUser;
@@ -11,6 +12,7 @@ import com.run.module.sys.mapper.SysUserMapper;
 import com.run.module.sys.service.ISysUserService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.run.utils.OPage;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +30,8 @@ import java.util.Map;
 @Service
 @Primary
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
-
+    @Autowired
+    private AppConfig appConfig;
     /**
      * 用户分布列表
      * @param map
