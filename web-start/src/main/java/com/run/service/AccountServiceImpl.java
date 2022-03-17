@@ -1,4 +1,4 @@
-package com.run.service.impl;
+package com.run.service;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.bean.BeanUtil;

@@ -3,6 +3,7 @@ package com.run.genaraator;
 import com.baomidou.mybatisplus.generator.FastAutoGenerator;
 import com.baomidou.mybatisplus.generator.config.OutputFile;
 import com.baomidou.mybatisplus.generator.config.rules.DateType;
+import com.run.Bo.GeneratorBo;
 import com.run.bean.BeanEntity;
 import com.run.config.AppConfig;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,13 +19,13 @@ public class CodeGenerator {
     /**
      * 代码生成方法
      */
-    public void execute() {
+    public void execute(GeneratorBo generatorBo) {
         FastAutoGenerator
                 //数据库配置
                 .create(appConfig.generatorUrl, appConfig.generatorName, appConfig.generatorPassword)
                 //全局配置
                 .globalConfig(builder -> {
-                    builder.author("作者") // 作者
+                    builder.author(generatorBo.getAuthor()) // 作者
                             .fileOverride() // 覆盖已生成文件
                             .outputDir("D://Start//generator") //指定输出目录
                             .dateType(DateType.ONLY_DATE); //时间策略
@@ -32,7 +33,7 @@ public class CodeGenerator {
                 //包配置
                 .packageConfig(builder -> {
                     builder.parent("com.run.module")//设置父包名
-                            .moduleName("sys")//设置模块名
+                            .moduleName(generatorBo.getModuleName())//设置模块名
                             .pathInfo(Collections.singletonMap(OutputFile.mapperXml, "D://Start//generator"));
                 })
                 //注入配置
@@ -48,7 +49,7 @@ public class CodeGenerator {
                 })*/
                 //策略配置
                 .strategyConfig(builder -> {
-                    builder.addInclude("sys_user") //设置需要生成的表名
+                    builder.addInclude(generatorBo.getInclude()) //设置需要生成的表名
                             .addTablePrefix("t_") //设置过滤表前缀
                             //Entity 策略配置
                             .entityBuilder()
