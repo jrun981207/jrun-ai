@@ -1,17 +1,14 @@
-package com.run.generator;
+package com.run.genaraator;
 
 import com.baomidou.mybatisplus.generator.FastAutoGenerator;
 import com.baomidou.mybatisplus.generator.config.OutputFile;
-import com.baomidou.mybatisplus.generator.config.po.TableField;
 import com.baomidou.mybatisplus.generator.config.rules.DateType;
-import com.baomidou.mybatisplus.generator.engine.FreemarkerTemplateEngine;
 import com.run.bean.BeanEntity;
 import com.run.config.AppConfig;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
-import java.util.List;
 
 @Component
 public class CodeGenerator {
@@ -32,7 +29,6 @@ public class CodeGenerator {
                             .outputDir("D://Start//generator") //指定输出目录
                             .dateType(DateType.ONLY_DATE); //时间策略
                 })
-
                 //包配置
                 .packageConfig(builder -> {
                     builder.parent("com.run.module")//设置父包名
@@ -40,14 +36,16 @@ public class CodeGenerator {
                             .pathInfo(Collections.singletonMap(OutputFile.mapperXml, "D://Start//generator"));
                 })
                 //注入配置
-                .injectionConfig(builder ->builder.beforeOutputFile((tableInfo, objectMap) -> {
-                            List<TableField> commonFields = tableInfo.getCommonFields();
-                            commonFields.forEach(tableField ->{
-                                TableField.MetaInfo metaInfo = tableField.getMetaInfo();
+                /*.injectionConfig((stringStringFunction, builder) -> {
+                    builder.beforeOutputFile((tableInfo, objectMap) -> {
 
-                            });
-                        })
-                )
+                    }).customMap(new HashMap<String,Object>(){{
+                        put("enumName","List");
+                    }}).customFile(new HashMap<String,String>(){{
+                        put("OneTypeEnum.java","/templates/enum.java.ftl");
+                    }}).build();
+
+                })*/
                 //策略配置
                 .strategyConfig(builder -> {
                     builder.addInclude("sys_user") //设置需要生成的表名
@@ -65,9 +63,10 @@ public class CodeGenerator {
                             .enableHyphenStyle() // 开启驼峰转连字符
                             //Mapper策略配置
                             .mapperBuilder()
+                            .enableBaseResultMap()
                             .enableMapperAnnotation(); //开启 @Mapper 注解
                 })
-                .templateEngine(new CodeFreemarkerEngine()) // 使用Freemarker引擎模板，默认的是Velocity引擎模板
+                .templateEngine(new CodeTemplateEngine()) // 使用Freemarker引擎模板，默认的是Velocity引擎模板
                 .execute();
     }
 }

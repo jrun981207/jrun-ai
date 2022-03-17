@@ -7,9 +7,10 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="web-start" />
-        <module name="web-server" />
         <module name="web-common" />
+        <module name="web-start" />
+        <module name="web-generator" />
+        <module name="web-server" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -21,6 +22,7 @@
       <module name="naive-api" options="-parameters" />
       <module name="web-api" options="-parameters" />
       <module name="web-common" options="-parameters" />
+      <module name="web-generator" options="-parameters" />
       <module name="web-server" options="-parameters" />
       <module name="web-start" options="-parameters" />
     </option>

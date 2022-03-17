@@ -1,0 +1,23 @@
+package com.run.module.sys.enums.sys;
+
+public enum ${enumName}Enum {
+
+    #foreach($field in ${enumValueList})
+        ${field.key}(${field.value},"${field.name}")#if($foreach.hasNext),#else;#end
+    #end
+    private Integer code;
+    private String value;
+
+    ${enumName}Enum(Integer code, String value) {
+        this.code = code;
+        this.value = value;
+    }
+
+    public Integer getCode() {
+        return code;
+    }
+
+    public String getValue() {
+        return value;
+    }
+}

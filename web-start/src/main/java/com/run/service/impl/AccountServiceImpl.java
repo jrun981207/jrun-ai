@@ -14,7 +14,7 @@ import com.run.Vo.MenuMetaVo;
 import com.run.exception.RunException;
 import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.entity.SysUser;
-import com.run.module.sys.enums.sys.MenuTypeEnum;
+import com.run.module.enums.sys.MenuTypeEnum;
 import com.run.module.sys.service.ISysMenuService;
 import com.run.module.sys.service.ISysUserService;
 import com.run.service.IAccountService;

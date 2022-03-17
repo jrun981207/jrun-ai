@@ -1,4 +1,4 @@
-package com.run.module.sys.enums.sys;
+package com.run.module.enums.sys;
 
 public enum MenuTypeEnum {
 
