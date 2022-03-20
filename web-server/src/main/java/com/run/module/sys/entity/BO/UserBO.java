@@ -4,6 +4,8 @@ import com.run.bean.BeanEntity;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import mybatis.mate.annotation.Algorithm;
+import mybatis.mate.annotation.FieldEncrypt;
 
 
 @Getter
@@ -11,80 +13,44 @@ import lombok.ToString;
 @ToString
 public class UserBO extends BeanEntity {
     private static final long serialVersionUID = 1L;
+    /**
+     * 用户编码
+     */
+    private String userCode;
 
     /**
-     * 路径
+     * 用户名称
      */
-    private String path;
+    private String userName;
 
     /**
-     * 名称
+     * 密码
      */
-    private String name;
+    @FieldEncrypt(algorithm = Algorithm.MD5_32)
+    private String password;
 
     /**
-     * 组件
+     * 用户手机号
      */
-    private String component;
+    private String mobile;
 
     /**
-     * 重定向
+     * 性别
      */
-    private String redirect;
+    private Integer sex;
 
     /**
-     * 图标
+     * 头像
      */
-    private String icon;
+    private String avatar;
 
     /**
-     * 标题
+     * 邮箱
      */
-    private String title;
-
-    /**
-     * 排序
-     */
-    private Long sort;
-
-    /**
-     * 禁用菜单:0-否-NO;1-是-YES;
-     */
-    private Long disabled;
-
-    /**
-     * 隐藏菜单:0-否-NO;1-是-YES;
-     */
-    private Long hidden;
-
-    /**
-     * 缓存路由:0-否-NO;1-是-YES;
-     */
-    private Long keepAlive;
-
-    /**
-     * 类型:1-目录-CATALOGUE;2-菜单-MENU;3-按钮-BUTTON;
-     */
-    private Long type;
-
-    /**
-     * 权限
-     */
-    private String auth;
+    private String email;
 
     /**
      * 失效:0-否-NO;1-是-YES;
      */
     private Long invalid;
-
-
-    /**
-     * 上级ID
-     */
-    private String parentId;
-
-    /**
-     * 上级名称
-     */
-    private String parentName;
 }

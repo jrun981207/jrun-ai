@@ -1,6 +1,7 @@
 package com.run.module.sys.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -77,6 +78,10 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     public SysUser modify(UserBO userBO) {
         SysUser sysUser = new SysUser();
         BeanUtil.copyProperties(userBO,sysUser);
+        //当用户密码为空时不更新密码
+        if(StrUtil.isEmptyIfStr(userBO.getPassword())){
+            sysUser.setPassword(null);
+        }
         this.updateById(sysUser);
         return sysUser;
     }
