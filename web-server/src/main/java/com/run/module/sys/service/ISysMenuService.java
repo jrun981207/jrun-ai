@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.run.module.sys.entity.VO.SysMenuTreeVo;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -19,5 +20,21 @@ public interface ISysMenuService extends IService<SysMenu> {
      * 查询所有数据
      * @return
      */
-    List<SysMenuTreeVo> allTreeList();
+    List<SysMenuTreeVo> allTreeList(Map<String,Object> map);
+
+    /**
+     * 添加菜单
+     * @param sysMenu
+     * @return
+     */
+    SysMenu create (SysMenu sysMenu);
+
+    /**
+     * 更新菜单
+     * @param sysMenu
+     * @return
+     */
+    SysMenu modify (SysMenu sysMenu);
+
+    void delete(Long id);
 }

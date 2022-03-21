@@ -64,22 +64,22 @@ public class SysMenu extends BeanEntity {
     /**
      * 禁用菜单:0-否-NO;1-是-YES;
      */
-    private Long disabled;
+    private Integer disabled;
 
     /**
      * 隐藏菜单:0-否-NO;1-是-YES;
      */
-    private Long hidden;
+    private Integer hidden;
 
     /**
      * 缓存路由:0-否-NO;1-是-YES;
      */
-    private Long keepAlive;
+    private Integer keepAlive;
 
     /**
      * 类型:1-目录-CATALOGUE;2-菜单-MENU;3-按钮-BUTTON;
      */
-    private Long type;
+    private Integer type;
 
     /**
      * 权限
@@ -89,13 +89,13 @@ public class SysMenu extends BeanEntity {
     /**
      * 失效:0-否-NO;1-是-YES;
      */
-    private Long invalid;
+    private Integer invalid;
 
 
     /**
      * 上级ID
      */
-    private String parentId;
+    private Long parentId;
 
     /**
      * 上级名称

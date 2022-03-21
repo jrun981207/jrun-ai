@@ -25,6 +25,16 @@ public class SysMenuTreeVo extends BeanEntity {
 
 
     /**
+     * 下拉选择key
+     */
+    private Long key;
+
+    /**
+     * 下拉选择label
+     */
+    private String label;
+
+    /**
      * 路径
      */
     private String path;
@@ -93,12 +103,12 @@ public class SysMenuTreeVo extends BeanEntity {
     /**
      * 上级ID
      */
-    private String parentId;
+    private Long parentId;
 
     /**
      * 上级名称
      */
-    private String parentName;
+    private  String parentName;
 
     /**
      * 下线菜单集合

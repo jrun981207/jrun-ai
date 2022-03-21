@@ -1,14 +1,14 @@
 package com.run.module.sys.controller;
 
 
+import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.service.ISysMenuService;
 import com.run.module.sys.service.ISysUserService;
 import com.run.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RestController;
+import java.util.Map;
 
 /**
  * <p>
@@ -29,7 +29,33 @@ public class SysMenuController {
      * @return
      */
     @GetMapping("all-list")
-    public R getAllList(){
-       return R.ok(sysMenuService.allTreeList());
+    public R getAllList(@RequestParam Map<String,Object> param){
+       return R.ok(sysMenuService.allTreeList(param));
+    }
+
+    /**
+     * 创建菜单
+     * @param sysMenu
+     * @return
+     */
+    @PostMapping("create")
+    public R create(@RequestBody SysMenu sysMenu){
+        return R.ok(sysMenuService.create(sysMenu));
+    }
+
+    /**
+     * 菜单更新
+     * @param sysMenu
+     * @return
+     */
+    @PostMapping("update")
+    public R update(@RequestBody SysMenu sysMenu){
+        return R.ok(sysMenuService.modify(sysMenu));
+    }
+
+    @GetMapping("delete/{id}")
+    public R delete(@PathVariable("id") Long id){
+        sysMenuService.delete(id);
+        return R.ok();
     }
 }

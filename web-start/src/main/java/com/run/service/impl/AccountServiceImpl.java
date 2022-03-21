@@ -96,7 +96,7 @@ public class AccountServiceImpl implements IAccountService {
         List<MenuListVo> sysMenuListVoList = null;
         LambdaQueryWrapper<SysMenu> queryWrapper = new QueryWrapper<SysMenu>().lambda();
         if (StrUtil.isEmptyIfStr(id)) {
-            queryWrapper.isNull(SysMenu::getParentId);
+            queryWrapper.eq(SysMenu::getParentId,0);
         } else {
             queryWrapper.eq(SysMenu::getParentId, id);
         }
