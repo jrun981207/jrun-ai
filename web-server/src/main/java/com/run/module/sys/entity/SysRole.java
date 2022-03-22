@@ -1,9 +1,12 @@
 package com.run.module.sys.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.run.bean.BeanEntity;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.List;
 
 /**
  * <p>
@@ -37,6 +40,12 @@ public class SysRole extends BeanEntity {
      * 角色类型
      */
     private Long roleType;
+
+    /**
+     * 角色菜单权限
+     */
+    @TableField(exist = false)
+    private List<Long> menuList;
 
 
 }

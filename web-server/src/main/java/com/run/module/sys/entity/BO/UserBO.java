@@ -1,11 +1,14 @@
 package com.run.module.sys.entity.BO;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.run.bean.BeanEntity;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import mybatis.mate.annotation.Algorithm;
 import mybatis.mate.annotation.FieldEncrypt;
+
+import java.util.List;
 
 
 @Getter
@@ -53,4 +56,9 @@ public class UserBO extends BeanEntity {
      * 失效:0-否-NO;1-是-YES;
      */
     private Long invalid;
+
+    /**
+     * 用户角色权限
+     */
+    private List<Long> roleList;
 }

@@ -1,4 +1,5 @@
 package com.run.module.sys.entity;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 import com.run.bean.BeanEntity;
@@ -8,6 +9,8 @@ import lombok.Setter;
 import lombok.ToString;
 import mybatis.mate.annotation.Algorithm;
 import mybatis.mate.annotation.FieldEncrypt;
+
+import java.util.List;
 
 /**
  * <p>
@@ -64,5 +67,9 @@ public class SysUser extends BeanEntity {
     private Long invalid;
 
 
-
+    /**
+     * 用户角色权限
+     */
+    @TableField(exist = false)
+    private List<Long> roleList;
 }

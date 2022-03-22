@@ -5,11 +5,13 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.config.AppConfig;
 import com.run.exception.RunException;
 import com.run.module.sys.entity.BO.UserBO;
 import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.mapper.SysUserMapper;
+import com.run.module.sys.service.ISysUserRoleService;
 import com.run.module.sys.service.ISysUserService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.run.utils.OPage;
@@ -18,6 +20,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -33,6 +36,8 @@ import java.util.Map;
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> implements ISysUserService {
     @Autowired
     private AppConfig appConfig;
+    @Autowired
+    private ISysUserRoleService userRoleService;
     /**
      * 用户分布列表
      * @param map
@@ -41,7 +46,14 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     public IPage page(Map<String, Object> map) {
         LambdaQueryWrapper<SysUser> lambda = new QueryWrapper<SysUser>().lambda();
-        return this.page(new OPage<SysUser>().getPage(map), lambda);
+        IPage<SysUser> page = this.page(new OPage<SysUser>().getPage(map), lambda);
+        List<SysUser> records = page.getRecords();
+        if(CollectionUtils.isNotEmpty(records)){
+            records.forEach(sysUser -> {
+                sysUser.setRoleList(userRoleService.getUserRoleList(sysUser.getId()));
+            });
+        }
+        return page;
     }
 
     /**
@@ -55,6 +67,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         SysUser sysUser = new SysUser();
         BeanUtil.copyProperties(userBO,sysUser);
         this.save(sysUser);
+        //保存用户对应角色
+        userRoleService.userRoleSave(sysUser.getId(),userBO.getRoleList());
         return sysUser;
     }
 
@@ -83,6 +97,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             sysUser.setPassword(null);
         }
         this.updateById(sysUser);
+        //保存用户对应角色
+        userRoleService.userRoleSave(sysUser.getId(),userBO.getRoleList());
         return sysUser;
     }
 

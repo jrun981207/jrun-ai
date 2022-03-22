@@ -3,6 +3,8 @@ package com.run.module.sys.service;
 import com.run.module.sys.entity.SysRoleMenu;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.util.List;
+
 /**
  * <p>
  * 系统角色菜单表 服务类
@@ -13,4 +15,26 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface ISysRoleMenuService extends IService<SysRoleMenu> {
 
+    /**
+     * 角色菜单权限保存
+     *
+     * @param id
+     * @param menuList
+     * @return
+     */
+    boolean roleMenuSave(Long id, List<Long> menuList);
+
+    /**
+     * 查询对应角色菜单权限
+     * @param roleId
+     * @return
+     */
+    List<Long> getRoleMenuList(Long roleId);
+
+    /**
+     * 删除角色对应的菜单权限
+     * @param id
+     * @return
+     */
+    boolean deleteRoleMenu(Long roleId);
 }
