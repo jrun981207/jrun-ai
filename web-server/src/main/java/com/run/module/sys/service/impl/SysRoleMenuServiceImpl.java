@@ -73,4 +73,14 @@ public class SysRoleMenuServiceImpl extends ServiceImpl<SysRoleMenuMapper, SysRo
         this.remove(lambda);
         return false;
     }
+
+    /**
+     * 通过用户ID查询所对应的菜单权限
+     * @param userId
+     * @return
+     */
+    @Override
+    public List<String> getUserRoleMenuAuth(Long userId) {
+        return this.getBaseMapper().getUserRoleMenuAuth(userId);
+    }
 }

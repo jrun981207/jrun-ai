@@ -33,8 +33,15 @@ public interface ISysRoleMenuService extends IService<SysRoleMenu> {
 
     /**
      * 删除角色对应的菜单权限
-     * @param id
+     * @param roleId
      * @return
      */
     boolean deleteRoleMenu(Long roleId);
+
+    /**
+     * 通过用户ID查询用户对拥有的菜单权限
+     * @param userId
+     * @return
+     */
+    List<String> getUserRoleMenuAuth(Long userId);
 }

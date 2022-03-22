@@ -4,6 +4,8 @@ import com.run.module.sys.entity.SysRoleMenu;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
  * <p>
  * 系统角色菜单表 Mapper 接口
@@ -14,5 +16,10 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface SysRoleMenuMapper extends BaseMapper<SysRoleMenu> {
-
+    /**
+     * 通过用户ID查询所对应的菜单权限
+     * @param userId
+     * @return
+     */
+    List<String> getUserRoleMenuAuth(Long userId);
 }

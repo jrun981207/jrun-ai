@@ -1,7 +1,6 @@
 package com.run.module.sys.controller;
 
 import com.run.module.sys.entity.BO.RoleBo;
-import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.service.ISysRoleService;
 import com.run.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -67,4 +67,9 @@ public class SysUserRoleServiceImpl extends ServiceImpl<SysUserRoleMapper, SysUs
         }
         return sysUserRoleList;
     }
+
+    @Override
+    public List<String> getUserRoleCode(Long userId) {
+        return this.getBaseMapper().getUserRoleCode(userId);
+    }
 }

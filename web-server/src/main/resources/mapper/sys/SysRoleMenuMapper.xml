@@ -16,5 +16,8 @@
         <result column="update_date" property="updateDate" />
 
     </resultMap>
+    <select id="getUserRoleMenuAuth" resultType="java.lang.String">
+        select m.auth from sys_user_role ur,sys_role_menu rm ,sys_menu m where ur.role_id = rm.role_id and rm.menu_id = m.id and m.auth is not null and LENGTH(m.auth)>0 and ur.user_id = #{userId}
+    </select>
 
 </mapper>

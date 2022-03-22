@@ -29,4 +29,6 @@ public interface ISysUserRoleService extends IService<SysUserRole> {
      * @return
      */
     List<Long> getUserRoleList(Long userId);
+
+    List<String> getUserRoleCode(Long userId);
 }
