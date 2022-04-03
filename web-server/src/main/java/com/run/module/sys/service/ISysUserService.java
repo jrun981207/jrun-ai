@@ -1,10 +1,12 @@
 package com.run.module.sys.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.run.Vo.SelectVo;
 import com.run.module.sys.entity.BO.UserBO;
 import com.run.module.sys.entity.SysUser;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -23,6 +25,13 @@ public interface ISysUserService extends IService<SysUser> {
      * @return
      */
     IPage page(Map<String,Object> map);
+
+    /**
+     * 用户下拉选择数据查询
+     * @param map
+     * @return
+     */
+    List<SelectVo> selectAll(Map<String,Object> map);
 
     /**
      * 添加用户

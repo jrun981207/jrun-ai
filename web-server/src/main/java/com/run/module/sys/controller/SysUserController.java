@@ -35,6 +35,17 @@ public class SysUserController {
     }
 
     /**
+     * 用户下拉选择数据查询
+     *
+     * @param map
+     * @return
+     */
+    @GetMapping("select-all")
+    public R getAll(@RequestParam Map<String, Object> map) {
+        return R.ok(sysUserService.selectAll(map));
+    }
+
+    /**
      * 添加用户
      *
      * @param userBo

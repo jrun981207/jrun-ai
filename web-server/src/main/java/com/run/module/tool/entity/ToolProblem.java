@@ -1,6 +1,7 @@
 package com.run.module.tool.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.run.bean.BeanEntity;
 import java.util.Date;
 import lombok.Getter;
@@ -30,14 +31,25 @@ public class ToolProblem extends BeanEntity {
     private Long menuId;
 
     /**
+     * 菜单名称
+     */
+    private String menuName;
+
+    /**
      * 问题描述
      */
-    private String describe;
+    private String story;
 
     /**
      * 问题状态
      */
     private Long problemType;
+
+    /**
+     * 预计时间
+     */
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private Date estimate;
 
     /**
      * 处理人ID
@@ -52,6 +64,7 @@ public class ToolProblem extends BeanEntity {
     /**
      * 处理时间
      */
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date handleDate;
 
 

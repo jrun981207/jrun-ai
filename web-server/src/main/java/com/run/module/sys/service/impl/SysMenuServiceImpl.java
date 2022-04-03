@@ -5,7 +5,6 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
-import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.run.exception.RunException;
 import com.run.module.enums.sys.MenuTypeEnum;
 import com.run.module.sys.entity.SysMenu;
@@ -13,7 +12,8 @@ import com.run.module.sys.entity.VO.SysMenuTreeVo;
 import com.run.module.sys.mapper.SysMenuMapper;
 import com.run.module.sys.service.ISysMenuService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.run.utils.EnumValue;
+import lombok.SneakyThrows;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -81,9 +81,11 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
      *
      * @param id
      */
+    @SneakyThrows
     @Override
     @Transactional(rollbackFor = RunException.class)
     public void delete(Long id) {
+        new EnumValue().packageName();
         deleteVerify(id);
         this.removeById(id);
     }

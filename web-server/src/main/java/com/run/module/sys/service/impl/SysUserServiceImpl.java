@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.run.Vo.SelectVo;
 import com.run.config.AppConfig;
 import com.run.exception.RunException;
 import com.run.module.sys.entity.BO.UserBO;
@@ -20,6 +21,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -54,6 +56,27 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             });
         }
         return page;
+    }
+
+    /**
+     * 用户下拉选择数据查询
+     * @param map
+     * @return
+     */
+    @Override
+    public List<SelectVo> selectAll(Map<String, Object> map) {
+        ArrayList<SelectVo> selectVoList = new ArrayList<>();
+        LambdaQueryWrapper<SysUser> lambda = new QueryWrapper<SysUser>().lambda();
+        List<SysUser> userList = this.list(lambda);
+        if(CollectionUtils.isNotEmpty(userList)){
+            userList.forEach(sysUser -> {
+                SelectVo selectVo = new SelectVo();
+                selectVo.setValue(sysUser.getId());
+                selectVo.setLabel(sysUser.getUserName());
+                selectVoList.add(selectVo);
+            });
+        }
+        return selectVoList;
     }
 
     /**

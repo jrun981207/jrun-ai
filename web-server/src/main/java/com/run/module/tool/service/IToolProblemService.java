@@ -1,7 +1,10 @@
 package com.run.module.tool.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.module.tool.entity.ToolProblem;
 import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.Map;
 
 /**
  * <p>
@@ -13,4 +16,24 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IToolProblemService extends IService<ToolProblem> {
 
+    /**
+     * 分页查询问题列表
+     * @param parma
+     * @return
+     */
+    IPage getPage(Map<String,Object> parma);
+
+    /**
+     * 新增问题
+     * @param problem
+     * @return
+     */
+    ToolProblem create(ToolProblem problem);
+
+    /**
+     * 更新问题
+     * @param problem
+     * @return
+     */
+    ToolProblem modify(ToolProblem problem);
 }
