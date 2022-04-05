@@ -7,7 +7,7 @@
         <id column="id" property="id" />
          <result column="tenant_id" property="tenantId" />
          <result column="menu_id" property="menuId" />
-         <result column="describe" property="describe" />
+         <result column="problem_status" property="problemStatus" />
          <result column="problem_type" property="problemType" />
          <result column="handler_id" property="handlerId" />
          <result column="handler" property="handler" />

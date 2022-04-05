@@ -15,7 +15,10 @@ import com.run.exception.RunException;
 import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.entity.SysUser;
 import com.run.module.enums.sys.MenuTypeEnum;
+import com.run.module.sys.entity.VO.AuthVo;
 import com.run.module.sys.service.ISysMenuService;
+import com.run.module.sys.service.ISysRoleMenuService;
+import com.run.module.sys.service.ISysUserRoleService;
 import com.run.module.sys.service.ISysUserService;
 import com.run.service.IAccountService;
 import com.run.utils.EnumValue;
@@ -42,6 +45,8 @@ public class AccountServiceImpl implements IAccountService {
     private ISysUserService sysUserService;
     @Autowired
     private ISysMenuService sysMenuService;
+    @Autowired
+    private ISysRoleMenuService roleMenuService;
 
     @SneakyThrows
     @Override
@@ -81,7 +86,24 @@ public class AccountServiceImpl implements IAccountService {
     @Override
     public SysUser info() {
         long longinId = Long.parseLong(StpUtil.getLoginId().toString());
-        return sysUserService.getById(longinId);
+        SysUser sysUser = sysUserService.getById(longinId);
+        //查询用户权限标记符号
+        List<AuthVo> userRoleMenuAuthList = roleMenuService.getUserRoleMenuAuth(longinId);
+        if(CollectionUtils.isNotEmpty(userRoleMenuAuthList)){
+            List<AuthVo> menusAuthList = new ArrayList<>();
+            userRoleMenuAuthList.forEach(menusAuth ->{
+                String authValue = menusAuth.getValue();
+                String[] authArray = authValue.split(",");
+                for (String auth : authArray) {
+                    AuthVo authVo = new AuthVo();
+                    authVo.setValue(auth);
+                    authVo.setLabel(menusAuth.getLabel());
+                    menusAuthList.add(authVo);
+                }
+            });
+            sysUser.setPermissions(menusAuthList);
+        }
+        return sysUser;
     }
 
     @Override

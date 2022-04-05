@@ -1,6 +1,8 @@
 package com.run.module.sys.controller;
 
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.service.ISysMenuService;
 import com.run.module.sys.service.ISysUserService;
@@ -28,6 +30,8 @@ public class SysMenuController {
      * 查询所有数据
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:menu:allList")
     @GetMapping("all-list")
     public R getAllList(@RequestParam Map<String,Object> param){
        return R.ok(sysMenuService.allTreeList(param));
@@ -38,6 +42,8 @@ public class SysMenuController {
      * @param sysMenu
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:menu:allList")
     @PostMapping("create")
     public R create(@RequestBody SysMenu sysMenu){
         return R.ok(sysMenuService.create(sysMenu));
@@ -48,11 +54,15 @@ public class SysMenuController {
      * @param sysMenu
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:menu:update")
     @PostMapping("update")
     public R update(@RequestBody SysMenu sysMenu){
         return R.ok(sysMenuService.modify(sysMenu));
     }
 
+    @SaCheckLogin
+    @SaCheckPermission("sys:menu:delete")
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id){
         sysMenuService.delete(id);

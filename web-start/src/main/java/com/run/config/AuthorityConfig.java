@@ -41,6 +41,9 @@ public class AuthorityConfig implements WebMvcConfigurer {
                 .setAuth(obj -> {
                     SaRouter.notMatch("/account/login").check(r -> StpUtil.checkLogin());
                 })
+                .setError(e->{
+                    return e.getMessage();
+                })
                 // 前置函数：在每次认证函数之前执行
                 .setBeforeAuth(obj -> {
                     // ---------- 设置跨域响应头 ----------

@@ -1,7 +1,9 @@
 package com.run.module.sys.service;
 
+import com.run.Vo.SelectVo;
 import com.run.module.sys.entity.SysRoleMenu;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.run.module.sys.entity.VO.AuthVo;
 
 import java.util.List;
 
@@ -43,5 +45,5 @@ public interface ISysRoleMenuService extends IService<SysRoleMenu> {
      * @param userId
      * @return
      */
-    List<String> getUserRoleMenuAuth(Long userId);
+    List<AuthVo> getUserRoleMenuAuth(Long userId);
 }

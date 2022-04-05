@@ -1,5 +1,7 @@
 package com.run.module.sys.controller;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.run.module.sys.entity.BO.RoleBo;
 import com.run.module.sys.service.ISysRoleService;
 import com.run.utils.R;
@@ -27,6 +29,8 @@ public class SysRoleController {
      * @param param
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:role:page")
     @GetMapping("page")
     public R pageRoleList(@RequestParam Map<String,Object> param){
         return R.ok(sysRoleService.page(param));
@@ -37,6 +41,8 @@ public class SysRoleController {
      * @param param
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:role:allList")
     @GetMapping("all-list")
     public R allList(@RequestParam Map<String,Object> param){
         return R.ok(sysRoleService.allList(param));
@@ -47,6 +53,8 @@ public class SysRoleController {
      * @param roleBo
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:role:create")
     @PostMapping("create")
     public R create(@RequestBody RoleBo roleBo){
         return R.ok(sysRoleService.create(roleBo));
@@ -57,6 +65,8 @@ public class SysRoleController {
      * @param roleBo
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:role:update")
     @PostMapping("update")
     public R update(@RequestBody RoleBo roleBo){
         return R.ok(sysRoleService.update(roleBo));
@@ -67,6 +77,8 @@ public class SysRoleController {
      * @param id
      * @return
      */
+    @SaCheckLogin
+    @SaCheckPermission("sys:role:delete")
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id){
         return R.ok(sysRoleService.delete(id));

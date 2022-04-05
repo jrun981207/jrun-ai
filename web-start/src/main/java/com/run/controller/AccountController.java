@@ -1,5 +1,6 @@
 package com.run.controller;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import com.run.Bo.LonginBo;
 import com.run.service.IAccountService;
 import com.run.utils.R;
@@ -31,6 +32,7 @@ public class AccountController {
      * pc端 登录获取用户信息
      * @return
      */
+    @SaCheckLogin
     @GetMapping("info")
     public R info(){
         return R.ok(accountService.info());
@@ -40,6 +42,7 @@ public class AccountController {
      * pc端 登录获取用户菜单数据
      * @return
      */
+    @SaCheckLogin
     @GetMapping("menus")
     public R menus(){
         return R.ok(accountService.menus());

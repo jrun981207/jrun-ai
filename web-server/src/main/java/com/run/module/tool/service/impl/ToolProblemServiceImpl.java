@@ -4,7 +4,6 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.run.exception.RunException;
 import com.run.module.tool.entity.ToolProblem;
 import com.run.module.tool.mapper.ToolProblemMapper;
@@ -58,9 +57,22 @@ public class ToolProblemServiceImpl extends ServiceImpl<ToolProblemMapper, ToolP
      * @return
      */
     @Override
+    @Transactional(rollbackFor = RunException.class)
     public ToolProblem modify(ToolProblem problem) {
         this.updateById(problem);
         return problem;
+    }
+
+    /**
+     * 删除问题
+     * @param id
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public boolean delete(Long id) {
+        this.removeById(id);
+        return true;
     }
 
     /****************************************************************** 私有方法 *****************************************************************/
@@ -74,7 +86,6 @@ public class ToolProblemServiceImpl extends ServiceImpl<ToolProblemMapper, ToolP
         lambda.like(!StrUtil.isEmptyIfStr(param.get("handler")),ToolProblem::getHandler,param.get("handler"));
         //问题状态
         lambda.eq(!StrUtil.isEmptyIfStr(param.get("problemType")),ToolProblem::getProblemType,param.get("problemType"));
-
         return lambda;
     }
 }

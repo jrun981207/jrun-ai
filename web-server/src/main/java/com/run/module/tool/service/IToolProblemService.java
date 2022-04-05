@@ -36,4 +36,11 @@ public interface IToolProblemService extends IService<ToolProblem> {
      * @return
      */
     ToolProblem modify(ToolProblem problem);
+
+    /**
+     * 删除问题
+     * @param id
+     * @return
+     */
+    boolean delete(Long id);
 }

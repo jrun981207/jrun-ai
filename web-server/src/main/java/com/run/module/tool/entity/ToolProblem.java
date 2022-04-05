@@ -43,7 +43,12 @@ public class ToolProblem extends BeanEntity {
     /**
      * 问题状态
      */
-    private Long problemType;
+    private Integer problemStatus;
+
+    /**
+     * 问题类型
+     */
+    private Integer problemType;
 
     /**
      * 预计时间

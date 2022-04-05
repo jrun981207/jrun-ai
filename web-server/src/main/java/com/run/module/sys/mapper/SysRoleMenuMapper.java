@@ -1,7 +1,9 @@
 package com.run.module.sys.mapper;
 
+
 import com.run.module.sys.entity.SysRoleMenu;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.run.module.sys.entity.VO.AuthVo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -21,5 +23,5 @@ public interface SysRoleMenuMapper extends BaseMapper<SysRoleMenu> {
      * @param userId
      * @return
      */
-    List<String> getUserRoleMenuAuth(Long userId);
+    List<AuthVo> getUserRoleMenuAuth(Long userId);
 }

@@ -3,8 +3,10 @@ package com.run.module.sys.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.run.Vo.SelectVo;
 import com.run.exception.RunException;
 import com.run.module.sys.entity.SysRoleMenu;
+import com.run.module.sys.entity.VO.AuthVo;
 import com.run.module.sys.mapper.SysRoleMenuMapper;
 import com.run.module.sys.service.ISysRoleMenuService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -80,7 +82,7 @@ public class SysRoleMenuServiceImpl extends ServiceImpl<SysRoleMenuMapper, SysRo
      * @return
      */
     @Override
-    public List<String> getUserRoleMenuAuth(Long userId) {
+    public List<AuthVo> getUserRoleMenuAuth(Long userId) {
         return this.getBaseMapper().getUserRoleMenuAuth(userId);
     }
 }

@@ -6,15 +6,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.WebDataBinder;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.InitBinder;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 异常处理器
  */
-@RestControllerAdvice
+
+@ControllerAdvice
 public class RunExceptionHandler {
     private final Logger logger  = LoggerFactory.getLogger(RunExceptionHandler.class);
 
@@ -59,10 +57,11 @@ public class RunExceptionHandler {
      * @param e
      * @return
      */
+    @ResponseBody
     @ExceptionHandler(NotLoginException.class)
     public Object handleNotLoginException(NotLoginException e) {
         R r = new R();
-        r.put("code", "5001");
+        r.put("code", Long.parseLong(e.getType()));
         r.put("message", e.getMessage());
         logger.error(e.getMessage(),e);
         return r;
@@ -71,7 +70,7 @@ public class RunExceptionHandler {
     @ExceptionHandler({Exception.class})
     public R handleException(Exception e) {
         R r = new R();
-        r.put("code", "500");
+        r.put("code", 500);
         r.put("message", e.getMessage());
         logger.error(e.getMessage(),e);
         return r;
