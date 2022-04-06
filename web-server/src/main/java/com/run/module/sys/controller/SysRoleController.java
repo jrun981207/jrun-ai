@@ -42,7 +42,6 @@ public class SysRoleController {
      * @return
      */
     @SaCheckLogin
-    @SaCheckPermission("sys:role:allList")
     @GetMapping("all-list")
     public R allList(@RequestParam Map<String,Object> param){
         return R.ok(sysRoleService.allList(param));

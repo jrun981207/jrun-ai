@@ -1,6 +1,7 @@
 package com.run.exception;
 
 import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.exception.NotPermissionException;
 import com.run.utils.R;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +63,22 @@ public class RunExceptionHandler {
     public Object handleNotLoginException(NotLoginException e) {
         R r = new R();
         r.put("code", Long.parseLong(e.getType()));
+        r.put("message", e.getMessage());
+        logger.error(e.getMessage(),e);
+        return r;
+    }
+
+    /**
+     * 无权限异常
+     *
+     * @param e
+     * @return
+     */
+    @ResponseBody
+    @ExceptionHandler(NotPermissionException.class)
+    public Object handleNotPermissionException(NotPermissionException e) {
+        R r = new R();
+        r.put("code", 500);
         r.put("message", e.getMessage());
         logger.error(e.getMessage(),e);
         return r;

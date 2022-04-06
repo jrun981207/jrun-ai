@@ -31,7 +31,6 @@ public class SysMenuController {
      * @return
      */
     @SaCheckLogin
-    @SaCheckPermission("sys:menu:allList")
     @GetMapping("all-list")
     public R getAllList(@RequestParam Map<String,Object> param){
        return R.ok(sysMenuService.allTreeList(param));
@@ -43,7 +42,6 @@ public class SysMenuController {
      * @return
      */
     @SaCheckLogin
-    @SaCheckPermission("sys:menu:allList")
     @PostMapping("create")
     public R create(@RequestBody SysMenu sysMenu){
         return R.ok(sysMenuService.create(sysMenu));
@@ -55,14 +53,12 @@ public class SysMenuController {
      * @return
      */
     @SaCheckLogin
-    @SaCheckPermission("sys:menu:update")
     @PostMapping("update")
     public R update(@RequestBody SysMenu sysMenu){
         return R.ok(sysMenuService.modify(sysMenu));
     }
 
     @SaCheckLogin
-    @SaCheckPermission("sys:menu:delete")
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id){
         sysMenuService.delete(id);

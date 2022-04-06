@@ -72,7 +72,6 @@ public class SysUserController {
      * @return
      */
     @SaCheckLogin
-    @SaCheckPermission("sys:user:get")
     @GetMapping("get")
     public R get(@RequestParam Long id) {
         return R.ok(sysUserService.get(id));
