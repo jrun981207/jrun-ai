@@ -3,6 +3,8 @@ package com.run.config;
 import cn.dev33.satoken.stp.StpInterface;
 import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.run.module.enums.common.WhetherEnum;
+import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.entity.VO.AuthVo;
 import com.run.module.sys.service.ISysRoleMenuService;
 import com.run.module.sys.service.ISysUserRoleService;
@@ -30,11 +32,11 @@ public class StpInterfaceImpl implements StpInterface {
      */
     @Override
     public List<String> getPermissionList(Object o, String s) {
-        Long userId = Long.valueOf(String.valueOf(StpUtil.getLoginId()));
-        List<AuthVo> userRoleMenuAuth = roleMenuService.getUserRoleMenuAuth(userId);
+        SysUser user = (SysUser) StpUtil.getSession().get("user");
+        List<AuthVo> permissions = user.getPermissions();
         List<String> authList = new ArrayList<>();
-        if(CollectionUtils.isNotEmpty(userRoleMenuAuth)){
-            userRoleMenuAuth.forEach(menuAuth ->{
+        if(CollectionUtils.isNotEmpty(permissions)){
+            permissions.forEach(menuAuth ->{
                 authList.add(menuAuth.getValue());
             });
         }

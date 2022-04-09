@@ -16,8 +16,23 @@
         <result column="update_date" property="updateDate" />
 
     </resultMap>
-    <select id="getUserRoleMenuAuth" resultType="com.run.module.sys.entity.VO.AuthVo">
-        select m.title as label,m.auth as value  from sys_user_role ur,sys_role_menu rm ,sys_menu m where ur.role_id = rm.role_id and rm.menu_id = m.id and m.auth is not null and LENGTH(m.auth)>0 and ur.user_id = #{userId}
+    <select id="getUserRoleMenu" resultType="com.run.module.sys.entity.SysMenu">
+        SELECT DISTINCT m.id,m.tenant_id,m.path,m.name,m.component,m.redirect,m.icon,m.title,m.sort,m.disabled,m.hidden,m.keep_alive,m.type,m.auth,m.parent_id,m.parent_name,m.invalid,m.deleted,m.create_id,m.create_by,m.create_date,m.update_id,m.update_by,m.update_date FROM sys_user_role ur,sys_role_menu rm,sys_menu m WHERE  ur.user_id AND ur.role_id = rm.role_id AND rm.menu_id = m.id AND m.type != 3  AND ur.user_id = #{params.userId}
+        <choose>
+            <when test="params.parentId !=null and params.parentId !=''">
+                AND m.parent_id = #{params.parentId}
+            </when>
+            <otherwise>
+                AND m.parent_id = 0
+            </otherwise>
+        </choose>
+        ORDER BY m.sort ASC
     </select>
+    <select id="getUserRoleMenuAuth" resultType="com.run.module.sys.entity.VO.AuthVo">
+        select m.title as label,m.auth as value from sys_user_role ur,sys_role_menu rm ,sys_menu m where ur.role_id = rm.role_id and rm.menu_id = m.id and m.auth is not null and LENGTH(m.auth)>0
+        <if test="userId !=null and userId !=''">
+            and ur.user_id = #{userId}
+        </if>
 
+    </select>
 </mapper>

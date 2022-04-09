@@ -1,4 +1,4 @@
-package com.run.Vo;
+package com.run.module.sys.entity.VO;
 
 import lombok.Getter;
 import lombok.Setter;

@@ -5,7 +5,10 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.Vo.SelectVo;
 import com.run.exception.RunException;
+import com.run.module.enums.common.WhetherEnum;
+import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.entity.SysRoleMenu;
+import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.entity.VO.AuthVo;
 import com.run.module.sys.mapper.SysRoleMenuMapper;
 import com.run.module.sys.service.ISysRoleMenuService;
@@ -15,7 +18,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -76,6 +81,14 @@ public class SysRoleMenuServiceImpl extends ServiceImpl<SysRoleMenuMapper, SysRo
         return false;
     }
 
+    @Override
+    public List<SysMenu> getUserRoleMenu(Long userId,Long parentId) {
+        Map<String, Object> menuMap = new HashMap<>();
+        menuMap.put("userId",userId);
+        menuMap.put("parentId",parentId);
+        return this.getBaseMapper().getUserRoleMenu(menuMap);
+    }
+
     /**
      * 通过用户ID查询所对应的菜单权限
      * @param userId
@@ -85,4 +98,5 @@ public class SysRoleMenuServiceImpl extends ServiceImpl<SysRoleMenuMapper, SysRo
     public List<AuthVo> getUserRoleMenuAuth(Long userId) {
         return this.getBaseMapper().getUserRoleMenuAuth(userId);
     }
+
 }

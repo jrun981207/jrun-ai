@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 
 import com.run.bean.BeanEntity;
 import com.run.module.sys.entity.VO.AuthVo;
+import com.run.module.sys.entity.VO.MenuListVo;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -63,9 +64,14 @@ public class SysUser extends BeanEntity {
     private String email;
 
     /**
+     * 管理员:0-否-NO;1-是-YES;
+     */
+    private Integer admin;
+
+    /**
      * 失效:0-否-NO;1-是-YES;
      */
-    private Long invalid;
+    private Integer invalid;
 
 
     /**
@@ -73,6 +79,12 @@ public class SysUser extends BeanEntity {
      */
     @TableField(exist = false)
     private List<Long> roleList;
+
+    /**
+     * 用户菜单
+     */
+    @TableField(exist = false)
+    private List<MenuListVo> menuList;
 
     /**
      * 用户权限标识符号

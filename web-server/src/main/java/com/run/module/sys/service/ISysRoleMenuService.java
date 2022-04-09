@@ -1,8 +1,10 @@
 package com.run.module.sys.service;
 
 import com.run.Vo.SelectVo;
+import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.entity.SysRoleMenu;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.entity.VO.AuthVo;
 
 import java.util.List;
@@ -41,9 +43,17 @@ public interface ISysRoleMenuService extends IService<SysRoleMenu> {
     boolean deleteRoleMenu(Long roleId);
 
     /**
+     * 通过用户ID查询用户对拥有的菜单
+     * @param userId
+     * @return
+     */
+    List<SysMenu> getUserRoleMenu(Long userId,Long parentId);
+
+    /**
      * 通过用户ID查询用户对拥有的菜单权限
      * @param userId
      * @return
      */
     List<AuthVo> getUserRoleMenuAuth(Long userId);
+
 }
