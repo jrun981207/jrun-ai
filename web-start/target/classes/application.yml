@@ -106,3 +106,8 @@ sa-token:
   token-style: uuid
   # 是否输出操作日志
   is-log: false
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: my-producer-group
