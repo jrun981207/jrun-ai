@@ -30,4 +30,14 @@ public class GeneratorController {
         codeGenerator.execute(generatorBo);
         return R.ok();
     }
+
+    /**
+     * 获取表字段属性
+     * @return
+     */
+    @GetMapping("table-attribute/{table}")
+    public R getTableAttribute(@PathVariable("table") String table){
+        return R.ok(generatorService.getTableAttribute(table));
+    }
+
 }

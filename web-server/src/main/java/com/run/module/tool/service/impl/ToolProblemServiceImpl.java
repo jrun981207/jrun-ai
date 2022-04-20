@@ -10,7 +10,7 @@ import com.run.module.tool.mapper.ToolProblemMapper;
 import com.run.module.tool.service.IToolProblemService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.run.utils.OPage;
-import org.apache.rocketmq.spring.core.RocketMQTemplate;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
@@ -31,7 +31,7 @@ import java.util.Map;
 public class ToolProblemServiceImpl extends ServiceImpl<ToolProblemMapper, ToolProblem> implements IToolProblemService {
 
     @Autowired
-    private RocketMQTemplate rocketMQTemplate;
+    private RabbitTemplate rabbitTemplate;
 
     /**
      * 分页查询问题列表
@@ -40,8 +40,7 @@ public class ToolProblemServiceImpl extends ServiceImpl<ToolProblemMapper, ToolP
      */
     @Override
     public IPage getPage(Map<String, Object> parma) {
-        rocketMQTemplate.convertAndSend("first-topic","问题中心查询");
-        rocketMQTemplate.convertAndSend("first-topic","问题中心查询1");
+        rabbitTemplate.convertAndSend("rabbit","消息中间件消息");
         IPage<ToolProblem> page = this.page(new OPage<ToolProblem>().getPage(parma), getLambdaQuery(parma));
         return page;
     }

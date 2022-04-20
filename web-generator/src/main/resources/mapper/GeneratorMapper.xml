@@ -5,4 +5,7 @@
     <select id="allTale" resultType="java.util.HashMap">
         select table_name as value ,table_comment as label from information_schema.tables where table_schema = 'runyun-dev' order by create_time desc
     </select>
+    <select id="tableAttribute" resultType="com.run.Vo.TableAttributeVo">
+        SELECT column_comment,column_name,column_type FROM information_schema.COLUMNS WHERE table_schema = 'runyun-dev' AND table_name = #{table}
+    </select>
 </mapper>
