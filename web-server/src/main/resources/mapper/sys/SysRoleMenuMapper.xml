@@ -17,7 +17,7 @@
 
     </resultMap>
     <select id="getUserRoleMenu" resultType="com.run.module.sys.entity.SysMenu">
-        SELECT DISTINCT m.id,m.tenant_id,m.path,m.name,m.component,m.redirect,m.icon,m.title,m.sort,m.disabled,m.hidden,m.keep_alive,m.type,m.auth,m.parent_id,m.parent_name,m.invalid,m.deleted,m.create_id,m.create_by,m.create_date,m.update_id,m.update_by,m.update_date FROM sys_user_role ur,sys_role_menu rm,sys_menu m WHERE  ur.user_id AND ur.role_id = rm.role_id AND rm.menu_id = m.id AND m.type != 3  AND ur.user_id = #{params.userId}
+        SELECT DISTINCT m.id,m.tenant_id,m.path,m.name,m.component,m.redirect,m.icon,m.title,m.sort,m.disabled,m.hidden,m.keep_alive,m.type,m.auth,m.parent_id,m.parent_name,m.invalid,m.deleted,m.create_id,m.create_by,m.create_date,m.update_id,m.update_by,m.update_date FROM sys_user_role ur,sys_role_menu rm,sys_menu m WHERE ur.deleted = 0 AND rm.deleted = 0 AND m.deleted = 0 AND  ur.user_id AND ur.role_id = rm.role_id AND rm.menu_id = m.id AND m.type != 3  AND ur.user_id = #{params.userId}
         <choose>
             <when test="params.parentId !=null and params.parentId !=''">
                 AND m.parent_id = #{params.parentId}
