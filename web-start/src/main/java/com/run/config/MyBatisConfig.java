@@ -81,6 +81,6 @@ public class MyBatisConfig implements MetaObjectHandler {
         //更新人
         this.strictInsertFill(metaObject, "updateBy", String.class, user.getUserName());
         //更新时间
-        this.strictInsertFill(metaObject, "updateDate", LocalDateTime.class, LocalDateTime.now());
+        this.strictInsertFill(metaObject, "updateDate", Date.class, new Date());
     }
 }

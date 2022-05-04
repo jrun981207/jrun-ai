@@ -22,7 +22,7 @@ spring:
   datasource:                                           # 数据源的相关配置
     type: com.zaxxer.hikari.HikariDataSource          # 数据源类型：HikariCP
     driver-class-name: com.mysql.jdbc.Driver          # mysql驱动
-    url: jdbc:mysql://localhost:3306/runyun-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+    url: jdbc:mysql://localhost:3306/kmh-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
     username: root
     password: 123456
     jackson:
@@ -48,7 +48,7 @@ spring:
   #
   ############################################################
   redis:
-    database: 6
+    database: 8
     host: 10.50.18.30
     port: 6379
     password: fslcs#2021
@@ -93,7 +93,7 @@ mybatis-plus:
       logic-not-delete-value: 1
       # 删除后
       logic-delete-value: 0
-  generator-url: jdbc:mysql://localhost:3306/runyun-dev?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+  generator-url: jdbc:mysql://localhost:3306/kmh-dev?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
   generator-name: root
   generator-password: 123456
 mybatis-mate:

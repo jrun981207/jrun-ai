@@ -1,0 +1,48 @@
+package com.run.module.base.service;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.run.module.base.entity.BasePlatformManage;
+import com.run.module.base.entity.BaseProduct;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.Map;
+
+/**
+ * <p>
+ * 产品 服务类
+ * </p>
+ *
+ * @author Jrun
+ * @since 2022-05-03
+ */
+public interface IBaseProductService extends IService<BaseProduct> {
+    /**
+     * 平台管理分页查询
+     * @param param
+     * @return
+     */
+    IPage<BaseProduct> page(Map<String,Object> param);
+
+
+    /**
+     * 创建平台管理
+     * @param product
+     * @return
+     */
+    BaseProduct create(BaseProduct product);
+
+    /**
+     * 更新平台管理
+     * @param product
+     * @return
+     */
+    BaseProduct update(BaseProduct product);
+
+    /**
+     * 删除数据
+     * @param id
+     * @return
+     */
+    boolean delete(Long id);
+
+}
