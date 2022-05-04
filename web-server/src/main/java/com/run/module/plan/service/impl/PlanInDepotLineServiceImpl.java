@@ -37,8 +37,8 @@ public class PlanInDepotLineServiceImpl extends ServiceImpl<PlanInDepotLineMappe
         List<PlanInDepotLine> planInDepotLineList = inDepot.getPlanInDepotLineList();
         for (PlanInDepotLine planInDepotList : planInDepotLineList) {
             planInDepotList.setInDepotId(inDepot.getId());
+            this.save(planInDepotList);
         }
-        this.saveBatch(planInDepotLineList);
         return true;
     }
 }

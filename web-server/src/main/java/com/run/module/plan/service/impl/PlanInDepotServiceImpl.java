@@ -87,7 +87,7 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     public PlanInDepot update(PlanInDepot inDepot) {
         //保存数据
         this.updateById(inDepot);
-        //删除明细数据
+        //更新明细数据
         planInDepotLineService.updatePlanInDepotLine(inDepot);
         return inDepot;
     }
