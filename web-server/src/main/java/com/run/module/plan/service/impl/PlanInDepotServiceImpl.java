@@ -6,12 +6,15 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.exception.RunException;
 import com.run.module.base.entity.BaseProduct;
+import com.run.module.enums.common.StatEnum;
 import com.run.module.plan.entity.PlanInDepot;
 import com.run.module.plan.entity.PlanInDepotLine;
+import com.run.module.plan.entity.PlanStockRecord;
 import com.run.module.plan.mapper.PlanInDepotMapper;
 import com.run.module.plan.service.IPlanInDepotLineService;
 import com.run.module.plan.service.IPlanInDepotService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.run.module.plan.service.IPlanStockRecordService;
 import com.run.utils.OPage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
@@ -34,6 +37,8 @@ import java.util.Map;
 public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanInDepot> implements IPlanInDepotService {
     @Autowired
     private IPlanInDepotLineService planInDepotLineService;
+    @Autowired
+    private IPlanStockRecordService planStockRecordService;
 
     /**
      * 分页查询
@@ -101,6 +106,33 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     @Override
     @Transactional(rollbackFor = RunException.class)
     public boolean delete(Long id) {
-        return false;
+        this.removeById(id);
+        return true;
+    }
+
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public boolean confirm(Long id) {
+        PlanInDepot planInDepot = this.getById(id);
+        planInDepot.setStat(StatEnum.FIVE.getCode());
+        //写库存
+        List<PlanInDepotLine> planInDepotLines = planInDepotLineService.lambdaPlanInDepotList(id);
+        for (PlanInDepotLine planInDepotLine : planInDepotLines) {
+            PlanStockRecord planStockRecord = new PlanStockRecord();
+            planStockRecord.setProductId(planInDepotLine.getProductId());
+            planStockRecord.setProductCode(planInDepotLine.getProductCode());
+            planStockRecord.setProductName(planInDepotLine.getProductName());
+            planStockRecord.setUnit(planInDepotLine.getUnit());
+            planStockRecord.setSpecs(planInDepotLine.getSpecs());
+            planStockRecord.setStockNum(planInDepotLine.getInDepotNum());
+            planStockRecord.setCostPrice(planInDepotLine.getCostPrice());
+            planStockRecord.setOrderId(planInDepot.getId());
+            planStockRecord.setOrderNo(planInDepot.getInDepotNo());
+            planStockRecord.setOrderLineId(planInDepotLine.getId());
+            //添加库存量
+            planStockRecordService.addStock(planStockRecord);
+        }
+        this.updateById(planInDepot);
+        return true;
     }
 }

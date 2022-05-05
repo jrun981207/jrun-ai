@@ -66,6 +66,7 @@ public class PlanInDepotController {
         return R.ok(planInDepotService.info(id));
     }
 
+
     /**
      * 更新产品
      *
@@ -90,5 +91,18 @@ public class PlanInDepotController {
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id) {
         return R.ok(planInDepotService.delete(id));
+    }
+
+    /**
+     * 入库单确认
+     *
+     * @param id
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("plan:inDepot:confirm")
+    @GetMapping("confirm/{id}")
+    public R confirm(@PathVariable("id") Long id) {
+        return R.ok(planInDepotService.confirm(id));
     }
 }

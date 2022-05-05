@@ -47,7 +47,7 @@ public class PlanInDepot extends BeanEntity {
     /**
      * 状态
      */
-    private Long stat;
+    private Integer stat;
 
     /**
      * 出勤模式时间表

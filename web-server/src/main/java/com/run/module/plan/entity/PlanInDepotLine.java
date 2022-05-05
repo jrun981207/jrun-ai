@@ -5,6 +5,8 @@ import com.run.bean.BeanEntity;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 /**
  * <p>
  * 入库明细
@@ -56,7 +58,13 @@ public class PlanInDepotLine extends BeanEntity {
     /**
      * 数量
      */
-    private Long inDepotNum;
+    private BigDecimal inDepotNum;
+
+
+    /**
+     * 成本
+     */
+    private BigDecimal costPrice;
 
 
 }

@@ -51,4 +51,11 @@ public interface IPlanInDepotService extends IService<PlanInDepot> {
      * @return
      */
     boolean delete(Long id);
+
+    /**
+     * 入库单确认
+     * @param id
+     * @return
+     */
+    boolean confirm(Long id);
 }
