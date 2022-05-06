@@ -29,7 +29,7 @@
         ORDER BY m.sort ASC
     </select>
     <select id="getUserRoleMenuAuth" resultType="com.run.module.sys.entity.VO.AuthVo">
-        select m.title as label,m.auth as value from sys_user_role ur,sys_role_menu rm ,sys_menu m where ur.role_id = rm.role_id and rm.menu_id = m.id and m.auth is not null and LENGTH(m.auth)>0
+        select m.title as label,m.auth as value from sys_user_role ur,sys_role_menu rm ,sys_menu m where ur.deleted = 0 and rm.deleted = 0 and m.deleted = 0 and ur.role_id = rm.role_id and rm.menu_id = m.id and m.auth is not null and LENGTH(m.auth)>0
         <if test="userId !=null and userId !=''">
             and ur.user_id = #{userId}
         </if>
