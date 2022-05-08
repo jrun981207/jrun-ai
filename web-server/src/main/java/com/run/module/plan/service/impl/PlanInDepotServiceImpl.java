@@ -1,11 +1,9 @@
 package com.run.module.plan.service.impl;
 
-import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.exception.RunException;
-import com.run.module.base.entity.BaseProduct;
 import com.run.module.enums.common.StatEnum;
 import com.run.module.plan.entity.PlanInDepot;
 import com.run.module.plan.entity.PlanInDepotLine;
@@ -114,6 +112,8 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     @Transactional(rollbackFor = RunException.class)
     public boolean confirm(Long id) {
         PlanInDepot planInDepot = this.getById(id);
+        //校验数据
+        confirmVerify(planInDepot);
         planInDepot.setStat(StatEnum.FIVE.getCode());
         //写库存
         List<PlanInDepotLine> planInDepotLines = planInDepotLineService.lambdaPlanInDepotList(id);
@@ -133,6 +133,20 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
             planStockRecordService.addStock(planStockRecord);
         }
         this.updateById(planInDepot);
+        return true;
+    }
+
+    /************************************************* 确认验证 *************************************************/
+
+    private boolean confirmVerify(PlanInDepot inDepot){
+        //判断当前单据是否有被删除
+        if(inDepot == null){
+            throw new RunException(String.format("当前单据已被删除"));
+        }
+        //判断当前单据状态是否为制单状态，为制单状态才可确认
+        if(!StatEnum.ONE.getCode().equals(inDepot.getStat())){
+            throw new RunException(String.format("当前入库单不为制单状态，不可确认"));
+        }
         return true;
     }
 }

@@ -50,7 +50,7 @@ public class PlanInDepot extends BeanEntity {
     private Integer stat;
 
     /**
-     * 出勤模式时间表
+     * 入库明细表
      */
     @TableField(exist = false)
     private List<PlanInDepotLine> planInDepotLineList;

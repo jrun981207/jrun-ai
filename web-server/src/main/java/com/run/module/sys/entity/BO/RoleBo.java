@@ -3,7 +3,6 @@ package com.run.module.sys.entity.BO;
 import com.run.bean.BeanEntity;
 import lombok.Data;
 
-import java.util.Date;
 import java.util.List;
 
 @Data
