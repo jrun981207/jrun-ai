@@ -103,7 +103,6 @@ public class SaleOutOrderController {
     @SaCheckPermission("sale:outOrder:delete")
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id) {
-
         return R.ok(saleOutOrderService.delete(id));
     }
 }
