@@ -17,7 +17,7 @@ import java.util.Map;
  */
 public interface IBaseProductService extends IService<BaseProduct> {
     /**
-     * 平台管理分页查询
+     * 产品管理分页查询
      * @param param
      * @return
      */
@@ -25,14 +25,14 @@ public interface IBaseProductService extends IService<BaseProduct> {
 
 
     /**
-     * 创建平台管理
+     * 创建产品管理
      * @param product
      * @return
      */
     BaseProduct create(BaseProduct product);
 
     /**
-     * 更新平台管理
+     * 更新产品管理
      * @param product
      * @return
      */

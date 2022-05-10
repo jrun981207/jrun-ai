@@ -5,6 +5,8 @@ import com.run.bean.BeanEntity;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 /**
  * <p>
  * 销售订单明细
@@ -56,7 +58,12 @@ public class SaleSaleOrderLine extends BeanEntity {
     /**
      * 数量
      */
-    private Long saleOrderNum;
+    private BigDecimal saleOrderNum;
+
+    /**
+     * 订单明细类型
+     */
+    private Integer orderLineType;
 
 
 }

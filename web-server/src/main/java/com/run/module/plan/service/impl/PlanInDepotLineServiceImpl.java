@@ -41,4 +41,15 @@ public class PlanInDepotLineServiceImpl extends ServiceImpl<PlanInDepotLineMappe
         }
         return true;
     }
+
+    /**
+     * 删除明细数据
+     * @param id
+     * @return
+     */
+    @Override
+    public boolean deletePlanInDepotLine(Long id) {
+        this.remove(new QueryWrapper<PlanInDepotLine>().lambda().eq(PlanInDepotLine::getInDepotId,id));
+        return true;
+    }
 }

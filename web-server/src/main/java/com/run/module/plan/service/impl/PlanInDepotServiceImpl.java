@@ -1,8 +1,10 @@
 package com.run.module.plan.service.impl;
 
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.exception.RunException;
 import com.run.module.enums.common.StatEnum;
 import com.run.module.plan.entity.PlanInDepot;
@@ -13,6 +15,7 @@ import com.run.module.plan.service.IPlanInDepotLineService;
 import com.run.module.plan.service.IPlanInDepotService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.run.module.plan.service.IPlanStockRecordService;
+import com.run.module.sys.service.ISysBillNoService;
 import com.run.utils.OPage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
@@ -37,6 +40,8 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     private IPlanInDepotLineService planInDepotLineService;
     @Autowired
     private IPlanStockRecordService planStockRecordService;
+    @Autowired
+    private ISysBillNoService sysBillNoService;
 
     /**
      * 分页查询
@@ -47,12 +52,16 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     @Override
     public IPage<PlanInDepot> page(Map<String, Object> param) {
         LambdaQueryWrapper<PlanInDepot> lambda = new QueryWrapper<PlanInDepot>().lambda();
+        //入库单号
+        lambda.like(!StrUtil.isEmptyIfStr(param.get("inDepotNo")),PlanInDepot::getInDepotNo,param.get("inDepotNo").toString().trim());
+        //状态
+        lambda.eq(!StrUtil.isEmptyIfStr(param.get("stat")),PlanInDepot::getStat,param.get("stat"));
         IPage<PlanInDepot> page = this.page(new OPage<PlanInDepot>().getPage(param), lambda);
         return page;
     }
 
     /**
-     * 添加
+     * 添加入库单
      *
      * @param inDepot
      * @return
@@ -60,6 +69,10 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     @Override
     @Transactional(rollbackFor = RunException.class)
     public PlanInDepot create(PlanInDepot inDepot) {
+        //校验数据
+        createVerify(inDepot);
+        //设置入库单号
+        inDepot.setInDepotNo(sysBillNoService.getCode(PlanInDepot.class));
         //保存数据
         this.save(inDepot);
         //保存明细数据
@@ -72,9 +85,17 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
         return inDepot;
     }
 
+    /**
+     * 获取入库单
+     * @param id
+     * @return
+     */
     @Override
     public PlanInDepot info(Long id) {
         PlanInDepot planInDepot = this.getById(id);
+        if(planInDepot == null){
+            throw  new RunException(String.format("当前订单已被其他用户删除"));
+        }
         planInDepot.setPlanInDepotLineList(planInDepotLineService.lambdaPlanInDepotList(id));
         return planInDepot;
     }
@@ -88,6 +109,8 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     @Override
     @Transactional(rollbackFor = RunException.class)
     public PlanInDepot update(PlanInDepot inDepot) {
+        //验证数据
+        updateVerify(inDepot);
         //保存数据
         this.updateById(inDepot);
         //更新明细数据
@@ -104,10 +127,20 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
     @Override
     @Transactional(rollbackFor = RunException.class)
     public boolean delete(Long id) {
+        //校验数据
+        deleteVerify(id);
+        //删除数据
         this.removeById(id);
+        //删除明细数据
+        planInDepotLineService.deletePlanInDepotLine(id);
         return true;
     }
 
+    /**
+     * 确认入库单
+     * @param id
+     * @return
+     */
     @Override
     @Transactional(rollbackFor = RunException.class)
     public boolean confirm(Long id) {
@@ -136,8 +169,70 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
         return true;
     }
 
-    /************************************************* 确认验证 *************************************************/
+    /************************************************* 私有方法 *************************************************/
 
+    /**
+     * 添加验证
+     * @return
+     */
+    private boolean createVerify(PlanInDepot inDepot){
+        //判断日期是否为空
+        if(inDepot.getInDepotDate() == null){
+            throw new RunException(String.format("日期不能为空"));
+        }
+        //判断明细是否为空
+        List<PlanInDepotLine> planInDepotLineList = inDepot.getPlanInDepotLineList();
+        if(CollectionUtils.isNotEmpty(planInDepotLineList)){
+            for (PlanInDepotLine planInDepotLine : planInDepotLineList) {
+                //判断明细数量是否为空
+                if(planInDepotLine.getInDepotNum() == null){
+                    throw new RunException(String.format("明细数量不能为空"));
+                }
+            }
+        } else {
+            throw new RunException(String.format("明细不能为空"));
+        }
+        return  true;
+    }
+
+    /**
+     * 更新验证
+     * @return
+     */
+    private boolean updateVerify(PlanInDepot inDepot){
+        PlanInDepot planInDepot = this.getById(inDepot.getId());
+        //判断数据是否已被删除
+        if(planInDepot == null){
+            throw new RunException(String.format("当前入库单已被其他用户删除"));
+        }
+        //判断单据是否已被确认
+        if(!StatEnum.ONE.getCode().equals(planInDepot.getStat())){
+            throw new RunException(String.format("当前入库单已被其他用户确认，不可再进行修改"));
+        }
+        //判断日期是否为空
+        if(inDepot.getInDepotDate() == null){
+            throw new RunException(String.format("日期不能为空"));
+        }
+        //判断明细是否为空
+        List<PlanInDepotLine> planInDepotLineList = inDepot.getPlanInDepotLineList();
+        if(CollectionUtils.isNotEmpty(planInDepotLineList)){
+            for (PlanInDepotLine planInDepotLine : planInDepotLineList) {
+                //判断明细数量是否为空
+                if(planInDepotLine.getInDepotNum() == null){
+                    throw new RunException(String.format("明细数量不能为空"));
+                }
+            }
+        } else {
+            throw new RunException(String.format("明细不能为空"));
+        }
+        return  true;
+    }
+
+    /**
+     * 确认验证
+     * @param inDepot
+     * @return
+     */
     private boolean confirmVerify(PlanInDepot inDepot){
         //判断当前单据是否有被删除
         if(inDepot == null){
@@ -149,4 +244,22 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
         }
         return true;
     }
+
+    /**
+     * 删除验证
+     * @return
+     */
+    private boolean deleteVerify(Long id){
+        //判断当前单据是否已被删除
+        PlanInDepot inDepot = this.getById(id);
+        if(inDepot == null){
+            throw new RunException(String.format("当前订单已补其他用户删除"));
+        }
+        //判断状态是否为制单状态
+        if(!StatEnum.ONE.getCode().equals(inDepot.getStat())){
+           throw new RunException(String.format("入库单[%s]不为制单状态，不可删除",inDepot.getInDepotNo()));
+        }
+        return  true;
+    }
+
 }

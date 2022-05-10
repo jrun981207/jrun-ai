@@ -17,4 +17,11 @@ public interface IPlanStockRecordService extends IService<PlanStockRecord> {
      * 添加库存
      */
     boolean addStock(PlanStockRecord stockRecord);
+
+    /**
+     * 减少库存
+     * @param stockRecord
+     * @return
+     */
+    boolean subtract(PlanStockRecord stockRecord);
 }

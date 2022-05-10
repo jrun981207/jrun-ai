@@ -21,4 +21,6 @@ public interface IPlanInDepotLineService extends IService<PlanInDepotLine> {
     List<PlanInDepotLine> lambdaPlanInDepotList(Long id);
 
     boolean updatePlanInDepotLine(PlanInDepot inDepot);
+
+    boolean deletePlanInDepotLine(Long id );
 }

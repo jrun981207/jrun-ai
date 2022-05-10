@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.run.bean.BeanEntity;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -79,17 +80,17 @@ public class SaleSaleOrder extends BeanEntity {
     /**
      * 销售金额
      */
-    private Double saleOrderAmount;
+    private BigDecimal saleOrderAmount;
 
     /**
      * 运费
      */
-    private Double freightAmount;
+    private BigDecimal freightAmount;
 
     /**
      * 状态
      */
-    private Long stat;
+    private Integer stat;
 
     /**
      * 销售订单明细表

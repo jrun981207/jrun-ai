@@ -51,7 +51,7 @@ public class BaseProduct extends BeanEntity {
     /**
      * 失效
      */
-    private Long invaild;
+    private Integer invaild;
 
 
 }

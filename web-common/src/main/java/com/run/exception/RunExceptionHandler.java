@@ -43,6 +43,7 @@ public class RunExceptionHandler {
      * @param e
      * @return
      */
+    @ResponseBody
     @ExceptionHandler(RunException.class)
     public Object handleRunException(RunException e) {
         R r = new R();
@@ -83,13 +84,10 @@ public class RunExceptionHandler {
         logger.error(e.getMessage(),e);
         return r;
     }
-
+    @ResponseBody
     @ExceptionHandler({Exception.class})
     public R handleException(Exception e) {
-        R r = new R();
-        r.put("code", 500);
-        r.put("message", e.getMessage());
         logger.error(e.getMessage(),e);
-        return r;
+        return R.error(e.toString());
     }
 }

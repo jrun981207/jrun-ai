@@ -31,6 +31,11 @@ public class SysBillNo extends BeanEntity {
     private String tableName;
 
     /**
+     * 表说明
+     */
+    private String tableExplain;
+
+    /**
      * 前缀
      */
     private String prefix;

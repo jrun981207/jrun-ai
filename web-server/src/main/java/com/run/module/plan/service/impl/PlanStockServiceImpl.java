@@ -1,5 +1,6 @@
 package com.run.module.plan.service.impl;
 
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -30,21 +31,26 @@ public class PlanStockServiceImpl extends ServiceImpl<PlanStockMapper, PlanStock
 
     /**
      * 库存分布查询
+     *
      * @param param
      * @return
      */
     @Override
     public IPage<PlanStock> page(Map<String, Object> param) {
         LambdaQueryWrapper<PlanStock> lambda = new QueryWrapper<PlanStock>().lambda();
+        //产品编码
+        if (StrUtil.isEmptyIfStr(param.get("productCode"))) {
+            lambda.and(wrapper -> wrapper.like(PlanStock::getProductCode, param.get("productCode").toString().trim()).or().like(PlanStock::getProductName, param.get("productCode").toString().trim()));
+        }
         IPage<PlanStock> page = this.page(new OPage<PlanStock>().getPage(param), lambda);
         return page;
     }
 
     /**
      * 库存更新
+     *
      * @param stock
-     * @return
-     * 只更新成本价
+     * @return 只更新成本价
      */
     @Override
     @Transactional(rollbackFor = RunException.class)
