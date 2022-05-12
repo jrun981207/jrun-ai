@@ -39,7 +39,7 @@ public class SaleRepairOrderController {
 
 
     /**
-     * 创建产品
+     * 添加补单
      *
      * @param repairOrder
      * @return
@@ -52,7 +52,7 @@ public class SaleRepairOrderController {
     }
 
     /**
-     * 更新产品
+     * 更新补单
      *
      * @param repairOrder
      * @return
@@ -65,7 +65,7 @@ public class SaleRepairOrderController {
     }
 
     /**
-     * 删除产品
+     * 删除补单
      *
      * @param id
      * @return

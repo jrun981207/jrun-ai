@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.run.module.sale.mapper.SalePlatform TrafficMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.run.module.sale.entity.SalePlatformTraffic">
+        <id column="id" property="id" />
+         <result column="tenant_id" property="tenantId" />
+         <result column="platform _traffic_no" property="platformTrafficNo" />
+         <result column="platform _traffic_date" property="platformTrafficDate" />
+         <result column="platform_id" property="platformId" />
+         <result column="platform" property="platform" />
+         <result column="traffic" property="traffic" />
+         <result column="visitor" property="visitor" />
+         <result column="click" property="click" />
+         <result column="remark" property="remark" />
+         <result column="stat" property="stat" />
+        <result column="deleted" property="deleted" />
+        <result column="create_id" property="createId" />
+        <result column="create_by" property="createBy" />
+        <result column="create_date" property="createDate" />
+        <result column="update_id" property="updateId" />
+        <result column="update_by" property="updateBy" />
+        <result column="update_date" property="updateDate" />
+
+    </resultMap>
+
+</mapper>
