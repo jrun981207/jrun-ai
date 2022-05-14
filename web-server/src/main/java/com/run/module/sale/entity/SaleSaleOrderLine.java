@@ -36,7 +36,7 @@ public class SaleSaleOrderLine extends BeanEntity {
     private Long productId;
 
     /**
-     * 产品规格
+     * 产品编码
      */
     private String productCode;
 

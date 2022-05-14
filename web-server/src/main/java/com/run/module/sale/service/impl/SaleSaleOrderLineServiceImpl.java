@@ -1,16 +1,20 @@
 package com.run.module.sale.service.impl;
 
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.module.sale.entity.SaleSaleOrder;
 import com.run.module.sale.entity.SaleSaleOrderLine;
 import com.run.module.sale.mapper.SaleSaleOrderLineMapper;
 import com.run.module.sale.service.ISaleSaleOrderLineService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.run.utils.OPage;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -23,6 +27,21 @@ import java.util.List;
 @Service
 @Primary
 public class SaleSaleOrderLineServiceImpl extends ServiceImpl<SaleSaleOrderLineMapper, SaleSaleOrderLine> implements ISaleSaleOrderLineService {
+
+    /**
+     * 销售明细分页查询
+     * @param param
+     * @return
+     */
+    @Override
+    public IPage<SaleSaleOrderLine> listPage(Map<String, Object> param) {
+        LambdaQueryWrapper<SaleSaleOrderLine> lambda = new QueryWrapper<SaleSaleOrderLine>().lambda();
+        if(!StrUtil.isEmptyIfStr(param.get("saleOrderId"))){
+            lambda.eq(SaleSaleOrderLine::getSaleOrderId,param.get("saleOrderId"));
+        }
+        IPage<SaleSaleOrderLine> page = this.page(new OPage<SaleSaleOrderLine>().getPage(param), lambda);
+        return page;
+    }
 
     @Override
     public List<SaleSaleOrderLine> lambdaSaleOrderLine(Long saleOrderId) {

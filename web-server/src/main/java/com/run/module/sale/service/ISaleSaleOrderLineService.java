@@ -1,10 +1,12 @@
 package com.run.module.sale.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.module.sale.entity.SaleSaleOrder;
 import com.run.module.sale.entity.SaleSaleOrderLine;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -15,6 +17,12 @@ import java.util.List;
  * @since 2022-05-06
  */
 public interface ISaleSaleOrderLineService extends IService<SaleSaleOrderLine> {
+    /**
+     * 销售明细分页查询
+     * @param param
+     * @return
+     */
+    IPage<SaleSaleOrderLine> listPage(Map<String,Object> param);
     /**
      * 通过主表ID查询数据
      * @param saleOrderId
