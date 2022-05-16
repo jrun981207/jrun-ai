@@ -21,7 +21,7 @@
 
     </resultMap>
     <select id="billNoRowLock">
-        select * from sys_bill_no where id = #{id} for update
+        select * from sys_bill_no where table_name = #{tableName} for update
     </select>
 
 </mapper>

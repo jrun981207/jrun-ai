@@ -45,6 +45,8 @@ public class SysBillNoServiceImpl extends ServiceImpl<SysBillNoMapper, SysBillNo
         //获取表名
         TableName table = cls.getAnnotation(TableName.class);
         String tableName = table.value();
+        //添加行锁
+        getBaseMapper().billNoRowLock(tableName);
         //从缓存中获取数据
         SysBillNo billNo = (SysBillNo) redisTemplate.opsForValue().get("sys:bill:" + tableName);
         if (billNo == null) {

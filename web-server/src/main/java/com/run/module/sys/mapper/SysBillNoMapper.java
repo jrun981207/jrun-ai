@@ -17,5 +17,5 @@ public interface SysBillNoMapper extends BaseMapper<SysBillNo> {
     /**
      * 单号表数据行锁
      */
-    void billNoRowLock(Long id);
+    void billNoRowLock(String tableName);
 }
