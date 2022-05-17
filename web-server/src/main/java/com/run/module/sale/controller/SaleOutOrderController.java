@@ -3,13 +3,14 @@ package com.run.module.sale.controller;
 import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.run.module.sale.entity.SaleOutOrder;
+import com.run.module.sale.entity.VO.SaleOutOrderExport;
 import com.run.module.sale.service.ISaleOutOrderService;
-import com.run.utils.EasypoiExportUtils;
 import com.run.utils.R;
+import com.run.utils.ExcelUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import javax.servlet.http.HttpServletResponse;
 import java.util.Map;
 
 /**
@@ -104,5 +105,24 @@ public class SaleOutOrderController {
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id) {
         return R.ok(saleOutOrderService.delete(id));
+    }
+
+    /**
+     * 导出出库单
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("sale:outOrder:export")
+    @GetMapping("export")
+    public void export(HttpServletResponse response, @RequestParam Map<String, Object> param) {
+        ExcelUtil.PoiExcel(response,param,"出库单", SaleOutOrderExport.class,(params, page) -> {
+            //当前页数
+            params.put("current", page);
+            //查询数据
+            return saleOutOrderService.page(param);
+
+        });
     }
 }
