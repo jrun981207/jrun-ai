@@ -3,6 +3,7 @@ package com.run.module.base.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.module.base.entity.BasePlatformManage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.run.module.base.entity.VO.PlatformManageTreeVo;
 import com.run.module.sys.entity.BO.RoleBo;
 import com.run.module.sys.entity.SysRole;
 
@@ -24,6 +25,20 @@ public interface IBasePlatformManageService extends IService<BasePlatformManage>
      * @return
      */
     IPage<BasePlatformManage> page(Map<String,Object> param);
+
+    /**
+     * 平台管理通过条件查询
+     * @param param
+     * @return
+     */
+    List<BasePlatformManage> pagePlatformList(Map<String,Object> param);
+
+    /**
+     * 获取所有数据树结构
+     * @param param
+     * @return
+     */
+    List<PlatformManageTreeVo> allTreeList(Map<String,Object> param);
 
 
     /**

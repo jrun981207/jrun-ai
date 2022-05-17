@@ -35,8 +35,31 @@ public class BasePlatformManageController {
     @SaCheckLogin
     @SaCheckPermission("base:platformManage:page")
     @GetMapping("page")
-    public R pageRoleList(@RequestParam Map<String, Object> param) {
+    public R pagePlatform(@RequestParam Map<String, Object> param) {
         return R.ok(basePlatformManageService.page(param));
+    }
+
+    /**
+     * 通过条件查询
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("base:platformManage:page")
+    @GetMapping("platform-list")
+    public R pagePlatformList(@RequestParam Map<String, Object> param) {
+        return R.ok(basePlatformManageService.pagePlatformList(param));
+    }
+
+    /**
+     * 树结构List
+     * @return
+     */
+    @SaCheckLogin
+    @GetMapping("tree-list")
+    public R getTreeList(@RequestParam Map<String,Object> param){
+        return R.ok(basePlatformManageService.allTreeList(param));
     }
 
 

@@ -1,5 +1,6 @@
 package com.run.module.base.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.run.bean.BeanEntity;
 import lombok.Getter;
@@ -29,7 +30,7 @@ public class BasePlatformManage extends BeanEntity {
     private String platform;
 
     /**
-     * 账号
+     * 编号
      */
     private String platformAccount;
 
@@ -53,5 +54,20 @@ public class BasePlatformManage extends BeanEntity {
      */
     private Integer platformType;
 
+    /**
+     * 是否存在下级
+     */
+
+    private Boolean isLeaf;
+
+    /**
+     * 上级ID
+     */
+    private Long parentId;
+
+    /**
+     * 上级名称
+     */
+    private String parentName;
 
 }
