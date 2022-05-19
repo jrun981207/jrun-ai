@@ -43,12 +43,23 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
     public IPage<BasePlatformManage> page(Map<String, Object> param) {
         LambdaQueryWrapper<BasePlatformManage> lambda = new QueryWrapper<BasePlatformManage>().lambda();
         //父级ID
-        lambda.eq(BasePlatformManage::getParentId, param.get("parentId"));
+        if (param.get("parentId") != null) {
+            lambda.eq(BasePlatformManage::getParentId, param.get("parentId"));
+        }
         //平台
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), BasePlatformManage::getPlatformNumber, param.get("platform").toString().trim());
         //类型
         lambda.eq(!StrUtil.isEmptyIfStr(param.get("platformType")), BasePlatformManage::getPlatformType, param.get("platformType"));
         IPage<BasePlatformManage> page = this.page(new OPage<BasePlatformManage>().getPage(param), lambda);
+        //判断是否为弹窗为弹窗查询需要处理以下内容
+        if(!StrUtil.isEmptyIfStr(param.get("popup"))){
+            List<BasePlatformManage> platformManageList = page.getRecords();
+            if(CollectionUtils.isNotEmpty(platformManageList)){
+                for (BasePlatformManage basePlatformManage : platformManageList) {
+                    basePlatformManage.setIsLeaf(true);
+                }
+            }
+        }
         return page;
     }
 

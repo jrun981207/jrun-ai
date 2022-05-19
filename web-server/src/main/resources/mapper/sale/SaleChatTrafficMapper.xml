@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.run.module.sale.mapper.SaleChatTrafficMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.run.module.sale.entity.SaleChatTraffic">
+        <id column="id" property="id" />
+         <result column="tenant_id" property="tenantId" />
+         <result column="chat_traffic_no" property="chatTrafficNo" />
+         <result column="chat_traffic_date" property="chatTrafficDate" />
+         <result column="platform_id" property="platformId" />
+         <result column="platform_name" property="platformName" />
+         <result column="add_people_num" property="addPeopleNum" />
+         <result column="total_people_num" property="totalPeopleNum" />
+         <result column="remark" property="remark" />
+         <result column="stat" property="stat" />
+        <result column="deleted" property="deleted" />
+        <result column="create_id" property="createId" />
+        <result column="create_by" property="createBy" />
+        <result column="create_date" property="createDate" />
+        <result column="update_id" property="updateId" />
+        <result column="update_by" property="updateBy" />
+        <result column="update_date" property="updateDate" />
+
+    </resultMap>
+
+</mapper>
