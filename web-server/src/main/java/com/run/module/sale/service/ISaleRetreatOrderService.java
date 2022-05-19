@@ -26,37 +26,44 @@ public interface ISaleRetreatOrderService extends IService<SaleRetreatOrder> {
 
 
     /**
-     * 创建销售单
+     * 创建退货单
      * @param retreatOrder
      * @return
      */
     SaleRetreatOrder create(SaleRetreatOrder retreatOrder);
 
     /**
-     * 识别销售单
+     * 识别退货单
      * @param saleOrderDiscernBo
      * @return
      */
     SaleRetreatOrder discern(SaleOrderDiscernBo saleOrderDiscernBo);
 
     /**
-     * 获取销售单
+     * 获取退货单
      * @param id
      * @return
      */
     SaleRetreatOrder info(Long id);
 
     /**
-     * 更新销售单
+     * 更新退货单
      * @param retreatOrder
      * @return
      */
     SaleRetreatOrder update(SaleRetreatOrder retreatOrder);
 
     /**
-     * 删除销售单
+     * 删除退货单
      * @param id
      * @return
      */
     boolean delete(Long id);
+
+    /**
+     * 确认退货订单
+     * @param id
+     * @return
+     */
+    boolean confirm(Long id);
 }

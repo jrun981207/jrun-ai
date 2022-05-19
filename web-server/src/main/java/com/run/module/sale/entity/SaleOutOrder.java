@@ -59,7 +59,7 @@ public class SaleOutOrder extends BeanEntity {
     /**
      * 平台
      */
-    private String platform;
+    private String platformName;
 
     /**
      * 客户ID

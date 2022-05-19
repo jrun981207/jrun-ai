@@ -24,15 +24,11 @@ public class BasePlatformManage extends BeanEntity {
      */
     private Long tenantId;
 
-    /**
-     * 平台
-     */
-    private String platform;
 
     /**
      * 编号
      */
-    private String platformAccount;
+    private String platformNumber;
 
     /**
      * 名称

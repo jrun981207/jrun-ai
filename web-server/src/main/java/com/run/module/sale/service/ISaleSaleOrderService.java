@@ -6,6 +6,7 @@ import com.run.module.sale.entity.BO.SaleOrderDiscernBo;
 import com.run.module.sale.entity.SaleSaleOrder;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -23,6 +24,13 @@ public interface ISaleSaleOrderService extends IService<SaleSaleOrder> {
      * @return
      */
     IPage<SaleSaleOrder> page(Map<String,Object> param);
+
+    /**
+     * 销售主从分页查询
+     * @param param
+     * @return
+     */
+    IPage<HashMap<String,Object>> masterPage(Map<String,Object> param);
 
 
     /**

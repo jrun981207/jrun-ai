@@ -2,7 +2,9 @@ package com.run.config;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.autoconfigure.ConfigurationCustomizer;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import com.baomidou.mybatisplus.extension.MybatisMapWrapperFactory;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.handler.TenantLineHandler;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
@@ -26,14 +28,26 @@ import java.util.Date;
 @Configuration
 public class MyBatisConfig implements MetaObjectHandler {
 
+    /**
+     * 返回map 下划线转驼峰配置
+     * @return
+     */
+    @Bean
+    public ConfigurationCustomizer configurationCustomizer() {
+        return i -> i.setObjectWrapperFactory(new MybatisMapWrapperFactory());
+    }
+
+    /**
+     * 新多租户插件配置 - 分页插件配置
+     * @return
+     */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
-        //新多租户插件配置,租房插件必须要在分布插件前
+        //新多租户插件配置,租房插件必须要在分页插件前
         interceptor.addInnerInterceptor(new TenantLineInnerInterceptor(new TenantLineHandler() {
             @Override
             public Expression getTenantId() {
-
                 return new LongValue(1);
             }
             // 这是 default 方法,默认返回 false 表示所有表都需要拼多租户条件

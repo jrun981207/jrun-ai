@@ -37,10 +37,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * <p>
@@ -82,6 +79,18 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
             lambda.and(wrapper -> wrapper.like(SaleSaleOrder::getCustomerCode, param.get("customerCode").toString().trim()).or().like(SaleSaleOrder::getCustomerName, param.get("customerCode").toString().trim()));
         }
         IPage<SaleSaleOrder> page = this.page(new OPage<SaleSaleOrder>().getPage(param), lambda);
+        return page;
+    }
+
+    /**
+     * 销售主从分页查询
+     * @param param
+     * @return
+     */
+    @Override
+    public IPage<HashMap<String, Object>> masterPage(Map<String, Object> param) {
+        Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
+        page.setRecords(this.getBaseMapper().masterPage(page,param));
         return page;
     }
 
@@ -291,13 +300,13 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         saleOrder.setSaleOrderDate(format.parse(year + platformMessage[0]));
         //平台账号
         LambdaQueryWrapper<BasePlatformManage> platformLambda = new QueryWrapper<BasePlatformManage>().lambda();
-        platformLambda.eq(BasePlatformManage::getPlatform, platformMessage[1]);
+        platformLambda.eq(BasePlatformManage::getPlatformName, platformMessage[1]);
         List<BasePlatformManage> platformList = platformManageService.list(platformLambda);
         if (CollectionUtils.isEmpty(platformList)) {
             throw new RunException(String.format("平台名称[%s]在系统中不存在", platformMessage[1]));
         }
         saleOrder.setPlatformId(platformList.get(0).getId());
-        saleOrder.setPlatform(platformList.get(0).getPlatform());
+        saleOrder.setPlatformName(platformList.get(0).getPlatformName());
         //金额
         saleOrder.setSaleOrderAmount(new BigDecimal(platformMessage[2]));
         //运费

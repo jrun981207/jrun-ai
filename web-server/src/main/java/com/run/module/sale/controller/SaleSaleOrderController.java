@@ -34,8 +34,21 @@ public class SaleSaleOrderController {
     @SaCheckLogin
     @SaCheckPermission("sale:saleOrder:page")
     @GetMapping("page")
-    public R pageRoleList(@RequestParam Map<String, Object> param) {
+    public R pageSalePage(@RequestParam Map<String, Object> param) {
         return R.ok(saleSaleOrderService.page(param));
+    }
+
+    /**
+     * 销售订单主从分页查询
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("sale:saleOrder:masterPage")
+    @GetMapping("master-page")
+    public R pageSaleMasterPage(@RequestParam Map<String, Object> param) {
+        return R.ok(saleSaleOrderService.masterPage(param));
     }
 
 

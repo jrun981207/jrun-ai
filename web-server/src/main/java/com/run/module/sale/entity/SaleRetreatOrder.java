@@ -41,30 +41,6 @@ public class SaleRetreatOrder extends BeanEntity {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date retreatOrderDate;
 
-    /**
-     * 销售订单ID
-     */
-    private Long saleOrderId;
-
-    /**
-     * 销售订单号
-     */
-    private String saleOrderNo;
-
-    /**
-     * 销售日期
-     */
-    private Date saleOrderDate;
-
-    /**
-     * 平台ID
-     */
-    private Long platformId;
-
-    /**
-     * 平台
-     */
-    private String platform;
 
     /**
      * 客户ID

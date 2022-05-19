@@ -61,6 +61,11 @@ public class SaleSaleOrderLine extends BeanEntity {
     private BigDecimal saleOrderNum;
 
     /**
+     * 退货数量
+     */
+    private BigDecimal retreatNum;
+
+    /**
      * 订单明细类型
      */
     private Integer orderLineType;

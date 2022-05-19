@@ -4,28 +4,43 @@
 
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.run.module.sale.entity.SaleSaleOrder">
-        <id column="id" property="id" />
-         <result column="tenant_id" property="tenantId" />
-         <result column="sale_order_no" property="saleOrderNo" />
-         <result column="sale_order_date" property="saleOrderDate" />
-         <result column="platform_id" property="platformId" />
-         <result column="platform" property="platform" />
-         <result column="customer_id" property="customerId" />
-         <result column="customer_code" property="customerCode" />
-         <result column="customer_name" property="customerName" />
-         <result column="customer_mobile" property="customerMobile" />
-         <result column="customer_address" property="customerAddress" />
-         <result column="sale_order_amount" property="saleOrderAmount" />
-         <result column="freight_amount" property="freightAmount" />
-         <result column="stat" property="stat" />
-        <result column="deleted" property="deleted" />
-        <result column="create_id" property="createId" />
-        <result column="create_by" property="createBy" />
-        <result column="create_date" property="createDate" />
-        <result column="update_id" property="updateId" />
-        <result column="update_by" property="updateBy" />
-        <result column="update_date" property="updateDate" />
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="sale_order_no" property="saleOrderNo"/>
+        <result column="sale_order_date" property="saleOrderDate"/>
+        <result column="platform_id" property="platformId"/>
+        <result column="platform_name" property="platformName"/>
+        <result column="customer_id" property="customerId"/>
+        <result column="customer_code" property="customerCode"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="customer_mobile" property="customerMobile"/>
+        <result column="customer_address" property="customerAddress"/>
+        <result column="sale_order_amount" property="saleOrderAmount"/>
+        <result column="freight_amount" property="freightAmount"/>
+        <result column="stat" property="stat"/>
+        <result column="deleted" property="deleted"/>
+        <result column="create_id" property="createId"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_date" property="createDate"/>
+        <result column="update_id" property="updateId"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_date" property="updateDate"/>
 
     </resultMap>
+    <select id="masterPage" resultType="java.util.HashMap">
+        select so.id as sale_order_id,so.sale_order_no,so.sale_order_date,so.platform_id,so.platform_name,so.customer_id,so.customer_code,so.customer_name,so.customer_mobile,so.customer_address,so.sale_order_amount,so.freight_amount,so.stat,so.deleted,so.create_id,so.create_by,so.create_date,so.update_id,so.update_by,so.update_date,
+               sol.id as sale_order_line_id,sol.product_id,sol.product_code,sol.product_name,sol.unit,sol.specs,sol.sale_order_num,sol.order_line_type
+        from sale_sale_order so,
+             sale_sale_order_line sol
+        where so.id = sol.sale_order_id
+          and so.deleted = 0
+          and sol.deleted = 0
+        <if test="params.saleOrderId!=null and params.saleOrderId !=''">
+            and so.id = #{params.saleOrderId}
+        </if>
+        <if test="params.customerId!=null and params.customerId !=''">
+            and so.customer_id = #{params.customerId}
+        </if>
+    </select>
 
 </mapper>

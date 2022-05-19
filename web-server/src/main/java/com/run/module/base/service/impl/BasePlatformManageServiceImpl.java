@@ -12,13 +12,7 @@ import com.run.module.base.entity.VO.PlatformManageTreeVo;
 import com.run.module.base.mapper.BasePlatformManageMapper;
 import com.run.module.base.service.IBasePlatformManageService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.run.module.enums.sys.MenuTypeEnum;
-import com.run.module.sys.entity.BO.RoleBo;
-import com.run.module.sys.entity.SysMenu;
-import com.run.module.sys.entity.SysRole;
-import com.run.module.sys.entity.VO.SysMenuTreeVo;
 import com.run.utils.OPage;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,12 +42,10 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
     @Override
     public IPage<BasePlatformManage> page(Map<String, Object> param) {
         LambdaQueryWrapper<BasePlatformManage> lambda = new QueryWrapper<BasePlatformManage>().lambda();
-        //第一级数据
-        if (!StrUtil.isEmptyIfStr(param.get("parentId"))) {
-            lambda.eq(BasePlatformManage::getParentId, param.get("parentId"));
-        }
+        //父级ID
+        lambda.eq(BasePlatformManage::getParentId, param.get("parentId"));
         //平台
-        lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), BasePlatformManage::getPlatform, param.get("platform").toString().trim());
+        lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), BasePlatformManage::getPlatformNumber, param.get("platform").toString().trim());
         //类型
         lambda.eq(!StrUtil.isEmptyIfStr(param.get("platformType")), BasePlatformManage::getPlatformType, param.get("platformType"));
         IPage<BasePlatformManage> page = this.page(new OPage<BasePlatformManage>().getPage(param), lambda);
@@ -98,7 +90,10 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
     public BasePlatformManage create(BasePlatformManage platformManage) {
         //验证数据
         createVerify(platformManage);
+        //保存数据
         this.save(platformManage);
+        //更新上级数据
+        updateIsLeaf(platformManage.getParentId());
         return platformManage;
     }
 
@@ -111,8 +106,16 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
     @Override
     @Transactional(rollbackFor = RunException.class)
     public BasePlatformManage update(BasePlatformManage platformManage) {
+        //获取原数据
+        BasePlatformManage platform = this.getById(platformManage.getId());
+        //更新校验
+        updateVerify(platformManage);
         //更新数据
         this.updateById(platformManage);
+        //更新原上级数据
+        updateIsLeaf(platform.getParentId());
+        //更新现上级数据
+        updateIsLeaf(platformManage.getParentId());
         return platformManage;
     }
 
@@ -125,8 +128,11 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
     @Override
     @Transactional(rollbackFor = RunException.class)
     public boolean delete(Long id) {
+        BasePlatformManage platformManage = this.getById(id);
         //删除数据
         this.removeById(id);
+        //更新上级数据
+        updateIsLeaf(platformManage.getParentId());
         return true;
     }
 
@@ -172,6 +178,45 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
      */
     private boolean createVerify(BasePlatformManage platformManage) {
 
+        return true;
+    }
+
+    /**
+     * 更新校验
+     *
+     * @param platformManage
+     * @return
+     */
+    private boolean updateVerify(BasePlatformManage platformManage) {
+        //获取原数据
+        BasePlatformManage platform = this.getById(platformManage.getId());
+        if (platform == null) {
+            throw new RunException(String.format("当前订单已被删除"));
+        }
+        return true;
+    }
+
+    /**
+     * 更新父级是否存在下级数据
+     *
+     * @param id
+     * @return
+     */
+    private boolean updateIsLeaf(Long id) {
+        //通过传进的ID进行查询数据，无数据不处理
+        BasePlatformManage platformManage = this.getById(id);
+        if (platformManage != null) {
+            //查询对应下级数据
+            LambdaQueryWrapper<BasePlatformManage> lambda = new QueryWrapper<BasePlatformManage>().lambda();
+            lambda.eq(BasePlatformManage::getParentId, id);
+            List<BasePlatformManage> platformManageList = this.list(lambda);
+            if (CollectionUtils.isNotEmpty(platformManageList)) {
+                platformManage.setIsLeaf(false);
+            } else {
+                platformManage.setIsLeaf(true);
+            }
+            this.updateById(platformManage);
+        }
         return true;
     }
 }

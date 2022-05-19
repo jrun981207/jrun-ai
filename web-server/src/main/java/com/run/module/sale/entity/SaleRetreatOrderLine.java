@@ -5,6 +5,9 @@ import com.run.bean.BeanEntity;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.util.Date;
+
 /**
  * <p>
  * 退货订单明细
@@ -27,6 +30,31 @@ public class SaleRetreatOrderLine extends BeanEntity {
      * 退货订单ID
      */
     private Long retreatId;
+
+    /**
+     * 销售订单ID
+     */
+    private Long saleOrderId;
+
+    /**
+     * 销售订单号
+     */
+    private String saleOrderNo;
+
+    /**
+     * 销售日期
+     */
+    private Date saleOrderDate;
+
+    /**
+     * 平台ID
+     */
+    private Long platformId;
+
+    /**
+     * 平台名称
+     */
+    private String platformName;
 
     /**
      * 销售订单明细ID
@@ -61,12 +89,12 @@ public class SaleRetreatOrderLine extends BeanEntity {
     /**
      * 数量
      */
-    private Long retreatNum;
+    private BigDecimal retreatNum;
 
     /**
      * 类型
      */
-    private Long orderLineType;
+    private Integer orderLineType;
 
 
 }

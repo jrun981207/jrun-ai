@@ -48,9 +48,9 @@ public class SaleSaleOrder extends BeanEntity {
     private Long platformId;
 
     /**
-     * 平台
+     * 平台名称
      */
-    private String platform;
+    private String platformName;
 
     /**
      * 客户ID

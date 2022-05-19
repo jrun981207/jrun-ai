@@ -5,6 +5,7 @@ import com.run.module.sale.entity.SaleSaleOrder;
 import com.run.module.sale.entity.SaleSaleOrderLine;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -43,4 +44,12 @@ public interface ISaleSaleOrderLineService extends IService<SaleSaleOrderLine> {
      * @return
      */
     boolean deleteSaleOrderLine(Long saleOrderId);
+
+    /**
+     * 更新退货数量
+     * @param id
+     * @param retreatNum
+     * @return
+     */
+    boolean updateSaleOrderLineRetreatNum(Long id, BigDecimal retreatNum);
 }

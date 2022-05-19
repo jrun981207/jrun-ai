@@ -104,4 +104,17 @@ public class SaleRetreatOrderController {
     public R delete(@PathVariable("id") Long id) {
         return R.ok(retreatOrderService.delete(id));
     }
+
+    /**
+     * 删除退货订单
+     *
+     * @param id
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("sale:retreatOrder:confirm")
+    @GetMapping("confirm/{id}")
+    public R confirm(@PathVariable("id") Long id) {
+        return R.ok(retreatOrderService.confirm(id));
+    }
 }

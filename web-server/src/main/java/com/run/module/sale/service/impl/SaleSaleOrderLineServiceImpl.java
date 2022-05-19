@@ -13,6 +13,7 @@ import com.run.utils.OPage;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -30,14 +31,15 @@ public class SaleSaleOrderLineServiceImpl extends ServiceImpl<SaleSaleOrderLineM
 
     /**
      * 销售明细分页查询
+     *
      * @param param
      * @return
      */
     @Override
     public IPage<SaleSaleOrderLine> listPage(Map<String, Object> param) {
         LambdaQueryWrapper<SaleSaleOrderLine> lambda = new QueryWrapper<SaleSaleOrderLine>().lambda();
-        if(!StrUtil.isEmptyIfStr(param.get("saleOrderId"))){
-            lambda.eq(SaleSaleOrderLine::getSaleOrderId,param.get("saleOrderId"));
+        if (!StrUtil.isEmptyIfStr(param.get("saleOrderId"))) {
+            lambda.eq(SaleSaleOrderLine::getSaleOrderId, param.get("saleOrderId"));
         }
         IPage<SaleSaleOrderLine> page = this.page(new OPage<SaleSaleOrderLine>().getPage(param), lambda);
         return page;
@@ -75,6 +77,24 @@ public class SaleSaleOrderLineServiceImpl extends ServiceImpl<SaleSaleOrderLineM
     @Override
     public boolean deleteSaleOrderLine(Long saleOrderId) {
         this.remove(new QueryWrapper<SaleSaleOrderLine>().lambda().eq(SaleSaleOrderLine::getSaleOrderId, saleOrderId));
+        return true;
+    }
+
+    /**
+     * 更新退货数量
+     *
+     * @param id
+     * @param retreatNum
+     * @return
+     */
+    @Override
+    public boolean updateSaleOrderLineRetreatNum(Long id, BigDecimal retreatNum) {
+        //查询销售订单明细数据
+        SaleSaleOrderLine saleOrderLine = this.getById(id);
+        //更新退货数量
+        saleOrderLine.setRetreatNum((saleOrderLine.getRetreatNum() == null ? BigDecimal.ZERO : saleOrderLine.getRetreatNum()).add(retreatNum));
+        //更新销售订单明细
+        this.updateById(saleOrderLine);
         return true;
     }
 }
