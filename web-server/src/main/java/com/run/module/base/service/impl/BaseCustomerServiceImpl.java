@@ -7,11 +7,12 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.exception.RunException;
 import com.run.module.base.entity.BaseCustomer;
-import com.run.module.base.entity.BaseProduct;
 import com.run.module.base.mapper.BaseCustomerMapper;
 import com.run.module.base.service.IBaseCustomerService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.run.module.sys.service.ISysBillNoService;
 import com.run.utils.OPage;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +31,8 @@ import java.util.Map;
 @Service
 @Primary
 public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, BaseCustomer> implements IBaseCustomerService {
-
+    @Autowired
+    private ISysBillNoService billNoService;
     /**
      * 分页查询
      *
@@ -57,6 +59,9 @@ public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, Bas
     public BaseCustomer create(BaseCustomer customer) {
         //验证数据
         createVerify(customer);
+        //设置单号
+        customer.setCustomerCode(billNoService.getCode(BaseCustomer.class));
+        //保存数据
         this.save(customer);
         return customer;
     }
