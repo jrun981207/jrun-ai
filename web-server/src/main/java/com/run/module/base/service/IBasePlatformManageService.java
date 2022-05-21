@@ -7,6 +7,7 @@ import com.run.module.base.entity.VO.PlatformManageTreeVo;
 import com.run.module.sys.entity.BO.RoleBo;
 import com.run.module.sys.entity.SysRole;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -61,4 +62,11 @@ public interface IBasePlatformManageService extends IService<BasePlatformManage>
      * @return
      */
     boolean delete(Long id);
+
+    /**
+     * 平台管理报表
+     * @param param
+     * @return
+     */
+    IPage<HashMap<String,Object>> platformExport(Map<String,Object> param);
 }

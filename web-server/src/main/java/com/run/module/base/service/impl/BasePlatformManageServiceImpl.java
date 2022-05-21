@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.exception.RunException;
 import com.run.module.base.entity.BasePlatformManage;
 import com.run.module.base.entity.VO.PlatformManageTreeVo;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -145,6 +147,18 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
         //更新上级数据
         updateIsLeaf(platformManage.getParentId());
         return true;
+    }
+
+    /**
+     * 平台管理报表
+     * @param param
+     * @return
+     */
+    @Override
+    public IPage<HashMap<String, Object>> platformExport(Map<String, Object> param) {
+        Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
+        page.setRecords(this.getBaseMapper().platformExport(page,param));
+        return page;
     }
 
     /*********************************************************** 私有方法 ************************************************/

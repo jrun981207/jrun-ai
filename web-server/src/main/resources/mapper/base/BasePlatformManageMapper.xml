@@ -20,5 +20,18 @@
         <result column="update_date" property="updateDate" />
 
     </resultMap>
+    <select id="platformExport" resultType="java.util.HashMap">
+        select pd.id,pd.platform_number,pd.platform_name,pd.traffic_date,pd.platform_type,pt.traffic,pt.visitor,pt.click,ct.add_people_num,ct.total_people_num
+        from (select pm.id,pm.platform_number,pm.platform_name,pm.platform_type,w.traffic_date
+        from base_platform_manage pm ,
+             (select date_add('2022-05-01', interval row DAY) traffic_date from ( SELECT @row := @row + 1 as row FROM
+        (select 0 union all select 1 union all select 2 union all select 3 union all select 4 union all select 5 union all select 6 union all select 7 union all select 8 union all select 9) t,
+        (select 0 union all select 1 union all select 2 union all select 3 union all select 4 union all select 5 union all select 6 union all select 7 union all select 8 union all select 9) t2,
+        (SELECT @row:=-1) r) se
+             where date_add( '2022-05-01' , interval row DAY) &lt;='2022-05-31') w ) pd
+            left join sale_platform_traffic pt on pd.id = pt.platform_id and pd.traffic_date = pt.platform_traffic_date
+            left join sale_chat_traffic ct on pd.id = pt.platform_id and pd.traffic_date = ct.chat_traffic_date
+        order by pd.traffic_date
+    </select>
 
 </mapper>

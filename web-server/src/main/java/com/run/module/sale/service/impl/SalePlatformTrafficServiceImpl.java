@@ -45,7 +45,7 @@ public class SalePlatformTrafficServiceImpl extends ServiceImpl<SalePlatformTraf
         //平台流量号
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platformTrafficNo")), SalePlatformTraffic::getPlatformTrafficNo, param.get("platformTrafficNo").toString().trim());
         //平台
-        lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), SalePlatformTraffic::getPlatform, param.get("platform").toString().trim());
+        lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), SalePlatformTraffic::getPlatformName, param.get("platform").toString().trim());
         IPage<SalePlatformTraffic> page = this.page(new OPage<SalePlatformTraffic>().getPage(param), lambda);
         return page;
     }
@@ -114,7 +114,7 @@ public class SalePlatformTrafficServiceImpl extends ServiceImpl<SalePlatformTraf
             throw new RunException(String.format("日期不能为空"));
         }
         //判断平台是否为空
-        if (StrUtil.isEmptyIfStr(repairOrder.getPlatform())) {
+        if (StrUtil.isEmptyIfStr(repairOrder.getPlatformName())) {
             throw new RunException(String.format("平台不能为空，请选择"));
         }
         return true;
@@ -132,7 +132,7 @@ public class SalePlatformTrafficServiceImpl extends ServiceImpl<SalePlatformTraf
             throw new RunException(String.format("日期不能为空"));
         }
         //判断平台是否为空
-        if (StrUtil.isEmptyIfStr(repairOrder.getPlatform())) {
+        if (StrUtil.isEmptyIfStr(repairOrder.getPlatformName())) {
             throw new RunException(String.format("平台不能为空，请选择"));
         }
         //判断单据是否已补其他人删除

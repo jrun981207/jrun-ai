@@ -54,11 +54,12 @@ public class BasePlatformManageController {
 
     /**
      * 树结构List
+     *
      * @return
      */
     @SaCheckLogin
     @GetMapping("tree-list")
-    public R getTreeList(@RequestParam Map<String,Object> param){
+    public R getTreeList(@RequestParam Map<String, Object> param) {
         return R.ok(basePlatformManageService.allTreeList(param));
     }
 
@@ -100,6 +101,20 @@ public class BasePlatformManageController {
     @GetMapping("delete/{id}")
     public R delete(@PathVariable("id") Long id) {
         return R.ok(basePlatformManageService.delete(id));
+    }
+
+
+    /**
+     * 平台管理报表
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("base:platformManage:platformExport")
+    @GetMapping("platform-export")
+    public R platformExport(@RequestParam Map<String, Object> param) {
+        return R.ok(basePlatformManageService.platformExport(param));
     }
 
 }
