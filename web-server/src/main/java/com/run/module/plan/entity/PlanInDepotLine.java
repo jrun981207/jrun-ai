@@ -64,6 +64,12 @@ public class PlanInDepotLine extends BeanEntity {
     /**
      * 成本
      */
+    private BigDecimal finalCost;
+
+
+    /**
+     * 成本价
+     */
     private BigDecimal costPrice;
 
 

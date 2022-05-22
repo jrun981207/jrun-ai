@@ -87,6 +87,11 @@ public class SaleOutOrder extends BeanEntity {
     private String customerAddress;
 
     /**
+     * 重量（KG）
+     */
+    private BigDecimal logisticsWeight;
+
+    /**
      * 运费
      */
     private BigDecimal freightAmount;

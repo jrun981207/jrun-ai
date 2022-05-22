@@ -34,6 +34,21 @@ public class PlanInDepot extends BeanEntity {
     private String inDepotNo;
 
     /**
+     * 供应商ID
+     */
+    private Long supplierId;
+
+    /**
+     * 供应商编码
+     */
+    private String supplierCode;
+
+    /**
+     * 供应商名称
+     */
+    private String supplierName;
+
+    /**
      * 入库时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd")
