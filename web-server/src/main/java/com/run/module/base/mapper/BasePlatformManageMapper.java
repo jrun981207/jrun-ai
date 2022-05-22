@@ -29,7 +29,6 @@ public interface BasePlatformManageMapper extends BaseMapper<BasePlatformManage>
      * @param page
      * @param param
      * @return
-     */
-    @InterceptorIgnore(tenantLine = "true")
+     * */
     List<HashMap<String, Object>> platformExport(IPage<HashMap<String, Object>> page, @Param("params") Map<String, Object> param);
 }

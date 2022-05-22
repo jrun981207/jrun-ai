@@ -14,14 +14,14 @@ import com.run.module.base.mapper.BasePlatformManageMapper;
 import com.run.module.base.service.IBasePlatformManageService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.run.utils.OPage;
+import freemarker.template.SimpleDate;
+import lombok.SneakyThrows;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * <p>
@@ -154,12 +154,27 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
      * @param param
      * @return
      */
+    @SneakyThrows
     @Override
     public IPage<HashMap<String, Object>> platformExport(Map<String, Object> param) {
+        if(!StrUtil.isEmptyIfStr(param.get("trafficDate"))){
+            Date trafficDate = new Date();
+            trafficDate.setTime(Long.parseLong(param.get("trafficDate").toString()));
+            SimpleDateFormat sm = new SimpleDateFormat("yyyy-MM-dd");
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(trafficDate);
+            //设置最小一天
+            calendar.set(Calendar.DAY_OF_MONTH,calendar.getActualMinimum(Calendar.DATE));
+            param.put("trafficStartDate",sm.format(calendar.getTime()));
+            //设置取大一天
+            calendar.set(Calendar.DAY_OF_MONTH,calendar.getActualMaximum(Calendar.DATE));
+            param.put("trafficEndDate",sm.format(calendar.getTime()));
+        }
         Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
         page.setRecords(this.getBaseMapper().platformExport(page,param));
         return page;
     }
+
 
     /*********************************************************** 私有方法 ************************************************/
 

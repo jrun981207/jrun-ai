@@ -4,33 +4,57 @@
 
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.run.module.base.entity.BasePlatformManage">
-        <id column="id" property="id" />
-         <result column="tenant_id" property="tenantId" />
-         <result column="platform" property="platform" />
-         <result column="platform_account" property="platformAccount" />
-         <result column="platform_name" property="platformName" />
-         <result column="mobile" property="mobile" />
-         <result column="invaild" property="invaild" />
-        <result column="deleted" property="deleted" />
-        <result column="create_id" property="createId" />
-        <result column="create_by" property="createBy" />
-        <result column="create_date" property="createDate" />
-        <result column="update_id" property="updateId" />
-        <result column="update_by" property="updateBy" />
-        <result column="update_date" property="updateDate" />
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="platform" property="platform"/>
+        <result column="platform_account" property="platformAccount"/>
+        <result column="platform_name" property="platformName"/>
+        <result column="mobile" property="mobile"/>
+        <result column="invaild" property="invaild"/>
+        <result column="deleted" property="deleted"/>
+        <result column="create_id" property="createId"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_date" property="createDate"/>
+        <result column="update_id" property="updateId"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_date" property="updateDate"/>
 
     </resultMap>
     <select id="platformExport" resultType="java.util.HashMap">
-        select pd.id,pd.platform_number,pd.platform_name,pd.traffic_date,pd.platform_type,pt.traffic,pt.visitor,pt.click,ct.add_people_num,ct.total_people_num
+        select
+        pd.id,pd.platform_number,pd.platform_name,pd.traffic_date,pd.platform_type,pt.traffic,pt.visitor,pt.click,ct.add_people_num,ct.total_people_num,so.sale_order_amount,ro.retreat_order_amount
         from (select pm.id,pm.platform_number,pm.platform_name,pm.platform_type,w.traffic_date
         from base_platform_manage pm ,
-             (select date_add('2022-05-01', interval row DAY) traffic_date from ( SELECT @row := @row + 1 as row FROM
-        (select 0 union all select 1 union all select 2 union all select 3 union all select 4 union all select 5 union all select 6 union all select 7 union all select 8 union all select 9) t,
-        (select 0 union all select 1 union all select 2 union all select 3 union all select 4 union all select 5 union all select 6 union all select 7 union all select 8 union all select 9) t2,
-        (SELECT @row:=-1) r) se
-             where date_add( '2022-05-01' , interval row DAY) &lt;='2022-05-31') w ) pd
-            left join sale_platform_traffic pt on pd.id = pt.platform_id and pd.traffic_date = pt.platform_traffic_date
-            left join sale_chat_traffic ct on pd.id = pt.platform_id and pd.traffic_date = ct.chat_traffic_date
+        (select traffic_date from (
+        select date_add( #{params.trafficStartDate}, interval t1.i*10+t0.i DAY) traffic_date from
+        (select 0 i union select 1 union select 2 union select 3 union select 4 union select 5 union select 6 union select 7 union select 8 union select 9) t0,
+        (select 0 i union select 1 union select 2 union select 3 union select 4 union select 5 union select 6 union select 7 union select 8 union select 9) t1
+        ) a where a.traffic_date &lt;= #{params.trafficEndDate}) w
+        <where>
+            <if test="params.platform!=null and params.platform!=''">
+                and (pm.platform_number like '%${params.platform}%' or pm.platform_name like '%${params.platform}%')
+            </if>
+            <if test="params.platformType!=null and params.platformType!=''">
+                and pm.platform_type = #{params.platformType}
+            </if>
+        </where>
+        ) pd
+        left join sale_platform_traffic pt on pd.id = pt.platform_id and pd.traffic_date = pt.platform_traffic_date
+        left join sale_chat_traffic ct on pd.id = pt.platform_id and pd.traffic_date = ct.chat_traffic_date
+        left join
+            (
+                select o.platform_id,o.platform_name,o.sale_order_date,sum(o.sale_order_amount) as sale_order_amount
+                from sale_sale_order o
+                where o.sale_order_date BETWEEN ${params.trafficStartDate} and ${params.trafficEndDate}
+                group by o.platform_id,o.platform_name,o.sale_order_date
+            ) so on pd.id = so.platform_id and pd.traffic_date = so.sale_order_date
+        left join
+            (
+                select o.platform_id,o.platform_name,o.retreat_order_date,sum(o.retreat_order_amount) as retreat_order_amount
+                from sale_retreat_order o
+                where o.retreat_order_date BETWEEN ${params.trafficStartDate} and ${params.trafficEndDate}
+                group by o.platform_id,o.platform_name,o.retreat_order_date
+            ) ro on pd.id = ro.platform_id and pd.traffic_date = ro.retreat_order_date
         order by pd.traffic_date
     </select>
 

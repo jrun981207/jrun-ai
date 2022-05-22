@@ -3,13 +3,17 @@ package com.run.module.base.controller;
 import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.run.module.base.entity.BasePlatformManage;
+import com.run.module.base.entity.VO.PlatformReportExportVo;
 import com.run.module.base.service.IBasePlatformManageService;
+import com.run.module.sale.entity.VO.SaleOutOrderExport;
 import com.run.module.sys.entity.BO.RoleBo;
 import com.run.module.sys.service.ISysRoleService;
+import com.run.utils.ExcelUtil;
 import com.run.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import java.util.Map;
 
 /**
@@ -111,10 +115,30 @@ public class BasePlatformManageController {
      * @return
      */
     @SaCheckLogin
-    @SaCheckPermission("base:platformManage:platformExport")
-    @GetMapping("platform-export")
+    @SaCheckPermission("base:platformManage:platformReport")
+    @GetMapping("platform-report")
     public R platformExport(@RequestParam Map<String, Object> param) {
         return R.ok(basePlatformManageService.platformExport(param));
+    }
+
+    /**
+     * 平台管理报表导出
+     *
+     * @param response
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("base:platformManage:platformReportExport")
+    @GetMapping("platform-report-export")
+    public void platformReportExport(HttpServletResponse response, @RequestParam Map<String, Object> param) {
+        ExcelUtil.PoiExcel(response, param, "平台数据报表", PlatformReportExportVo.class, (params, page) -> {
+            //当前页数
+            params.put("current", page);
+            //查询数据
+            return basePlatformManageService.platformExport(param);
+
+        });
     }
 
 }

@@ -122,6 +122,7 @@ public class ExcelUtil {
 
     //设置表头信息
     private static SXSSFSheet workbookExcelHeader(SXSSFSheet sheet, Class<?> entityClass) {
+        SXSSFRow first = sheet.createRow(0);//创建sheet的第一行
         int n = 0;
         //获取属性
         Field[] fields = entityClass.getDeclaredFields();
@@ -131,15 +132,13 @@ public class ExcelUtil {
             Excel annotation = field.getAnnotation(Excel.class);
             //列名
             String name = annotation.name();
-            SXSSFRow first = sheet.createRow(0);//创建sheet的第一行
             //设置列名名称
             first.createCell(n).setCellValue(name);
             //设置列宽度
-            double width = annotation.width();
+            /*double width = annotation.width();
             if (width != 0) {
                 sheet.setColumnWidth(i, (int) width);
-            }
-
+            }*/
             n++;
         }
         return sheet;

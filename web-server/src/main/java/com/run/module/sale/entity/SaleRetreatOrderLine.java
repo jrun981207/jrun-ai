@@ -47,16 +47,6 @@ public class SaleRetreatOrderLine extends BeanEntity {
     private Date saleOrderDate;
 
     /**
-     * 平台ID
-     */
-    private Long platformId;
-
-    /**
-     * 平台名称
-     */
-    private String platformName;
-
-    /**
      * 销售订单明细ID
      */
     private Long saleOrderLineId;
