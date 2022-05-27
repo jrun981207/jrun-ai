@@ -4,36 +4,38 @@
 
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.run.module.base.entity.BaseCustomer">
-        <id column="id" property="id" />
-         <result column="tenant_id" property="tenantId" />
-         <result column="customer_code" property="customerCode" />
-         <result column="customer_name" property="customerName" />
-         <result column="mobile" property="mobile" />
-         <result column="address" property="address" />
-         <result column="remark" property="remark" />
-         <result column="invaild" property="invaild" />
-        <result column="deleted" property="deleted" />
-        <result column="create_id" property="createId" />
-        <result column="create_by" property="createBy" />
-        <result column="create_date" property="createDate" />
-        <result column="update_id" property="updateId" />
-        <result column="update_by" property="updateBy" />
-        <result column="update_date" property="updateDate" />
+        <id column="id" property="id"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="customer_code" property="customerCode"/>
+        <result column="customer_name" property="customerName"/>
+        <result column="mobile" property="mobile"/>
+        <result column="address" property="address"/>
+        <result column="remark" property="remark"/>
+        <result column="invaild" property="invaild"/>
+        <result column="deleted" property="deleted"/>
+        <result column="create_id" property="createId"/>
+        <result column="create_by" property="createBy"/>
+        <result column="create_date" property="createDate"/>
+        <result column="update_id" property="updateId"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="update_date" property="updateDate"/>
 
     </resultMap>
     <select id="customerReport" resultType="java.util.HashMap">
-        select bc.id,bc.tenant_id,bc.customer_code,bc.customer_name,bc.mobile,bc.address from base_customer bc where bc.deleted = 0
+        select bc.id,bc.tenant_id,bc.customer_code,bc.customer_name,bc.mobile,bc.address from base_customer bc where
+        bc.deleted = 0
         <if test="params.customerCode !=null and params.customerCode!=''">
             and (bc.customer_code like '%${params.customerCode}%' or bc.customer_name like '%${params.customerCode}%')
         </if>
     </select>
 
     <select id="pageCustomerOrderReport" resultType="java.util.HashMap">
-        select o.order_date,
+        select o.order_type,o.order_id,o.order_date,
         o.order_no,o.platform_id,o.platform_name,o.customer_id,o.customer_code,o.customer_name,o.customer_mobile,o.customer_address,o.sale_order_amount,o.retreat_order_amount,o.freight_amount
         from
         (
-        select date_format(so.sale_order_date,'%y-%m-%d') order_date,so.sale_order_no as
+        select 1 as order_type,so.id as order_id,date_format(so.sale_order_date,'%y-%m-%d') order_date,so.sale_order_no
+        as
         order_no,so.platform_id,so.platform_name,so.customer_id,so.customer_code,so.customer_name,so.customer_mobile,so.customer_address,so.sale_order_amount,''
         as retreat_order_amount,so.freight_amount
         from sale_sale_order so
@@ -45,7 +47,8 @@
             and date_format(so.sale_order_date,'%y-%m-%d') = str_to_date(#{params.orderDate},'%y-%m-%d')
         </if>
         union all
-        select date_format(ro.retreat_order_date,'%y-%m-%d') order_date ,ro.retreat_order_no as
+        select 2 as order_type,ro.id as order_id,date_format(ro.retreat_order_date,'%y-%m-%d') order_date
+        ,ro.retreat_order_no as
         order_no,ro.platform_id,ro.platform_name,ro.customer_id,ro.customer_id,ro.customer_name,ro.customer_mobile,ro.customer_address,
         '' as sale_order_amount,ro.retreat_order_amount,ro.freight_amount
         from sale_retreat_order ro
@@ -59,9 +62,28 @@
         ) o order by order_date desc
     </select>
     <select id="pageCustomerOrderListReport" resultType="java.util.HashMap">
-        select so.id as order_id,so.sale_order_no as order_no,date_format(so.sale_order_date,'%y-%m-%d') order_date,sol.product_id,sol.product_code,sol.product_name,sol.unit,sol.specs,sol.sale_order_num order_num,sol.order_line_type from sale_sale_order_line sol left join sale_sale_order so on sol.sale_order_id = so.id where sol.deleted = 0 and so.deleted = 0
-        union all
-        select ro.id as order_id,ro.retreat_order_no as order_no,date_format(ro.retreat_order_date,'%y-%m-%d') as order_date,rol.product_id,rol.product_code,rol.product_name,rol.unit,rol.specs,rol.retreat_num  order_num,rol.order_line_type from sale_retreat_order_line rol left join sale_retreat_order ro on rol.retreat_id = ro.id where rol.deleted = 0 and ro.deleted = 0
+        <if test="params.orderType !=null and params.orderType !='' and params.orderType == 1">
+            select so.id as order_id,so.sale_order_no as order_no,date_format(so.sale_order_date,'%y-%m-%d')
+            order_date,sol.product_id,sol.product_code,sol.product_name,sol.unit,sol.specs,sol.sale_order_num
+            order_num,sol.order_line_type
+            from sale_sale_order_line sol left join sale_sale_order so
+            on sol.sale_order_id = so.id
+            where sol.deleted = 0 and so.deleted = 0
+            <if test="params.orderId!=null and params.orderId !=''">
+                and sol.sale_order_id = #{params.orderId}
+            </if>
+        </if>
+        <if test="params.orderType !=null and params.orderType !='' and params.orderType == 2">
+            select ro.id as order_id,ro.retreat_order_no as order_no,date_format(ro.retreat_order_date,'%y-%m-%d') as
+            order_date,rol.product_id,rol.product_code,rol.product_name,rol.unit,rol.specs,rol.retreat_num
+            order_num,rol.order_line_type
+            from sale_retreat_order_line rol left join sale_retreat_order ro
+            on rol.retreat_id = ro.id
+            where rol.deleted = 0 and ro.deleted = 0
+            <if test="params.orderId!=null and params.orderId !=''">
+               and  rol.retreat_id = #{params.orderId}
+            </if>
+        </if>
     </select>
 
 </mapper>
