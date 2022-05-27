@@ -283,6 +283,12 @@ public class SaleOutOrderServiceImpl extends ServiceImpl<SaleOutOrderMapper, Sal
                     planStockRecord.setOrderNo(outOrder.getOutOrderNo());
                     planStockRecord.setOrderLineId(saleOutOrderLine.getId());
                     planStockRecordService.subtract(planStockRecord);
+
+                    saleOutOrderLine.setPlanStockId(planStock.getId());
+                    saleOutOrderLine.setCostPrice(planStock.getCostPrice());
+                    saleOutOrderLine.setFinalCost(saleOutOrderLine.getSaleOrderNum().multiply(planStock.getCostPrice()));
+                    //更新库存明细数据
+                    outOrderLineService.updateById(saleOutOrderLine);
                 }
             }
         }

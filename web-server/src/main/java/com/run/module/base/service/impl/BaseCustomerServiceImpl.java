@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.exception.RunException;
 import com.run.module.base.entity.BaseCustomer;
 import com.run.module.base.mapper.BaseCustomerMapper;
@@ -17,6 +18,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,6 +35,7 @@ import java.util.Map;
 public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, BaseCustomer> implements IBaseCustomerService {
     @Autowired
     private ISysBillNoService billNoService;
+
     /**
      * 分页查询
      *
@@ -98,6 +101,45 @@ public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, Bas
         return true;
     }
 
+    /**
+     * 客户报表分页查询
+     *
+     * @param param
+     * @return
+     */
+    @Override
+    public IPage<HashMap<String, Object>> pageCustomerReport(Map<String, Object> param) {
+        Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
+        page.setRecords(this.getBaseMapper().customerReport(page, param));
+        return page;
+    }
+
+    /**
+     * 客户订单分页查询
+     *
+     * @param param
+     * @return
+     */
+    @Override
+    public IPage<HashMap<String, Object>> pageCustomerOrderReport(Map<String, Object> param) {
+        Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
+        page.setRecords(this.getBaseMapper().pageCustomerOrderReport(page, param));
+        return page;
+    }
+
+    /**
+     * 客户订单明细分页查询
+     *
+     * @param param
+     * @return
+     */
+    @Override
+    public IPage<HashMap<String, Object>> pageCustomerOrderListReport(Map<String, Object> param) {
+        Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
+        page.setRecords(this.getBaseMapper().pageCustomerOrderListReport(page, param));
+        return page;
+    }
+
     /*****************************************************私有方法********************************************/
 
     /**
@@ -144,12 +186,13 @@ public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, Bas
 
     /**
      * 删除校验
+     *
      * @param id
      * @return
      */
-    private boolean deleteVerify(Long id){
+    private boolean deleteVerify(Long id) {
         BaseCustomer customer = this.getById(id);
-        if(customer == null){
+        if (customer == null) {
             throw new RunException(String.format("当前客户已被其他用户删除"));
         }
         return true;

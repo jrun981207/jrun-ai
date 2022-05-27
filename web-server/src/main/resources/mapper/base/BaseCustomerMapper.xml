@@ -21,5 +21,47 @@
         <result column="update_date" property="updateDate" />
 
     </resultMap>
+    <select id="customerReport" resultType="java.util.HashMap">
+        select bc.id,bc.tenant_id,bc.customer_code,bc.customer_name,bc.mobile,bc.address from base_customer bc where bc.deleted = 0
+        <if test="params.customerCode !=null and params.customerCode!=''">
+            and (bc.customer_code like '%${params.customerCode}%' or bc.customer_name like '%${params.customerCode}%')
+        </if>
+    </select>
+
+    <select id="pageCustomerOrderReport" resultType="java.util.HashMap">
+        select o.order_date,
+        o.order_no,o.platform_id,o.platform_name,o.customer_id,o.customer_code,o.customer_name,o.customer_mobile,o.customer_address,o.sale_order_amount,o.retreat_order_amount,o.freight_amount
+        from
+        (
+        select date_format(so.sale_order_date,'%y-%m-%d') order_date,so.sale_order_no as
+        order_no,so.platform_id,so.platform_name,so.customer_id,so.customer_code,so.customer_name,so.customer_mobile,so.customer_address,so.sale_order_amount,''
+        as retreat_order_amount,so.freight_amount
+        from sale_sale_order so
+        where so.deleted = 0
+        <if test="params.customerId !=null and params.customerId !=''">
+            and so.customer_id = #{params.customerId}
+        </if>
+        <if test="params.orderDate !=null and params.orderDate !=''">
+            and date_format(so.sale_order_date,'%y-%m-%d') = str_to_date(#{params.orderDate},'%y-%m-%d')
+        </if>
+        union all
+        select date_format(ro.retreat_order_date,'%y-%m-%d') order_date ,ro.retreat_order_no as
+        order_no,ro.platform_id,ro.platform_name,ro.customer_id,ro.customer_id,ro.customer_name,ro.customer_mobile,ro.customer_address,
+        '' as sale_order_amount,ro.retreat_order_amount,ro.freight_amount
+        from sale_retreat_order ro
+        where ro.deleted = 0
+        <if test="params.customerId !=null and params.customerId !=''">
+            and ro.customer_id = #{params.customerId}
+        </if>
+        <if test="params.orderDate !=null and params.orderDate !=''">
+            and date_format(ro.retreat_order_date,'%y-%m-%d') = str_to_date(#{params.orderDate},'%y-%m-%d')
+        </if>
+        ) o order by order_date desc
+    </select>
+    <select id="pageCustomerOrderListReport" resultType="java.util.HashMap">
+        select so.id as order_id,so.sale_order_no as order_no,date_format(so.sale_order_date,'%y-%m-%d') order_date,sol.product_id,sol.product_code,sol.product_name,sol.unit,sol.specs,sol.sale_order_num order_num,sol.order_line_type from sale_sale_order_line sol left join sale_sale_order so on sol.sale_order_id = so.id where sol.deleted = 0 and so.deleted = 0
+        union all
+        select ro.id as order_id,ro.retreat_order_no as order_no,date_format(ro.retreat_order_date,'%y-%m-%d') as order_date,rol.product_id,rol.product_code,rol.product_name,rol.unit,rol.specs,rol.retreat_num  order_num,rol.order_line_type from sale_retreat_order_line rol left join sale_retreat_order ro on rol.retreat_id = ro.id where rol.deleted = 0 and ro.deleted = 0
+    </select>
 
 </mapper>

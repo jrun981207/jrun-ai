@@ -31,6 +31,21 @@ public class PlanStockRecord extends BeanEntity {
     private Long planStockId;
 
     /**
+     * 供应商ID
+     */
+    private Long supplierId;
+
+    /**
+     * 供应商编码
+     */
+    private String supplierCode;
+
+    /**
+     * 供应商名称
+     */
+    private String supplierName;
+
+    /**
      * 产品ID
      */
     private Long productId;
@@ -59,6 +74,11 @@ public class PlanStockRecord extends BeanEntity {
      * 库存量
      */
     private BigDecimal stockNum;
+
+    /**
+     * 总成本
+     */
+    private BigDecimal finalCost;
 
     /**
      * 成本价

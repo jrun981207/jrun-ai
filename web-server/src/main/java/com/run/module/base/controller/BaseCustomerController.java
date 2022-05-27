@@ -78,4 +78,44 @@ public class BaseCustomerController {
     public R delete(@PathVariable("id") Long id) {
         return R.ok(baseCustomerService.delete(id));
     }
+
+
+    /**
+     * 客户报表
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("base:customer:report")
+    @GetMapping("report")
+    public R pageCustomerReport(@RequestParam Map<String, Object> param) {
+        return R.ok(baseCustomerService.pageCustomerReport(param));
+    }
+
+    /**
+     * 客户报表
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("base:customer:report")
+    @GetMapping("customer-order-report")
+    public R pageCustomerOrderReport(@RequestParam Map<String, Object> param) {
+        return R.ok(baseCustomerService.pageCustomerOrderReport(param));
+    }
+
+    /**
+     * 客户订单明细报表
+     *
+     * @param param
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("base:customer:report")
+    @GetMapping("customer-order-line-report")
+    public R pageCustomerOrderLineReport(@RequestParam Map<String, Object> param) {
+        return R.ok(baseCustomerService.pageCustomerOrderListReport(param));
+    }
 }

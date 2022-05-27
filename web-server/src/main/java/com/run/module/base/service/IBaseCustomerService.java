@@ -5,6 +5,7 @@ import com.run.module.base.entity.BaseCustomer;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.run.module.base.entity.BaseProduct;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -45,4 +46,24 @@ public interface IBaseCustomerService extends IService<BaseCustomer> {
      */
     boolean delete(Long id);
 
+    /**
+     * 客户报表分页查询
+     * @param param
+     * @return
+     */
+    IPage<HashMap<String,Object>> pageCustomerReport(Map<String,Object> param);
+
+    /**
+     * 客户订单分页查询
+     * @param param
+     * @return
+     */
+    IPage<HashMap<String,Object>> pageCustomerOrderReport(Map<String,Object> param);
+
+    /**
+     * 客户订单明细查询
+     * @param param
+     * @return
+     */
+    IPage<HashMap<String,Object>> pageCustomerOrderListReport(Map<String,Object> param);
 }

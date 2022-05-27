@@ -54,8 +54,10 @@ public class PlanStockRecordServiceImpl extends ServiceImpl<PlanStockRecordMappe
             planStock.setStockNum(planStock.getStockNum().add(stockRecord.getStockNum()));
             //库存可用量
             planStock.setUsableStockNum(planStock.getUsableStockNum().add(stockRecord.getStockNum()));
-            //库存成本
-            planStock.setCostPrice(planStock.getCostPrice().add(stockRecord.getCostPrice()));
+            //总成本
+            planStock.setFinalCost(planStock.getFinalCost().add(stockRecord.getFinalCost()));
+            //成本价
+            planStock.setCostPrice(stockRecord.getCostPrice());
             //增加时间
             planStock.setAddDate(new Date());
             //更新主表
@@ -77,6 +79,8 @@ public class PlanStockRecordServiceImpl extends ServiceImpl<PlanStockRecordMappe
             planStock.setStockNum(stockRecord.getStockNum());
             //库存可用量
             planStock.setUsableStockNum(stockRecord.getStockNum());
+            //总成本
+            planStock.setFinalCost(stockRecord.getFinalCost());
             //库存成本
             planStock.setCostPrice(stockRecord.getCostPrice());
             //插入数据

@@ -152,12 +152,16 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
         List<PlanInDepotLine> planInDepotLines = planInDepotLineService.lambdaPlanInDepotList(id);
         for (PlanInDepotLine planInDepotLine : planInDepotLines) {
             PlanStockRecord planStockRecord = new PlanStockRecord();
+            planStockRecord.setSupplierId(planInDepot.getSupplierId());
+            planStockRecord.setSupplierCode(planInDepot.getSupplierCode());
+            planStockRecord.setSupplierName(planInDepot.getSupplierName());
             planStockRecord.setProductId(planInDepotLine.getProductId());
             planStockRecord.setProductCode(planInDepotLine.getProductCode());
             planStockRecord.setProductName(planInDepotLine.getProductName());
             planStockRecord.setUnit(planInDepotLine.getUnit());
             planStockRecord.setSpecs(planInDepotLine.getSpecs());
             planStockRecord.setStockNum(planInDepotLine.getInDepotNum());
+            planStockRecord.setFinalCost(planInDepotLine.getFinalCost());
             planStockRecord.setCostPrice(planInDepotLine.getCostPrice());
             planStockRecord.setOrderId(planInDepot.getId());
             planStockRecord.setOrderNo(planInDepot.getInDepotNo());

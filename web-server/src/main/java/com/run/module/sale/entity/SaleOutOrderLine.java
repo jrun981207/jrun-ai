@@ -66,6 +66,21 @@ public class SaleOutOrderLine extends BeanEntity {
     private BigDecimal saleOrderNum;
 
     /**
+     * 库存ID
+     */
+    private Long planStockId;
+
+    /**
+     * 成本价
+     */
+    private BigDecimal costPrice;
+
+    /**
+     * 总成本
+     */
+    private BigDecimal finalCost;
+
+    /**
      * 类型
      */
     private Integer orderLineType;

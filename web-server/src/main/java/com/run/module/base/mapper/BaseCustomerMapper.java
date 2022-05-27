@@ -1,8 +1,14 @@
 package com.run.module.base.mapper;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.module.base.entity.BaseCustomer;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -14,5 +20,33 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface BaseCustomerMapper extends BaseMapper<BaseCustomer> {
+
+    /**
+     * 客户报表SQL
+     *
+     * @param page
+     * @param params
+     * @return
+     */
+    List<HashMap<String, Object>> customerReport(Page<HashMap<String, Object>> page, @Param("params") Map<String, Object> params);
+
+    /**
+     * 客户订单报表SQL
+     *
+     * @param page
+     * @param params
+     * @return
+     */
+    List<HashMap<String, Object>> pageCustomerOrderReport(Page<HashMap<String, Object>> page, @Param("params") Map<String, Object> params);
+
+
+    /**
+     * 客户订单明细报表SQL
+     *
+     * @param page
+     * @param params
+     * @return
+     */
+    List<HashMap<String, Object>> pageCustomerOrderListReport(Page<HashMap<String, Object>> page, @Param("params") Map<String, Object> params);
 
 }
