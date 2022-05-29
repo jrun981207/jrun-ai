@@ -1,0 +1,34 @@
+server:
+  port: 8088
+spring:
+  datasource: # 数据源的相关配置
+    type: com.zaxxer.hikari.HikariDataSource          # 数据源类型：HikariCP
+    driver-class-name: com.mysql.jdbc.Driver          # mysql驱动
+    url: jdbc:mysql://localhost:3306/kmh-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+    username: root
+    password: 123456
+  redis:
+    database: 0
+    host: 120.48.23.183
+    port: 6379
+    password: 123456
+    timeout: 30000
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    virtual-host: /admin
+    username: admin
+    password: 123456
+      #超时时间
+      #connection-timeout: 10000s
+      #开启消息确认模式
+      #publisher-confirms: true
+      #开启消息送达提示
+      #publisher-returns: true
+    #开启不可达消息不会被broker给删除
+    #template:
+    #mandatory: true
+mybatis-plus:
+  generator-url: jdbc:mysql://localhost:3306/kmh-dev?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+  generator-name: root
+  generator-password: 123456

@@ -19,6 +19,7 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="kmh-api" options="-parameters" />
       <module name="naive-api" options="-parameters" />
       <module name="web-api" options="-parameters" />
       <module name="web-common" options="-parameters" />

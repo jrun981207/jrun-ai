@@ -19,12 +19,6 @@ server:
 spring:
   profiles:
     active: dev
-  datasource:                                           # 数据源的相关配置
-    type: com.zaxxer.hikari.HikariDataSource          # 数据源类型：HikariCP
-    driver-class-name: com.mysql.jdbc.Driver          # mysql驱动
-    url: jdbc:mysql://localhost:3306/kmh-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
-    username: root
-    password: 123456
     jackson:
       date-format: yyyy-MM-dd HH:mm:ss
       time-zone: GMT+8
@@ -42,39 +36,6 @@ spring:
   jackson:
     time-zone: GMT+8                 #设置时间为东八时区
     date-format: yyyy-MM-dd HH:mm:ss #时间显示格式
-  ############################################################
-  #
-  # redis 配置
-  #
-  ############################################################
-  redis:
-    database: 8
-    host: 10.50.18.30
-    port: 6379
-    password: fslcs#2021
-    timeout: 30000
-
-  ############################################################
-  #
-  # rabbitmq 配置
-  #
-  ############################################################
-  rabbitmq:
-    host: 127.0.0.1
-    port: 5672
-    virtual-host: /admin
-    username: admin
-    password: 123456
-    #超时时间
-    #connection-timeout: 10000s
-    #开启消息确认模式
-    #publisher-confirms: true
-    #开启消息送达提示
-    #publisher-returns: true
-    #开启不可达消息不会被broker给删除
-    #template:
-      #mandatory: true
-
 ############################################################
 #
 # mybatis-plus 配置
@@ -93,9 +54,6 @@ mybatis-plus:
       logic-not-delete-value: 1
       # 删除后
       logic-delete-value: 0
-  generator-url: jdbc:mysql://localhost:3306/kmh-dev?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
-  generator-name: root
-  generator-password: 123456
 mybatis-mate:
   cert:
     # mybatis-mate证书
