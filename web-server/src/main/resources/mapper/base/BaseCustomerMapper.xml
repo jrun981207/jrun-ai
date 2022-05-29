@@ -72,6 +72,9 @@
             <if test="params.orderId!=null and params.orderId !=''">
                 and sol.sale_order_id = #{params.orderId}
             </if>
+            <if test="params.productCode!=null and params.productCode !=''">
+                and (sol.product_code like '%${params.productCode}%' or sol.product_name like '%${params.productCode}%')
+            </if>
         </if>
         <if test="params.orderType !=null and params.orderType !='' and params.orderType == 2">
             select ro.id as order_id,ro.retreat_order_no as order_no,date_format(ro.retreat_order_date,'%y-%m-%d') as
@@ -81,7 +84,10 @@
             on rol.retreat_id = ro.id
             where rol.deleted = 0 and ro.deleted = 0
             <if test="params.orderId!=null and params.orderId !=''">
-               and  rol.retreat_id = #{params.orderId}
+               and  rol.retreat_id = '%${params.productCode}%'
+            </if>
+            <if test="params.productCode!=null and params.productCode !=''">
+               and  (rol.product_code like '%${params.productCode}%' or rol.product_name like '%${params.productCode}%')
             </if>
         </if>
     </select>

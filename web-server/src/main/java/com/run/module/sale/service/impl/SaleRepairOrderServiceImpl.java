@@ -113,7 +113,7 @@ public class SaleRepairOrderServiceImpl extends ServiceImpl<SaleRepairOrderMappe
             throw new RunException(String.format("日期不能为空"));
         }
         //判断平台是否为空
-        if (StrUtil.isEmptyIfStr(repairOrder.getPlatform())) {
+        if (StrUtil.isEmptyIfStr(repairOrder.getPlatformName())) {
             throw new RunException(String.format("平台不能为空，请选择"));
         }
         //判断金额是否为空
@@ -135,7 +135,7 @@ public class SaleRepairOrderServiceImpl extends ServiceImpl<SaleRepairOrderMappe
             throw new RunException(String.format("日期不能为空"));
         }
         //判断平台是否为空
-        if (StrUtil.isEmptyIfStr(repairOrder.getPlatform())) {
+        if (StrUtil.isEmptyIfStr(repairOrder.getPlatformName())) {
             throw new RunException(String.format("平台不能为空，请选择"));
         }
         //判断金额是否为空

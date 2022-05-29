@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.run.bean.BeanEntity;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 import lombok.Getter;
@@ -46,12 +47,32 @@ public class SaleRepairOrder extends BeanEntity {
     /**
      * 平台
      */
-    private String platform;
+    private String platformName;
+
+    /**
+     * 收货人
+     */
+    private String receiver;
+
+    /**
+     * 补单人
+     */
+    private String singlePerson;
 
     /**
      * 销售金额
      */
-    private Double saleRepairAmount;
+    private BigDecimal saleRepairAmount;
+
+    /**
+     * 运费
+     */
+    private BigDecimal freightAmount;
+
+    /**
+     * 佣金
+     */
+    private BigDecimal brokerage;
 
     /**
      * 备注
