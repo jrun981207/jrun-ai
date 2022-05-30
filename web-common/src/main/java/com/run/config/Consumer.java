@@ -15,6 +15,6 @@ public class Consumer {
 
     @RabbitHandler
     public void receiveMsg(String message) {
-        socketServer.batchSendInfo(message);
+        // socketServer.batchSendInfo(message);
     }
 }
