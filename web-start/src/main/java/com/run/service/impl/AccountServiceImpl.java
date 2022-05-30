@@ -22,6 +22,8 @@ import com.run.module.sys.service.ISysRoleMenuService;
 import com.run.module.sys.service.ISysUserService;
 import com.run.service.IAccountService;
 import com.run.utils.EnumValue;
+import com.run.utils.JsonUtils;
+import com.run.utils.ScanningFileUtil;
 import lombok.SneakyThrows;
 import mybatis.mate.annotation.Algorithm;
 import mybatis.mate.config.EncryptorProperties;
@@ -79,7 +81,8 @@ public class AccountServiceImpl implements IAccountService {
         //设置返回信息
         LonginVo rLogin = new LonginVo();
         rLogin.setToken(StpUtil.getTokenValue());
-        rLogin.setEnumList(new EnumValue().packageName());
+        rLogin.setEnumList(new ScanningFileUtil().packageName());
+        System.err.println("参数值"+JsonUtils.objectToJson(rLogin.getEnumList()));
         return rLogin;
     }
 

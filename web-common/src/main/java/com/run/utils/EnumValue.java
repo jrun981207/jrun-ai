@@ -12,14 +12,19 @@ import java.net.URLDecoder;
 import java.util.*;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.jar.Manifest;
 import java.util.stream.Collectors;
 
 public class EnumValue {
+
+    private static ClassLoader classLoader = EnumValue.class.getClassLoader();//默认使用的类加载器
 
     private static CollUtil Lists;
 
     public Map<String,List<Map<String, Object>>> packageName() throws Exception {
         Set<Class<?>> classes = getClasses("com.run");
+        //List<Class> classes = new ScanningFileUtil().searchClasses("com.run", true);
+
         List<Class<?>> anEnums = classes.stream().filter(v -> v.getName().endsWith("Enum")).collect(Collectors.toList());
         List<String> aClass = anEnums.stream().map(v -> v.getName().replace("class ","")).collect(Collectors.toList());
         Map<String,List<Map<String, Object>>> lists =  new HashMap<String,List<Map<String, Object>>>();
@@ -76,12 +81,12 @@ public class EnumValue {
         // 定义一个枚举的集合 并进行循环来处理这个目录下的things
         Enumeration<URL> dirs;
         try {
-            dirs = Thread.currentThread().getContextClassLoader().getResources(
-                    packageDirName);
+            dirs = classLoader.getResources(packageDirName);
             // 循环迭代下去
             while (dirs.hasMoreElements()) {
                 // 获取下一个元素
                 URL url = dirs.nextElement();
+                System.err.println("地址"+url);
                 // 得到协议的名称
                 String protocol = url.getProtocol();
                 // 如果是以文件的形式保存在服务器上
@@ -99,8 +104,10 @@ public class EnumValue {
                     JarFile jar;
                     try {
                         // 获取jar
-                        jar = ((JarURLConnection) url.openConnection())
-                                .getJarFile();
+/*                        jar = ((JarURLConnection) url.openConnection())
+                                .getJarFile();*/
+                        JarURLConnection jarConnection = (JarURLConnection)url.openConnection();
+                        jar = jarConnection.getJarFile();
                         // 从此jar包 得到一个枚举类
                         Enumeration<JarEntry> entries = jar.entries();
                         // 同样的进行循环迭代
