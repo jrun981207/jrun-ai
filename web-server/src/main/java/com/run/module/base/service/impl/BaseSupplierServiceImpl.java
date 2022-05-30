@@ -42,8 +42,10 @@ public class BaseSupplierServiceImpl extends ServiceImpl<BaseSupplierMapper, Bas
     @Override
     public IPage<BaseSupplier> page(Map<String, Object> param) {
         LambdaQueryWrapper<BaseSupplier> lambda = new QueryWrapper<BaseSupplier>().lambda();
-        //产品
-        lambda.like(!StrUtil.isEmptyIfStr(param.get("customerCode")), BaseSupplier::getSupplierCode, param.get("customerCode").toString().trim());
+        //供应商
+        if(!StrUtil.isEmptyIfStr(param.get("supplierCode"))){
+            lambda.and(wrapper ->wrapper.like(BaseSupplier::getSupplierCode, param.get("supplierCode").toString().trim()).or().like(BaseSupplier::getSupplierName, param.get("supplierCode").toString().trim()));
+        }
         IPage<BaseSupplier> page = this.page(new OPage<BaseSupplier>().getPage(param), lambda);
         return page;
     }
