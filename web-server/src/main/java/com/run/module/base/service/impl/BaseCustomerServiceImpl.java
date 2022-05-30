@@ -45,8 +45,10 @@ public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, Bas
     @Override
     public IPage<BaseCustomer> page(Map<String, Object> param) {
         LambdaQueryWrapper<BaseCustomer> lambda = new QueryWrapper<BaseCustomer>().lambda();
-        //产品
-        lambda.like(!StrUtil.isEmptyIfStr(param.get("customerCode")), BaseCustomer::getCustomerCode, param.get("customerCode").toString().trim());
+        //客户
+        if (!StrUtil.isEmptyIfStr(param.get("customerCode"))) {
+            lambda.and(wrapper -> wrapper.like(BaseCustomer::getCustomerCode, param.get("customerCode").toString().trim()).or().like(BaseCustomer::getCustomerName, param.get("customerCode").toString().trim()));
+        }
         IPage<BaseCustomer> page = this.page(new OPage<BaseCustomer>().getPage(param), lambda);
         return page;
     }

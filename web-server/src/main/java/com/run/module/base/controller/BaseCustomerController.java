@@ -39,7 +39,7 @@ public class BaseCustomerController {
 
 
     /**
-     * 创建产品
+     * 创建客户
      *
      * @param customer
      * @return
@@ -52,7 +52,7 @@ public class BaseCustomerController {
     }
 
     /**
-     * 更新产品
+     * 更新客户
      *
      * @param customer
      * @return
@@ -65,7 +65,7 @@ public class BaseCustomerController {
     }
 
     /**
-     * 删除产品
+     * 删除客户
      *
      * @param id
      * @return
