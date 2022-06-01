@@ -9,9 +9,11 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.run.exception.RunException;
 import com.run.module.base.entity.BasePlatformManage;
 import com.run.module.base.entity.BaseProduct;
+import com.run.module.base.entity.Import.ProductImport;
 import com.run.module.base.mapper.BaseProductMapper;
 import com.run.module.base.service.IBaseProductService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.run.utils.BeanCopyUtil;
 import com.run.utils.OPage;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
@@ -90,6 +92,25 @@ public class BaseProductServiceImpl extends ServiceImpl<BaseProductMapper, BaseP
         //验证数据
         deleteVerify(id);
         this.removeById(id);
+        return true;
+    }
+
+    /**
+     * 产品导入
+     *
+     * @param productImportList
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public boolean importProduct(List<ProductImport> productImportList) {
+        if (CollectionUtils.isNotEmpty(productImportList)) {
+            //循环导入数据
+            for (ProductImport productImport : productImportList) {
+                //保存数据
+                this.save(BeanCopyUtil.properties(productImport, BaseProduct.class));
+            }
+        }
         return true;
     }
 

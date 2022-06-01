@@ -4,7 +4,9 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.module.base.entity.BasePlatformManage;
 import com.run.module.base.entity.BaseProduct;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.run.module.base.entity.Import.ProductImport;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -44,5 +46,11 @@ public interface IBaseProductService extends IService<BaseProduct> {
      * @return
      */
     boolean delete(Long id);
+
+    /**
+     * 产品导入
+     * @return
+     */
+    boolean importProduct(List<ProductImport> productImportList);
 
 }
