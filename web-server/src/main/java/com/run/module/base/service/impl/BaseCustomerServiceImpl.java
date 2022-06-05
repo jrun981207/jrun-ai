@@ -49,6 +49,8 @@ public class BaseCustomerServiceImpl extends ServiceImpl<BaseCustomerMapper, Bas
         if (!StrUtil.isEmptyIfStr(param.get("customerCode"))) {
             lambda.and(wrapper -> wrapper.like(BaseCustomer::getCustomerCode, param.get("customerCode").toString().trim()).or().like(BaseCustomer::getCustomerName, param.get("customerCode").toString().trim()));
         }
+        //排序
+        lambda.orderByDesc(BaseCustomer::getId);
         IPage<BaseCustomer> page = this.page(new OPage<BaseCustomer>().getPage(param), lambda);
         return page;
     }

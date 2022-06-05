@@ -42,6 +42,7 @@ public class PlanStockServiceImpl extends ServiceImpl<PlanStockMapper, PlanStock
         if (StrUtil.isEmptyIfStr(param.get("productCode"))) {
             lambda.and(wrapper -> wrapper.like(PlanStock::getProductCode, param.get("productCode").toString().trim()).or().like(PlanStock::getProductName, param.get("productCode").toString().trim()));
         }
+        lambda.orderByDesc(PlanStock::getId);
         IPage<PlanStock> page = this.page(new OPage<PlanStock>().getPage(param), lambda);
         return page;
     }

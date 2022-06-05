@@ -10,6 +10,7 @@ import com.run.module.enums.common.StatEnum;
 import com.run.module.sale.entity.BO.SaleOrderDiscernBo;
 import com.run.module.sale.entity.SaleRetreatOrder;
 import com.run.module.sale.entity.SaleRetreatOrderLine;
+import com.run.module.sale.entity.SaleSaleOrder;
 import com.run.module.sale.mapper.SaleRetreatOrderMapper;
 import com.run.module.sale.service.ISaleRetreatOrderLineService;
 import com.run.module.sale.service.ISaleRetreatOrderService;
@@ -55,6 +56,7 @@ public class SaleRetreatOrderServiceImpl extends ServiceImpl<SaleRetreatOrderMap
     public IPage<SaleRetreatOrder> page(Map<String, Object> param) {
         LambdaQueryWrapper<SaleRetreatOrder> lambda = new QueryWrapper<SaleRetreatOrder>().lambda();
         IPage<SaleRetreatOrder> page = this.page(new OPage<SaleRetreatOrder>().getPage(param), lambda);
+        lambda.orderByDesc(SaleRetreatOrder::getId);
         return page;
     }
 

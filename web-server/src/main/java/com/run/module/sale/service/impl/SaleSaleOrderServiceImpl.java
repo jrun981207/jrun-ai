@@ -16,6 +16,7 @@ import com.run.module.base.service.IBasePlatformManageService;
 import com.run.module.base.service.IBaseProductService;
 import com.run.module.enums.common.StatEnum;
 import com.run.module.enums.sale.OrderLineTypeEnum;
+import com.run.module.plan.entity.PlanStock;
 import com.run.module.sale.entity.BO.SaleOrderDiscernBo;
 import com.run.module.sale.entity.SaleOutOrder;
 import com.run.module.sale.entity.SaleOutOrderLine;
@@ -78,6 +79,7 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         if (!StrUtil.isEmptyIfStr(param.get("customerCode"))) {
             lambda.and(wrapper -> wrapper.like(SaleSaleOrder::getCustomerCode, param.get("customerCode").toString().trim()).or().like(SaleSaleOrder::getCustomerName, param.get("customerCode").toString().trim()));
         }
+        lambda.orderByDesc(SaleSaleOrder::getId);
         IPage<SaleSaleOrder> page = this.page(new OPage<SaleSaleOrder>().getPage(param), lambda);
         return page;
     }

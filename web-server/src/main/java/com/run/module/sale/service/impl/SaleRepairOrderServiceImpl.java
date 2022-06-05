@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.exception.RunException;
 import com.run.module.sale.entity.SaleRepairOrder;
+import com.run.module.sale.entity.SaleRetreatOrder;
 import com.run.module.sale.mapper.SaleRepairOrderMapper;
 import com.run.module.sale.service.ISaleRepairOrderService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -45,6 +46,7 @@ public class SaleRepairOrderServiceImpl extends ServiceImpl<SaleRepairOrderMappe
         lambda.like(!StrUtil.isEmptyIfStr(param.get("saleRepairNo")), SaleRepairOrder::getSaleRepairNo, param.get("saleRepairNo").toString().trim());
         //平台
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), SaleRepairOrder::getSaleRepairNo, param.get("platform").toString().trim());
+        lambda.orderByDesc(SaleRepairOrder::getId);
         IPage<SaleRepairOrder> page = this.page(new OPage<SaleRepairOrder>().getPage(param), lambda);
         return page;
     }

@@ -13,6 +13,7 @@ import com.run.module.plan.service.IPlanStockRecordService;
 import com.run.module.plan.service.IPlanStockService;
 import com.run.module.sale.entity.SaleOutOrder;
 import com.run.module.sale.entity.SaleOutOrderLine;
+import com.run.module.sale.entity.SalePlatformTraffic;
 import com.run.module.sale.mapper.SaleOutOrderMapper;
 import com.run.module.sale.service.ISaleOutOrderLineService;
 import com.run.module.sale.service.ISaleOutOrderService;
@@ -64,6 +65,7 @@ public class SaleOutOrderServiceImpl extends ServiceImpl<SaleOutOrderMapper, Sal
         lambda.like(!StrUtil.isEmptyIfStr(param.get("saleOrderNo")), SaleOutOrder::getOutOrderNo, param.get("saleOrderNo").toString().trim());
         //状态
         lambda.eq(!StrUtil.isEmptyIfStr(param.get("stat")), SaleOutOrder::getStat, param.get("stat"));
+        lambda.orderByDesc(SaleOutOrder::getId);
         IPage<SaleOutOrder> page = this.page(new OPage<SaleOutOrder>().getPage(param), lambda);
         return page;
     }

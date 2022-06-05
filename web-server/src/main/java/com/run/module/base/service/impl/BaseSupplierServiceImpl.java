@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.exception.RunException;
+import com.run.module.base.entity.BaseProduct;
 import com.run.module.base.entity.BaseSupplier;
 import com.run.module.base.mapper.BaseSupplierMapper;
 import com.run.module.base.service.IBaseSupplierService;
@@ -46,6 +47,7 @@ public class BaseSupplierServiceImpl extends ServiceImpl<BaseSupplierMapper, Bas
         if(!StrUtil.isEmptyIfStr(param.get("supplierCode"))){
             lambda.and(wrapper ->wrapper.like(BaseSupplier::getSupplierCode, param.get("supplierCode").toString().trim()).or().like(BaseSupplier::getSupplierName, param.get("supplierCode").toString().trim()));
         }
+        lambda.orderByDesc(BaseSupplier::getId);
         IPage<BaseSupplier> page = this.page(new OPage<BaseSupplier>().getPage(param), lambda);
         return page;
     }

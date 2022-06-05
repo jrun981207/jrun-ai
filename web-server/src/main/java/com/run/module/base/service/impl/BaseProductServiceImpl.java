@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.run.exception.RunException;
+import com.run.module.base.entity.BaseExpenditure;
 import com.run.module.base.entity.BasePlatformManage;
 import com.run.module.base.entity.BaseProduct;
 import com.run.module.base.entity.Import.ProductImport;
@@ -45,6 +46,7 @@ public class BaseProductServiceImpl extends ServiceImpl<BaseProductMapper, BaseP
         LambdaQueryWrapper<BaseProduct> lambda = new QueryWrapper<BaseProduct>().lambda();
         //产品
         lambda.like(!StrUtil.isEmptyIfStr(param.get("productCode")), BaseProduct::getProductCode, param.get("productCode").toString().trim());
+        lambda.orderByDesc(BaseProduct::getId);
         IPage<BaseProduct> page = this.page(new OPage<BaseProduct>().getPage(param), lambda);
         return page;
     }

@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.Vo.SelectVo;
 import com.run.config.AppConfig;
 import com.run.exception.RunException;
+import com.run.module.sale.entity.SaleChatTraffic;
 import com.run.module.sys.entity.BO.UserBO;
 import com.run.module.sys.entity.SysUser;
 import com.run.module.sys.mapper.SysUserMapper;
@@ -48,6 +49,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     public IPage page(Map<String, Object> map) {
         LambdaQueryWrapper<SysUser> lambda = new QueryWrapper<SysUser>().lambda();
+        lambda.orderByDesc(SysUser::getId);
         IPage<SysUser> page = this.page(new OPage<SysUser>().getPage(map), lambda);
         List<SysUser> records = page.getRecords();
         if(CollectionUtils.isNotEmpty(records)){

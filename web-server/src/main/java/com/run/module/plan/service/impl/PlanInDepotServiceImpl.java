@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.exception.RunException;
+import com.run.module.base.entity.BaseSupplier;
 import com.run.module.enums.common.StatEnum;
 import com.run.module.plan.entity.PlanInDepot;
 import com.run.module.plan.entity.PlanInDepotLine;
@@ -56,6 +57,7 @@ public class PlanInDepotServiceImpl extends ServiceImpl<PlanInDepotMapper, PlanI
         lambda.like(!StrUtil.isEmptyIfStr(param.get("inDepotNo")),PlanInDepot::getInDepotNo,param.get("inDepotNo").toString().trim());
         //状态
         lambda.eq(!StrUtil.isEmptyIfStr(param.get("stat")),PlanInDepot::getStat,param.get("stat"));
+        lambda.orderByDesc(PlanInDepot::getId);
         IPage<PlanInDepot> page = this.page(new OPage<PlanInDepot>().getPage(param), lambda);
         return page;
     }

@@ -46,6 +46,7 @@ public class SalePlatformTrafficServiceImpl extends ServiceImpl<SalePlatformTraf
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platformTrafficNo")), SalePlatformTraffic::getPlatformTrafficNo, param.get("platformTrafficNo").toString().trim());
         //平台
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), SalePlatformTraffic::getPlatformName, param.get("platform").toString().trim());
+        lambda.orderByDesc(SalePlatformTraffic::getId);
         IPage<SalePlatformTraffic> page = this.page(new OPage<SalePlatformTraffic>().getPage(param), lambda);
         return page;
     }

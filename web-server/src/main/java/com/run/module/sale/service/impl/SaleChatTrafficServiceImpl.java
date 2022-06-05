@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.exception.RunException;
 import com.run.module.sale.entity.SaleChatTraffic;
+import com.run.module.sale.entity.SaleOutOrder;
 import com.run.module.sale.entity.SalePlatformTraffic;
 import com.run.module.sale.mapper.SaleChatTrafficMapper;
 import com.run.module.sale.service.ISaleChatTrafficService;
@@ -46,6 +47,7 @@ public class SaleChatTrafficServiceImpl extends ServiceImpl<SaleChatTrafficMappe
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platformTrafficNo")), SaleChatTraffic::getChatTrafficNo, param.get("platformTrafficNo").toString().trim());
         //平台
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), SaleChatTraffic::getPlatformName, param.get("platform").toString().trim());
+        lambda.orderByDesc(SaleChatTraffic::getId);
         IPage<SaleChatTraffic> page = this.page(new OPage<SaleChatTraffic>().getPage(param), lambda);
         return page;
     }

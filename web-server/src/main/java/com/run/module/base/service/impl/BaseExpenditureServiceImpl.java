@@ -40,6 +40,7 @@ public class BaseExpenditureServiceImpl extends ServiceImpl<BaseExpenditureMappe
     @Override
     public IPage<BaseExpenditure> page(Map<String, Object> param) {
         LambdaQueryWrapper<BaseExpenditure> lambda = new QueryWrapper<BaseExpenditure>().lambda();
+        lambda.orderByDesc(BaseExpenditure::getId);
         IPage<BaseExpenditure> page = this.page(new OPage<BaseExpenditure>().getPage(param), lambda);
         return page;
     }

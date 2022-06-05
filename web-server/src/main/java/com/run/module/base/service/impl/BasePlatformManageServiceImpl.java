@@ -52,6 +52,8 @@ public class BasePlatformManageServiceImpl extends ServiceImpl<BasePlatformManag
         lambda.like(!StrUtil.isEmptyIfStr(param.get("platform")), BasePlatformManage::getPlatformNumber, param.get("platform").toString().trim());
         //类型
         lambda.eq(!StrUtil.isEmptyIfStr(param.get("platformType")), BasePlatformManage::getPlatformType, param.get("platformType"));
+        //排序
+        lambda.orderByDesc( BasePlatformManage::getId);
         IPage<BasePlatformManage> page = this.page(new OPage<BasePlatformManage>().getPage(param), lambda);
         //判断是否为弹窗为弹窗查询需要处理以下内容
         if(!StrUtil.isEmptyIfStr(param.get("popup"))){
