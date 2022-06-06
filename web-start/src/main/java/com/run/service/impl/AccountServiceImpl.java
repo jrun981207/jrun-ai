@@ -63,7 +63,7 @@ public class AccountServiceImpl implements IAccountService {
         }
         LambdaQueryWrapper<SysUser> lambdaQuery = new QueryWrapper<SysUser>().lambda();
         //用户名
-        lambdaQuery.eq(SysUser::getUserName,username);
+        lambdaQuery.and(wrapper ->wrapper.eq(SysUser::getUserCode,username).or().eq(SysUser::getMobile,username));
         //密码，对其密码明文进行加密再查询
         lambdaQuery.eq(SysUser::getPassword,encryptor.encrypt(Algorithm.MD5_32,encryptorProperties.getPassword(), encryptorProperties.getPublicKey(),password,null));
         //查询用户

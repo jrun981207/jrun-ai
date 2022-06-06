@@ -34,7 +34,7 @@ public class CodeGenerator {
                 .packageConfig(builder -> {
                     builder.parent("com.run.module")//设置父包名
                             .moduleName(generatorBo.getModuleName())//设置模块名
-                            .pathInfo(Collections.singletonMap(OutputFile.mapperXml, "D://Start//generator"));
+                            .pathInfo(Collections.singletonMap(OutputFile.xml, "D://Start//generator"));
                 })
                 //注入配置
                 /*.injectionConfig((stringStringFunction, builder) -> {

@@ -16,7 +16,6 @@ import com.run.module.base.service.IBasePlatformManageService;
 import com.run.module.base.service.IBaseProductService;
 import com.run.module.enums.common.StatEnum;
 import com.run.module.enums.sale.OrderLineTypeEnum;
-import com.run.module.plan.entity.PlanStock;
 import com.run.module.sale.entity.BO.SaleOrderDiscernBo;
 import com.run.module.sale.entity.SaleOutOrder;
 import com.run.module.sale.entity.SaleOutOrderLine;
@@ -144,7 +143,7 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
             saleOrderLineService.save(saleSaleOrderLine);
         }
         //生成出库单
-        createOutOrder(saleSaleOrder);
+        // createOutOrder(saleSaleOrder);
         return saleSaleOrder;
     }
 
@@ -292,8 +291,8 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         String platform = discernSplit[0];
         //对第一行数据进行切割
         String[] platformMessage = platform.split(" ");
-        if (platformMessage.length != 4) {
-            throw new RunException(String.format("第一行数据需包含日期、平台名称、金额、运费"));
+        if (platformMessage.length != 3) {
+            throw new RunException(String.format("第一行数据需包含日期、平台名称、金额"));
         }
         //获取当前年
         String year = new SimpleDateFormat("yyyy").format(new Date());
@@ -302,17 +301,15 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         saleOrder.setSaleOrderDate(format.parse(year + platformMessage[0]));
         //平台账号
         LambdaQueryWrapper<BasePlatformManage> platformLambda = new QueryWrapper<BasePlatformManage>().lambda();
-        platformLambda.eq(BasePlatformManage::getPlatformName, platformMessage[1]);
+        platformLambda.eq(BasePlatformManage::getPlatformNumber, platformMessage[1]);
         List<BasePlatformManage> platformList = platformManageService.list(platformLambda);
         if (CollectionUtils.isEmpty(platformList)) {
-            throw new RunException(String.format("平台名称[%s]在系统中不存在", platformMessage[1]));
+            throw new RunException(String.format("平台编号[%s]在系统中不存在", platformMessage[1]));
         }
         saleOrder.setPlatformId(platformList.get(0).getId());
         saleOrder.setPlatformName(platformList.get(0).getPlatformName());
         //金额
         saleOrder.setSaleOrderAmount(new BigDecimal(platformMessage[2]));
-        //运费
-        saleOrder.setFreightAmount(new BigDecimal(platformMessage[3]));
         //客户
         //获取最后一行数据
         String customer = discernSplit[discernSplit.length - 1];

@@ -83,11 +83,6 @@ public class SaleSaleOrder extends BeanEntity {
     private BigDecimal saleOrderAmount;
 
     /**
-     * 运费
-     */
-    private BigDecimal freightAmount;
-
-    /**
      * 状态
      */
     private Integer stat;
