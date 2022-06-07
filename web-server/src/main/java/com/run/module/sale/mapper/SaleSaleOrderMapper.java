@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.module.sale.entity.SaleSaleOrder;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import mybatis.mate.annotation.DataScope;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -20,6 +21,7 @@ import java.util.Map;
  * @since 2022-05-06
  */
 @Mapper
+@DataScope
 public interface SaleSaleOrderMapper extends BaseMapper<SaleSaleOrder> {
     /**
      * 销售主从分页查询

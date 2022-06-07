@@ -28,6 +28,7 @@ public class DataScopeConfig {
             @SneakyThrows
             @Override
             public void setWhere(PlainSelect plainSelect, Object[] args, DataScopeProperty dataScopeProperty) {
+                System.err.println("------------------  执行【查询】 你可以干点什么");
                 Expression selectExpression = CCJSqlParserUtil.parseCondExpression(" 1= 1 ", true);
                 plainSelect.setWhere(new AndExpression(plainSelect.getWhere(), selectExpression));
                 System.err.println("------------------  执行【查询】 你可以干点什么");

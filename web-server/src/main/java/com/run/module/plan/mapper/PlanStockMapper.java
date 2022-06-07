@@ -2,6 +2,7 @@ package com.run.module.plan.mapper;
 
 import com.run.module.plan.entity.PlanStock;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import mybatis.mate.annotation.DataScope;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -13,6 +14,7 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2022-05-05
  */
 @Mapper
+@DataScope
 public interface PlanStockMapper extends BaseMapper<PlanStock> {
 
 }

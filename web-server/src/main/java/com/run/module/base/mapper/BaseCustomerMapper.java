@@ -3,6 +3,7 @@ package com.run.module.base.mapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.module.base.entity.BaseCustomer;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import mybatis.mate.annotation.DataScope;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -19,6 +20,7 @@ import java.util.Map;
  * @since 2022-05-03
  */
 @Mapper
+@DataScope
 public interface BaseCustomerMapper extends BaseMapper<BaseCustomer> {
 
     /**
