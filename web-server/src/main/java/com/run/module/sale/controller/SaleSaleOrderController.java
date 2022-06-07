@@ -118,4 +118,30 @@ public class SaleSaleOrderController {
         return R.ok(saleSaleOrderService.delete(id));
     }
 
+    /**
+     * 提交销售订单
+     *
+     * @param id
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("sale:saleOrder:submit")
+    @GetMapping("submit/{id}")
+    public R submit(@PathVariable("id") Long id) {
+        return R.ok(saleSaleOrderService.submit(id));
+    }
+
+    /**
+     * 审核销售订单
+     *
+     * @param id
+     * @return
+     */
+    @SaCheckLogin
+    @SaCheckPermission("sale:saleOrder:confirm")
+    @GetMapping("confirm/{id}")
+    public R confirm(@PathVariable("id") Long id) {
+        return R.ok(saleSaleOrderService.confirm(id));
+    }
+
 }

@@ -3,6 +3,8 @@ package com.run.module.sale.entity;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.run.bean.BeanEntity;
+
+import java.math.BigDecimal;
 import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
@@ -47,19 +49,29 @@ public class SalePlatformTraffic extends BeanEntity {
     private String platformName;
 
     /**
-     * 流量
+     * 浏览量
      */
-    private Integer traffic;
+    private BigDecimal traffic;
 
     /**
      * 访客
      */
-    private Integer visitor;
+    private BigDecimal visitor;
 
     /**
      * 点击
      */
-    private Integer click;
+    private BigDecimal click;
+
+    /**
+     * 下单人数
+     */
+    private BigDecimal orderQuantity;
+
+    /**
+     * 转化率
+     */
+    private BigDecimal changeRate;
 
     /**
      * 备注
@@ -69,7 +81,7 @@ public class SalePlatformTraffic extends BeanEntity {
     /**
      * 状态
      */
-    private Long stat;
+    private Integer stat;
 
 
 }

@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.exception.RunException;
 import com.run.module.sale.entity.SaleChatTraffic;
 import com.run.module.sale.entity.SaleOutOrder;
@@ -18,6 +19,8 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -111,6 +114,7 @@ public class SaleChatTrafficServiceImpl extends ServiceImpl<SaleChatTrafficMappe
      * @return
      */
     private boolean createVerify(SaleChatTraffic chatTraffic) {
+        BigDecimal totalPeopleNum = BigDecimal.ZERO;
         //判断日期是否为空
         if (chatTraffic.getChatTrafficDate() == null) {
             throw new RunException(String.format("日期不能为空"));
@@ -119,6 +123,19 @@ public class SaleChatTrafficServiceImpl extends ServiceImpl<SaleChatTrafficMappe
         if (StrUtil.isEmptyIfStr(chatTraffic.getPlatformName())) {
             throw new RunException(String.format("平台不能为空，请选择"));
         }
+        //查询本平台前一天的总人数
+        LambdaQueryWrapper<SaleChatTraffic> chatTrafficLambda = new QueryWrapper<SaleChatTraffic>().lambda().eq(SaleChatTraffic::getPlatformId, chatTraffic.getPlatformId()).orderByDesc(SaleChatTraffic::getChatTrafficDate);
+        List<SaleChatTraffic> list = this.list(chatTrafficLambda);
+        if(CollectionUtils.isNotEmpty(list)){
+            //判断订单输入日期是否大于已经存在的最大日期
+            SaleChatTraffic saleChatTraffic = list.get(0);
+            if(saleChatTraffic.getChatTrafficDate().compareTo(chatTraffic.getChatTrafficDate()) >-1){
+                throw new RunException(String.format("已记录到[%s] 请记录[%s]以后的数据",saleChatTraffic.getChatTrafficDate(),saleChatTraffic.getChatTrafficDate()));
+            }
+            totalPeopleNum = list.get(0).getTotalPeopleNum();
+        }
+        totalPeopleNum = totalPeopleNum.add(chatTraffic.getAddPeopleNum() == null ?BigDecimal.ZERO:chatTraffic.getAddPeopleNum());
+        chatTraffic.setTotalPeopleNum(totalPeopleNum);
         return true;
     }
 

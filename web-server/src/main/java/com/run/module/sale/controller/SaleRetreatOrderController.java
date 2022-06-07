@@ -106,7 +106,7 @@ public class SaleRetreatOrderController {
     }
 
     /**
-     * 删除退货订单
+     * 确认退货订单
      *
      * @param id
      * @return

@@ -68,4 +68,20 @@ public interface ISaleSaleOrderService extends IService<SaleSaleOrder> {
      */
     boolean delete(Long id);
 
+
+    /**
+     * 提交销售单
+     * @param id
+     * @return
+     */
+    boolean submit(Long id);
+
+
+    /**
+     * 审核销售单
+     * @param id
+     * @return
+     */
+    boolean confirm(Long id);
+
 }

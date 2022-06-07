@@ -85,13 +85,14 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
 
     /**
      * 销售主从分页查询
+     *
      * @param param
      * @return
      */
     @Override
     public IPage<HashMap<String, Object>> masterPage(Map<String, Object> param) {
         Page<HashMap<String, Object>> page = new OPage<HashMap<String, Object>>().getPage(param);
-        page.setRecords(this.getBaseMapper().masterPage(page,param));
+        page.setRecords(this.getBaseMapper().masterPage(page, param));
         return page;
     }
 
@@ -176,7 +177,7 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         //修改明细
         saleOrderLineService.updateSaleOrderLine(saleOrder);
         //修改对应对应出库单
-        saleUpdateOut(saleOrder);
+        //saleUpdateOut(saleOrder);
         return saleOrder;
     }
 
@@ -198,6 +199,46 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         //删除出库单
         outOrderService.saleDeleteOut(id);
         return true;
+    }
+
+    /**
+     * 提交
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public boolean submit(Long id) {
+        SaleSaleOrder saleOrder = this.getById(id);
+        //校验数据
+        submitVerify(saleOrder);
+        //状态
+        saleOrder.setStat(StatEnum.THREE.getCode());
+        //更新数据
+        this.updateById(saleOrder);
+        return true;
+    }
+
+    /**
+     * 审核
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    @Transactional(rollbackFor = RunException.class)
+    public boolean confirm(Long id) {
+        SaleSaleOrder saleOrder = this.getById(id);
+        //校验数据
+        confirmVerify(saleOrder);
+        //设置状态
+        saleOrder.setStat(StatEnum.FIVE.getCode());
+        //更新销售订单
+        this.updateById(saleOrder);
+        //生产出库单
+        createOutOrder(saleOrder);
+        return false;
     }
 
     /*******************************************************************************私有方法********************************/
@@ -264,6 +305,41 @@ public class SaleSaleOrderServiceImpl extends ServiceImpl<SaleSaleOrderMapper, S
         SaleSaleOrder saleOrder = this.getById(id);
         if (saleOrder == null) {
             throw new RunException(String.format("当前订单已被其他用户删除"));
+        }
+        return true;
+    }
+
+    /**
+     * 提交校验
+     *
+     * @param saleOrder
+     * @return
+     */
+    private boolean submitVerify(SaleSaleOrder saleOrder) {
+
+        if (saleOrder == null) {
+            throw new RunException(String.format("当前订单已被其他用户删除"));
+        }
+        if (!StatEnum.ONE.getCode().equals(saleOrder.getStat())) {
+            throw new RunException(String.format("当前订单不为制单状态，不可提交"));
+        }
+        return true;
+    }
+
+    /**
+     * 审核校验
+     *
+     * @param saleOrder
+     * @return
+     */
+    private boolean confirmVerify(SaleSaleOrder saleOrder) {
+        //判断是否为空
+        if (saleOrder == null) {
+            throw new RunException(String.format("当前订单已被其他用户删除"));
+        }
+        //判断状态是否为待审核状态
+        if (!StatEnum.THREE.getCode().equals(saleOrder.getStat())) {
+            throw new RunException(String.format("当前订单不为待审核状态，不可审核"));
         }
         return true;
     }
