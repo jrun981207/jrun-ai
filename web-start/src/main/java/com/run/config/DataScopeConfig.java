@@ -1,4 +1,5 @@
 package com.run.config;
+
 import lombok.SneakyThrows;
 import mybatis.mate.datascope.AbstractDataScopeProvider;
 import mybatis.mate.datascope.DataScopeProperty;
@@ -28,28 +29,25 @@ public class DataScopeConfig {
             @SneakyThrows
             @Override
             public void setWhere(PlainSelect plainSelect, Object[] args, DataScopeProperty dataScopeProperty) {
-                System.err.println("------------------  执行【查询】 你可以干点什么");
+
+                // SQL解析写法
                 Expression selectExpression = CCJSqlParserUtil.parseCondExpression(" 1= 1 ", true);
                 plainSelect.setWhere(new AndExpression(plainSelect.getWhere(), selectExpression));
-                System.err.println("------------------  执行【查询】 你可以干点什么");
             }
 
             @SneakyThrows
             @Override
-            public void processInsert(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty)  {
-                System.err.println("------------------  执行【插入】 你可以干点什么");
+            public void processInsert(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
             }
 
             @Override
             public void processDelete(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
-                System.err.println("------------------  执行【删除】 你可以干点什么");
 
             }
 
             @SneakyThrows
             @Override
             public void processUpdate(Object[] args, MappedStatement mappedStatement, DataScopeProperty dataScopeProperty) {
-                System.err.println("------------------  执行【更新】 你可以干点什么");
             }
         };
     }

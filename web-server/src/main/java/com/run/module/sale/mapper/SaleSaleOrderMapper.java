@@ -1,6 +1,5 @@
 package com.run.module.sale.mapper;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.module.sale.entity.SaleSaleOrder;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

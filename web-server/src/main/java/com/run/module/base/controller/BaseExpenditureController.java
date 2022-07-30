@@ -35,7 +35,7 @@ public class BaseExpenditureController {
     @SaCheckLogin
     @SaCheckPermission("base:expenditure:page")
     @GetMapping("page")
-    public R pageRoleList(@RequestParam Map<String, Object> param) {
+    public R pagEexpenditureList(@RequestParam Map<String, Object> param) {
         return R.ok(expenditureService.page(param));
     }
 

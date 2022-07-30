@@ -82,7 +82,6 @@ public class AccountServiceImpl implements IAccountService {
         LonginVo rLogin = new LonginVo();
         rLogin.setToken(StpUtil.getTokenValue());
         rLogin.setEnumList(new ScanningFileUtil().packageName());
-        System.err.println("参数值"+JsonUtils.objectToJson(rLogin.getEnumList()));
         return rLogin;
     }
 

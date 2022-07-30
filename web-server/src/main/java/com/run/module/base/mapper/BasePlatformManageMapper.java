@@ -1,8 +1,6 @@
 package com.run.module.base.mapper;
 
-import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
-import com.baomidou.mybatisplus.annotations.DataSource;
-import com.baomidou.mybatisplus.annotations.SqlParser;
+
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.run.module.base.entity.BasePlatformManage;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

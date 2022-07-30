@@ -10,8 +10,8 @@ spring:
   redis:
     database: 1
     host: 120.48.23.183
-    port: 6379
-    password: 123456
+    port: 1782
+    password: KrmUhnJw
     timeout: 30000
 
   ############################################################
@@ -20,7 +20,7 @@ spring:
   #
   ############################################################
   rabbitmq:
-    host: 120.48.23.183
+    host: 127.0.0.1
     port: 5672
     virtual-host: /admin
     username: admin

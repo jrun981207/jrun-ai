@@ -73,12 +73,18 @@ public class SysRoleMenuServiceImpl extends ServiceImpl<SysRoleMenuMapper, SysRo
         return roleMenuList;
     }
 
+    /**
+     * 角色删除 删除数据权限
+     * @param roleId
+     * @return
+     */
     @Override
+    @Transactional(rollbackFor = RunException.class)
     public boolean deleteRoleMenu(Long roleId) {
         LambdaQueryWrapper<SysRoleMenu> lambda = new QueryWrapper<SysRoleMenu>().lambda();
         lambda.eq(SysRoleMenu::getRoleId,roleId);
         this.remove(lambda);
-        return false;
+        return true;
     }
 
     @Override

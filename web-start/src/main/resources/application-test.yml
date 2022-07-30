@@ -4,14 +4,14 @@ spring:
   datasource: # 数据源的相关配置
     type: com.zaxxer.hikari.HikariDataSource          # 数据源类型：HikariCP
     driver-class-name: com.mysql.jdbc.Driver          # mysql驱动
-    url: jdbc:mysql://localhost:3306/kmh-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
+    url: jdbc:mysql://120.48.23.183:1781/kmh-dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true
     username: root
-    password: 123456
+    password: Ct8Z0j2YhB
   redis:
     database: 0
     host: 120.48.23.183
-    port: 6379
-    password: 123456
+    port: 1782
+    password: KrmUhnJw
     timeout: 30000
 
   ############################################################
@@ -24,7 +24,7 @@ spring:
     port: 5672
     virtual-host: /admin
     username: admin
-    password: 123456
+    password: Kmh6run8W
       #超时时间
       #connection-timeout: 10000s
       #开启消息确认模式

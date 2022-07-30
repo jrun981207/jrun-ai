@@ -5,12 +5,11 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.exception.RunException;
 import com.run.module.sys.entity.BO.RoleBo;
-import com.run.module.sys.entity.BO.RoleVo;
 import com.run.module.sys.entity.SysRole;
 import com.run.module.sys.mapper.SysRoleMapper;
+import com.run.module.sys.service.ISysRoleDataPowerService;
 import com.run.module.sys.service.ISysRoleMenuService;
 import com.run.module.sys.service.ISysRoleService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -20,8 +19,6 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.beans.beancontext.BeanContext;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -38,6 +35,8 @@ import java.util.Map;
 public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> implements ISysRoleService {
     @Autowired
     private ISysRoleMenuService sysRoleMenuService;
+    @Autowired
+    private ISysRoleDataPowerService roleDataPowerService;
 
     /**
      * 角色分页查询
@@ -52,6 +51,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         if(CollectionUtils.isNotEmpty(records)){
             records.forEach(sysRole -> {
                 sysRole.setMenuList(sysRoleMenuService.getRoleMenuList(sysRole.getId()));
+                sysRole.setDataPowerList(roleDataPowerService.getRoleDataPowerList(sysRole.getId()));
             });
         }
         return page;
@@ -84,6 +84,8 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         this.save(sysRole);
         //保存菜单权限数据
         sysRoleMenuService.roleMenuSave(sysRole.getId(), roleBo.getMenuList());
+        //保存数据权限数据
+        roleDataPowerService.roleDataPowerSave(sysRole.getId(), roleBo.getDataPowerList());
         return sysRole;
     }
 
@@ -103,6 +105,8 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         this.updateById(sysRole);
         //更新菜单权限数据
         sysRoleMenuService.roleMenuSave(sysRole.getId(), roleBo.getMenuList());
+        //保存数据权限数据
+        roleDataPowerService.roleDataPowerSave(sysRole.getId(), roleBo.getDataPowerList());
         return null;
     }
 
@@ -118,6 +122,8 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         this.removeById(id);
         //删除对应角色权限
         sysRoleMenuService.deleteRoleMenu(id);
+        //删除对应数据权限
+        roleDataPowerService.deleteDataPower(id);
         return true;
     }
 }

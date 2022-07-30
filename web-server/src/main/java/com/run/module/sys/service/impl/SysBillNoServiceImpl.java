@@ -4,18 +4,16 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.run.exception.RunException;
-import com.run.module.base.entity.BasePlatformManage;
-import com.run.module.sale.entity.SaleSaleOrder;
 import com.run.module.sys.entity.SysBillNo;
 import com.run.module.sys.mapper.SysBillNoMapper;
 import com.run.module.sys.service.ISysBillNoService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.run.utils.JsonUtils;
 import com.run.utils.OPage;
+import com.run.utils.RedisOperator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,8 +35,7 @@ import java.util.Map;
 public class SysBillNoServiceImpl extends ServiceImpl<SysBillNoMapper, SysBillNo> implements ISysBillNoService {
 
     @Autowired
-    private RedisTemplate redisTemplate;
-
+    private RedisOperator redisOperator;
     @Override
     @Transactional(rollbackFor = RunException.class)
     public synchronized String getCode(Class<?> cls) {
@@ -46,7 +43,8 @@ public class SysBillNoServiceImpl extends ServiceImpl<SysBillNoMapper, SysBillNo
         TableName table = cls.getAnnotation(TableName.class);
         String tableName = table.value();
         //从缓存中获取数据
-        SysBillNo billNo = (SysBillNo) redisTemplate.opsForValue().get("sys:bill:" + tableName);
+
+        SysBillNo billNo =  redisOperator.get("sys:bill:" + tableName) == null ? null :JsonUtils.jsonToPojo(redisOperator.get("sys:bill:" + tableName),SysBillNo.class);
         if (billNo == null) {
             LambdaQueryWrapper<SysBillNo> lambda = new QueryWrapper<SysBillNo>().lambda();
             lambda.eq(SysBillNo::getTableName, tableName);
@@ -71,7 +69,7 @@ public class SysBillNoServiceImpl extends ServiceImpl<SysBillNoMapper, SysBillNo
         //保存到数据
         this.updateById(billNo);
         //保存到redis
-        redisTemplate.opsForValue().set("sys:bill:" + tableName, billNo);
+        redisOperator.set("sys:bill:" + tableName, JsonUtils.objectToJson(billNo));
         return code;
     }
 

@@ -47,5 +47,11 @@ public class SysRole extends BeanEntity {
     @TableField(exist = false)
     private List<Long> menuList;
 
+    /**
+     * 角色数据权限
+     */
+    @TableField(exist = false)
+    private List<Long> dataPowerList;
+
 
 }

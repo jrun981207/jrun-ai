@@ -30,4 +30,9 @@ public class RoleBo extends BeanEntity {
      * 菜单权限
      */
     private List<Long> menuList;
+
+    /**
+     * 数据权限
+     */
+    private List<Long> dataPowerList;
 }
