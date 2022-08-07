@@ -45,7 +45,6 @@ public class DataScopeConfig {
             @SneakyThrows
             @Override
             public void setWhere(PlainSelect plainSelect, Object[] args, DataScopeProperty dataScopeProperty) {
-                System.out.println(String.format("我来了[%s]", new Date().toString()));
                 //销售订单
                 if (SALE_ORDER.equals(dataScopeProperty.getType())) {
                     SysUser user = (SysUser) StpUtil.getSession().get("user");
