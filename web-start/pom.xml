@@ -50,6 +50,6 @@
                 </executions>
             </plugin>
         </plugins>
-        <finalName>Spring-boot-app</finalName>
+        <finalName>kmh-api</finalName>
     </build>
 </project>
