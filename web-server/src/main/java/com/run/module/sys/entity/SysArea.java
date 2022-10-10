@@ -19,11 +19,6 @@ import lombok.Setter;
 public class SysArea extends BeanEntity {
 
     /**
-     * 组织ID
-     */
-    private Integer tenantId;
-
-    /**
      * 城市编码
      */
     private String cityCode;

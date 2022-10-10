@@ -7,6 +7,8 @@ import com.run.utils.R;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 
 /**
  * <p>
@@ -21,6 +23,17 @@ import org.springframework.web.bind.annotation.*;
 public class SysAreaController {
     @Autowired
     private ISysAreaService areaService;
+
+    /**
+     * 查询所有数据
+     * @return
+     */
+    @SaCheckLogin
+    @GetMapping("all-list")
+    @SaCheckPermission("sys:area:allList")
+    public R getAllList(@RequestParam Map<String,Object> param){
+        return R.ok(areaService.allTreeList(param));
+    }
 
     /**
      * 同步高德数据

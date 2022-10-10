@@ -1,21 +1,32 @@
 package com.run.module.sys.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.HttpUtil;
 import com.alibaba.fastjson.JSON;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.run.exception.RunException;
 import com.run.module.enums.common.WhetherEnum;
+import com.run.module.enums.sys.MenuTypeEnum;
 import com.run.module.sys.entity.SysArea;
+import com.run.module.sys.entity.SysMenu;
 import com.run.module.sys.entity.VO.GordesDistrictVo;
 import com.run.module.sys.entity.VO.GordesStatusVo;
+import com.run.module.sys.entity.VO.SysAreaTreeVo;
+import com.run.module.sys.entity.VO.SysMenuTreeVo;
 import com.run.module.sys.mapper.SysAreaMapper;
 import com.run.module.sys.service.ISysAreaService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.apache.poi.util.StringUtil;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * <p>
@@ -26,7 +37,18 @@ import java.util.List;
  * @since 2022-10-09
  */
 @Service
+@Primary
 public class SysAreaServiceImpl extends ServiceImpl<SysAreaMapper, SysArea> implements ISysAreaService {
+
+    /**
+     * 查询所有数据
+     * @param map
+     * @return
+     */
+    @Override
+    public List<SysAreaTreeVo> allTreeList(Map<String, Object> map) {
+        return getAreaTreeList(StrUtil.isEmptyIfStr(map.get("id"))?0:Long.parseLong(map.get("id").toString()));
+    }
 
     /**
      * 同步高德数据
@@ -43,7 +65,7 @@ public class SysAreaServiceImpl extends ServiceImpl<SysAreaMapper, SysArea> impl
         //判断是否获取成功 0：失败 1：成功
         if(gordesStatusVo.getStatus().equals(WhetherEnum.YES.getCode())){
             //保存数据
-            saveGordesData(gordesStatusVo.getDistricts(), -1L);
+            saveGordesData(gordesStatusVo.getDistricts(), 0L);
         }
         return true;
     }
@@ -79,5 +101,33 @@ public class SysAreaServiceImpl extends ServiceImpl<SysAreaMapper, SysArea> impl
             });
         }
        return true;
+    }
+
+
+    private List<SysAreaTreeVo> getAreaTreeList(Long id) {
+        List<SysAreaTreeVo> sysAreaVoList = new  ArrayList<SysAreaTreeVo>();
+        LambdaQueryWrapper<SysArea> queryWrapper = new QueryWrapper<SysArea>().lambda();
+        if (StrUtil.isEmptyIfStr(id)) {
+            queryWrapper.eq(SysArea::getParentId, 0L);
+        } else {
+            queryWrapper.eq(SysArea::getParentId, id);
+        }
+        queryWrapper.orderByAsc(SysArea::getId);
+        List<SysArea> sysMenuList = this.list(queryWrapper);
+        if (CollectionUtils.isNotEmpty(sysMenuList)) {
+            sysAreaVoList = new ArrayList<>();
+            for (SysArea sysArea : sysMenuList) {
+                SysAreaTreeVo sysAreaVo = new SysAreaTreeVo();
+                //复制数据
+                BeanUtil.copyProperties(sysArea, sysAreaVo);
+                sysAreaVo.setKey(sysArea.getId());
+                sysAreaVo.setLabel(sysArea.getName());
+                sysAreaVo.setIsLeaf(CollectionUtils.isEmpty(this.list(new QueryWrapper<SysArea>().lambda().eq(SysArea::getParentId,sysArea.getId()))));
+                //查询下级菜单
+                //sysAreaVo.setChildren(getAreaTreeList(sysArea.getId()));
+                sysAreaVoList.add(sysAreaVo);
+            }
+        }
+        return sysAreaVoList;
     }
 }
